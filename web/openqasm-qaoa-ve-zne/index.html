@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="tr" data-theme="dark" data-title-en="OpenQASM 3.0 QAOA circuit synthesis, Mitiq ZNE and the IBM Heron r2 bridge | QuboForge | o2io">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>OpenQASM 3.0 QAOA Devre Sentezi, Mitiq ZNE ve IBM Heron r2 Köprüsü | QuboForge | o2io</title>
+  <meta name="description" content="QUBO ve Ising problemlerinden OpenQASM 3.0 QAOA devresi üretin, kesin durum vektörü ve gürültülü yoğunluk matrisiyle simüle edin, kapı katlama ve Richardson ZNE ile hatayı azaltın, IBM Quantum Heron r2 üzerinde kuru veya gerçek koşu yapın.">
+  <link rel="canonical" href="https://quantum.o2io.com.tr/openqasm-qaoa-ve-zne/">
+  <link rel="alternate" hreflang="tr" href="https://quantum.o2io.com.tr/openqasm-qaoa-ve-zne/">
+  <link rel="alternate" hreflang="en" href="https://quantum.o2io.com.tr/openqasm-qaoa-ve-zne/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://quantum.o2io.com.tr/openqasm-qaoa-ve-zne/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="o2io quantum">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="OpenQASM 3.0 QAOA, Mitiq ZNE ve IBM Heron r2 | o2io">
+  <meta property="og:description" content="QAOA devre sentezi, gürültülü simülasyon, Richardson ZNE ve IBM Heron r2 köprüsü.">
+  <meta property="og:url" content="https://quantum.o2io.com.tr/openqasm-qaoa-ve-zne/">
+  <meta property="og:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta name="theme-color" content="#0a0e0c">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "QuboForge Quantum Bridge",
+        "softwareVersion": "5.0.0",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Quantum circuit synthesis and error mitigation",
+        "operatingSystem": "Web, Windows, macOS, Linux",
+        "url": "https://quantum.o2io.com.tr/openqasm-qaoa-ve-zne/",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+        "featureList": ["OpenQASM 3.0 QAOA emitter, parser and gate-level simulator", "Exact statevector QAOA up to 14 qubits", "Density-matrix depolarizing noise up to 8 qubits", "Gate folding and Richardson / linear zero-noise extrapolation", "Mitiq, Cirq, Qiskit, PennyLane and dimod bridges", "IBM Quantum Heron r2 dry run and hardware runner"],
+        "publisher": { "@type": "Organization", "name": "o2io", "url": "https://o2io.com.tr/" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "quboforge/quantum-bridge and noise-mitigation",
+        "version": "5.0.0",
+        "programmingLanguage": ["JavaScript", "Python", "OpenQASM"],
+        "runtimePlatform": ["Node.js 18+", "Python 3.9+", "Web browser", "IBM Quantum Platform"],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "author": { "@type": "Organization", "name": "o2io" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "QuboForge kuantum üstünlüğü iddia ediyor mu?", "acceptedAnswer": { "@type": "Answer", "text": "Hayır. dSB ve bSB klasik, kuantum-ilhamlı sezgisellerdir. QAOA aynı örnekler üzerinde karşılaştırılan kapı modeli karşılığıdır; amaç aynı problemi her iki dünyada da tekrarlanabilir şekilde çalıştırmaktır." } },
+          { "@type": "Question", "name": "Sıfır gürültü ekstrapolasyonu (ZNE) nasıl çalışır?", "acceptedAnswer": { "@type": "Answer", "text": "Her kapı G, G (G† G)^k ile değiştirilerek gürültü 1, 3 ve 5 kat büyütülür. Bu ölçeklerde ölçülen beklenen değerlerden Richardson ekstrapolasyonu ile sıfır gürültüdeki değer tahmin edilir. Okuma hatası katlamayla ölçeklenmediği için ZNE onu gidermez." } },
+          { "@type": "Question", "name": "IBM Heron r2 üzerinde çalıştırmak için ne gerekir?", "acceptedAnswer": { "@type": "Answer", "text": "Kuru çalıştırma için hiçbir hesap gerekmez: python -m quboforge.ibm_runtime --dry-run. Gerçek donanım için IBM_QUANTUM_TOKEN ortam değişkeni ve quboforge[ibm] ek paketi gerekir; kullanılabilir işlemcileri IBM Quantum Platform üzerinden kontrol edin." } },
+          { "@type": "Question", "name": "Üretilen devreyi Qiskit, PennyLane veya Cirq ile kullanabilir miyim?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. OpenQASM 3.0 metni doğrudan içe aktarılabilir; ayrıca toQiskit SparsePauliOp listesi, toPennyLane qml.Hamiltonian kodu, to_cirq_circuit ve to_qiskit_circuit köprüleri ile to_dimod_bqm dönüşümü sağlanır." } }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "quantum.o2io.com.tr", "item": "https://quantum.o2io.com.tr/" },
+          { "@type": "ListItem", "position": 2, "name": "OpenQASM 3.0, QAOA ve ZNE", "item": "https://quantum.o2io.com.tr/openqasm-qaoa-ve-zne/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="logo" href="../" aria-label="o2io QuboForge v5.0.0">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg>
+        <span class="logo-text"><b>o2io</b> &middot; QuboForge <small>v5.0.0</small></span>
+      </a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
+        <a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
+        <a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a>
+        <a href="../research/"><span lang="tr">Araştırma &amp; Benchmark</span><span lang="en">Research &amp; Benchmarks</span></a>
+        <details>
+          <summary><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <div class="dropdown">
+            <a href="../kesim-optimizasyonu-qubo/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" /><path d="M3 11h11M14 4v16M14 15h7" /></svg><b><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></b><small><span lang="tr">Sac, MDF ve cam; giyotin ve Maximal-Rectangles</span><span lang="en">Sheet metal, MDF and glass; guillotine and Maximal-Rectangles</span></small></a>
+            <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="18" cy="18" r="2" /><path d="M7 18h9M6.4 16.4 17.6 7.6M18.6 8l-.4 8" /></svg><b><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></b><small><span lang="tr">CVRP filo rotalama ve 3B tır/konteyner yükleme</span><span lang="en">CVRP fleet routing and 3D truck/container loading</span></small></a>
+            <a href="../vardiya-ve-enerji-optimizasyonu/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg><b><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></b><small><span lang="tr">3 vardiya çizelgeleme, GES ve batarya arbitrajı</span><span lang="en">3-shift rostering, PV and battery arbitrage</span></small></a>
+            <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-6 3 4 5-2s3 5 5-1 3 4 4-2 2 1 4 0" /><path d="M3 20h18" /></svg><b>OpenQASM 3.0 &middot; QAOA &middot; ZNE</b><small><span lang="tr">Devre sentezi, Mitiq ve IBM Heron r2 köprüsü</span><span lang="en">Circuit synthesis, Mitiq and the IBM Heron r2 bridge</span></small></a>
+          </div>
+        </details>
+      </nav>
+      <div class="head-tools">
+        <div class="seg" role="group" aria-label="Dil / Language">
+          <button type="button" data-setlang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="siteTheme" aria-label="Renk temasını değiştir">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" /></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+        </button>
+        <a class="btn primary" href="../studio/"><span lang="tr">Stüdyoyu Aç</span><span lang="en">Open Studio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menü / Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+          <div class="menu-panel">
+            <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
+            <a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
+            <a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a>
+            <a href="../research/"><span lang="tr">Araştırma &amp; Benchmark</span><span lang="en">Research &amp; Benchmarks</span></a>
+            <span class="menu-label"><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span></span>
+            <a href="../kesim-optimizasyonu-qubo/"><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></a>
+            <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a>
+            <a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a>
+            <a href="./" aria-current="page">OpenQASM &middot; QAOA &middot; ZNE</a>
+            <a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="breadcrumb"><a href="../">quantum.o2io.com.tr</a><span>/</span><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><span>/</span><span>OpenQASM &middot; QAOA &middot; ZNE</span></nav>
+        <span class="kicker"><span lang="tr">Kapı modeli köprüsü</span><span lang="en">Gate-model bridge</span></span>
+        <h1 class="h-xl"><span lang="tr">OpenQASM 3.0 QAOA devre sentezi, Mitiq ZNE ve IBM Heron r2 köprüsü</span><span lang="en">OpenQASM 3.0 QAOA circuit synthesis, Mitiq ZNE and the IBM Heron r2 bridge</span></h1>
+        <p class="lead"><span lang="tr">Sanayi problemini çözdüğünüz QUBO'nun aynısı, tek çağrıyla bir QAOA devresine dönüşür. Devreyi kesin olarak simüle edin, gerçekçi gürültü altında çalıştırın, sıfır gürültü ekstrapolasyonu ile hatayı azaltın ve IBM Quantum Heron r2 işlemcilerine gönderin.</span><span lang="en">The very QUBO you solve for an industrial problem becomes a QAOA circuit with one call. Simulate the circuit exactly, run it under realistic noise, reduce the error with zero-noise extrapolation and submit it to IBM Quantum Heron r2 processors.</span></p>
+        <div class="facts">
+          <div class="fact"><small><span lang="tr">Durum vektörü</span><span lang="en">Statevector</span></small><b>&le; 14 <span lang="tr">kübit</span><span lang="en">qubits</span></b></div>
+          <div class="fact"><small><span lang="tr">Yoğunluk matrisi</span><span lang="en">Density matrix</span></small><b>&le; 8 <span lang="tr">kübit</span><span lang="en">qubits</span></b></div>
+          <div class="fact"><small><span lang="tr">ZNE referans koşusu</span><span lang="en">ZNE reference run</span></small><b><span lang="tr">56,76x</span><span lang="en">56.76x</span></b></div>
+          <div class="fact"><small><span lang="tr">Heron r2 yerel kapılar</span><span lang="en">Heron r2 native gates</span></small><b>rz, sx, x, cz</b></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="../studio/#noise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg><span lang="tr">Gürültü ve ZNE sekmesi</span><span lang="en">Noise and ZNE tab</span></a>
+          <a class="btn" href="../studio/#lab"><span lang="tr">QAOA ve .qasm indirme</span><span lang="en">QAOA and .qasm download</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="prose">
+          <h2><span lang="tr">QUBO'dan OpenQASM 3.0'a</span><span lang="en">From QUBO to OpenQASM 3.0</span></h2>
+          <p><span lang="tr">Ising modeli Pauli-Z terimlerine çevrilir. Her ZZ terimi <code>cx; rz; cx</code> üçlüsü, her Z terimi tek bir <code>rz</code>, karıştırıcı ise <code>rx(2&beta;)</code> olur. Açılar verilmezse devre parametrik üretilir ve <code>input float[64] gamma_l</code> bildirimleri içerir; böylece aynı metin bir optimizasyon döngüsünde tekrar kullanılabilir.</span><span lang="en">The Ising model becomes Pauli-Z terms. Each ZZ term turns into a <code>cx; rz; cx</code> triple, each Z term into a single <code>rz</code>, the mixer into <code>rx(2&beta;)</code>. Without angles the circuit is emitted in parametric form with <code>input float[64] gamma_l</code> declarations, so the same text can be reused inside an optimisation loop.</span></p>
+          <ul>
+            <li><span lang="tr"><strong>Doğrulama:</strong> <code>validateQasm3</code> sözdizimini, <code>simulateQasm3</code> metni bağımsız bir simülatörle yeniden çalıştırır.</span><span lang="en"><strong>Validation:</strong> <code>validateQasm3</code> checks the syntax, <code>simulateQasm3</code> re-runs the text in an independent simulator.</span></li>
+            <li><span lang="tr"><strong>Optimizasyon:</strong> <code>optimizeQaoa</code> açıları kesin durum vektörüyle ayarlar; yaklaşım oranı ve optimum olasılığı raporlanır.</span><span lang="en"><strong>Optimisation:</strong> <code>optimizeQaoa</code> tunes the angles on an exact statevector and reports the approximation ratio and the probability of the optimum.</span></li>
+            <li><span lang="tr"><strong>Dışa aktarım:</strong> Qiskit <code>SparsePauliOp</code>, PennyLane <code>qml.Hamiltonian</code>, Cirq devresi ve D-Wave <code>dimod</code> BQM.</span><span lang="en"><strong>Export:</strong> Qiskit <code>SparsePauliOp</code>, PennyLane <code>qml.Hamiltonian</code>, Cirq circuit and D-Wave <code>dimod</code> BQM.</span></li>
+          </ul>
+        </div>
+        <div class="code">
+          <div class="code-bar"><span class="label"><span lang="tr">biçim örneği &middot; 3 kübit, p = 1</span><span lang="en">format sample &middot; 3 qubits, p = 1</span></span><button type="button" class="copy" data-copy="qasm-sample"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button></div>
+<pre><code id="qasm-sample"><span class="tok-k">OPENQASM</span> 3.0;
+<span class="tok-k">include</span> <span class="tok-s">"stdgates.inc"</span>;
+
+<span class="tok-c">// quboforge QAOA circuit: 3 qubits, p = 1</span>
+<span class="tok-k">input</span> float[64] gamma_1;
+<span class="tok-k">input</span> float[64] beta_1;
+qubit[3] q;
+bit[3] c;
+
+h q;
+
+<span class="tok-c">// layer 1: cost unitary exp(-i gamma H_C)</span>
+cx q[0], q[1];
+rz(1 * gamma_1) q[1];
+cx q[0], q[1];
+cx q[1], q[2];
+rz(1 * gamma_1) q[2];
+cx q[1], q[2];
+cx q[0], q[2];
+rz(1 * gamma_1) q[2];
+cx q[0], q[2];
+<span class="tok-c">// layer 1: mixer unitary exp(-i beta sum X)</span>
+rx(2 * beta_1) q;
+
+measure q -&gt; c;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker"><span lang="tr">Hata azaltımı</span><span lang="en">Error mitigation</span></span>
+          <h2 class="h-lg"><span lang="tr">Kapı katlama ve Richardson sıfır gürültü ekstrapolasyonu</span><span lang="en">Gate folding and Richardson zero-noise extrapolation</span></h2>
+          <p class="lead"><span lang="tr">Devre kesin bir yoğunluk matrisi üzerinde depolarizan gürültüyle çalıştırılır. Kapılar <math><mi>G</mi><mo>&rarr;</mo><mi>G</mi><msup><mrow><mo>(</mo><msup><mi>G</mi><mo>&#x2020;</mo></msup><mi>G</mi><mo>)</mo></mrow><mi>k</mi></msup></math> ile katlanarak gürültü 1, 3 ve 5 kat büyütülür; bu üç noktadan sıfır gürültüdeki değer tahmin edilir.</span><span lang="en">The circuit runs on an exact density matrix with depolarizing noise. Folding gates as <math><mi>G</mi><mo>&rarr;</mo><mi>G</mi><msup><mrow><mo>(</mo><msup><mi>G</mi><mo>&#x2020;</mo></msup><mi>G</mi><mo>)</mo></mrow><mi>k</mi></msup></math> scales the noise by 1, 3 and 5; the zero-noise value is estimated from these three points.</span></p>
+        </div>
+        <div class="split">
+          <figure class="figure-svg">
+            <svg viewBox="0 0 320 210" role="img" aria-label="Richardson sıfır gürültü ekstrapolasyonu grafiği / Richardson zero-noise extrapolation chart">
+              <line x1="40" y1="20" x2="40" y2="180" stroke="currentColor" opacity="0.45" />
+              <line x1="40" y1="180" x2="300" y2="180" stroke="currentColor" opacity="0.45" />
+              <line x1="40" y1="40" x2="300" y2="40" stroke="#52e3a4" stroke-dasharray="5 4" opacity="0.8" />
+              <path d="M40 41 Q 140 85 300 160" fill="none" stroke="#8fd3ff" stroke-width="1.8" />
+              <circle cx="92" cy="70" r="5" fill="#f0b451" />
+              <circle cx="196" cy="118" r="5" fill="#f0b451" />
+              <circle cx="300" cy="160" r="5" fill="#f0b451" />
+              <polygon points="40,33 47,41 40,49 33,41" fill="#52e3a4" />
+              <g font-family="monospace" font-size="10" fill="currentColor" opacity="0.85">
+                <text x="86" y="196">1</text><text x="190" y="196">3</text><text x="294" y="196">5</text><text x="36" y="196">0</text>
+                <text x="250" y="34">ideal</text><text x="50" y="30">E(0)</text>
+              </g>
+            </svg>
+            <figcaption><span lang="tr">Sarı: gürültülü beklenen değerler (&lambda; = 1, 3, 5); mavi: Richardson eğrisi; yeşil: ekstrapolasyon ve ideal değer.</span><span lang="en">Yellow: noisy expectation values (&lambda; = 1, 3, 5); blue: Richardson curve; green: extrapolation and ideal value.</span></figcaption>
+          </figure>
+          <div class="prose">
+            <h3><span lang="tr">Referans koşu</span><span lang="en">Reference run</span></h3>
+            <p><span lang="tr">6 kübitlik 3-düzenli Max-Cut, p = 1, %0,1 tek kübit ve %1 iki kübit depolarizasyon: Richardson ZNE mutlak hatayı gürültülü değere göre 56,76 kat azaltır. Bu, atış gürültüsü olmayan kesin bir hesaptır; gerçek cihazlarda tutarlı hatalar, çapraz konuşma ve sızıntı da vardır.</span><span lang="en">6-qubit 3-regular Max-Cut, p = 1, 0.1% one-qubit and 1% two-qubit depolarizing noise: Richardson ZNE reduces the absolute error 56.76 times relative to the noisy value. This is an exact calculation without shot noise; real devices also have coherent errors, crosstalk and leakage.</span></p>
+            <h3>Mitiq</h3>
+            <p><span lang="tr"><code>run_with_mitiq</code> aynı deneyi <code>mitiq.zne.execute_with_zne</code>, <code>RichardsonFactory</code> ve <code>fold_gates_at_random</code> ile aynı kanalları taşıyan bir Cirq devresinde tekrarlar; iki yolun sonuçları karşılaştırılabilir.</span><span lang="en"><code>run_with_mitiq</code> repeats the experiment through <code>mitiq.zne.execute_with_zne</code>, <code>RichardsonFactory</code> and <code>fold_gates_at_random</code> on a Cirq circuit with the same channels, so both paths can be compared.</span></p>
+            <h3>IBM Quantum Heron r2</h3>
+            <p><span lang="tr">Kuru çalıştırma devreyi {rz, sx, x, cz} kapılarına yeniden yazar ve varsayılan Heron sınıfı hata oranlarıyla örnekler. Gerçek koşu için <code>IBM_QUANTUM_TOKEN</code> ve <code>quboforge[ibm]</code> yeterlidir; heavy-hex yerleşimi Qiskit transpiler ile yapılır.</span><span lang="en">The dry run rewrites the circuit to {rz, sx, x, cz} and samples under assumed Heron-class error rates. A real run needs only <code>IBM_QUANTUM_TOKEN</code> and <code>quboforge[ibm]</code>; heavy-hex layout is done by the Qiskit transpiler.</span> <a href="../docs/#cli"><span lang="tr">CLI rehberi</span><span lang="en">CLI guide</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker"><span lang="tr">Sık sorulan sorular</span><span lang="en">Frequently asked questions</span></span>
+          <h2 class="h-lg"><span lang="tr">QAOA, ZNE ve donanım hakkında</span><span lang="en">About QAOA, ZNE and hardware</span></h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary><span><span lang="tr">QuboForge kuantum üstünlüğü iddia ediyor mu?</span><span lang="en">Does QuboForge claim quantum advantage?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">Hayır. dSB ve bSB klasik, kuantum-ilhamlı sezgisellerdir. QAOA aynı örnekler üzerinde karşılaştırılan kapı modeli karşılığıdır; amaç aynı problemi her iki dünyada da tekrarlanabilir şekilde çalıştırmaktır.</span><span lang="en">No. dSB and bSB are classical, quantum-inspired heuristics. QAOA is the gate-model counterpart compared on the same instances; the goal is to run the same problem reproducibly in both worlds.</span></div>
+          </details>
+          <details>
+            <summary><span><span lang="tr">Sıfır gürültü ekstrapolasyonu (ZNE) nasıl çalışır?</span><span lang="en">How does zero-noise extrapolation (ZNE) work?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">Her kapı G, G (G† G)^k ile değiştirilerek gürültü 1, 3 ve 5 kat büyütülür. Bu ölçeklerde ölçülen beklenen değerlerden Richardson ekstrapolasyonu ile sıfır gürültüdeki değer tahmin edilir. Okuma hatası katlamayla ölçeklenmediği için ZNE onu gidermez.</span><span lang="en">Each gate G is replaced by G (G† G)^k, scaling the noise by 1, 3 and 5. Richardson extrapolation estimates the zero-noise value from the expectation values measured at these scales. Readout error is not scaled by folding, so ZNE does not remove it.</span></div>
+          </details>
+          <details>
+            <summary><span><span lang="tr">IBM Heron r2 üzerinde çalıştırmak için ne gerekir?</span><span lang="en">What is needed to run on IBM Heron r2?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">Kuru çalıştırma için hiçbir hesap gerekmez: python -m quboforge.ibm_runtime --dry-run. Gerçek donanım için IBM_QUANTUM_TOKEN ortam değişkeni ve quboforge[ibm] ek paketi gerekir; kullanılabilir işlemcileri IBM Quantum Platform üzerinden kontrol edin.</span><span lang="en">The dry run needs no account: python -m quboforge.ibm_runtime --dry-run. Real hardware needs the IBM_QUANTUM_TOKEN environment variable and the quboforge[ibm] extra; check the available processors on the IBM Quantum Platform.</span></div>
+          </details>
+          <details>
+            <summary><span><span lang="tr">Üretilen devreyi Qiskit, PennyLane veya Cirq ile kullanabilir miyim?</span><span lang="en">Can I use the circuit with Qiskit, PennyLane or Cirq?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">Evet. OpenQASM 3.0 metni doğrudan içe aktarılabilir; ayrıca toQiskit SparsePauliOp listesi, toPennyLane qml.Hamiltonian kodu, to_cirq_circuit ve to_qiskit_circuit köprüleri ile to_dimod_bqm dönüşümü sağlanır.</span><span lang="en">Yes. The OpenQASM 3.0 text can be imported directly; in addition toQiskit gives a SparsePauliOp list, toPennyLane qml.Hamiltonian code, and there are to_cirq_circuit and to_qiskit_circuit bridges plus a to_dimod_bqm conversion.</span> <a href="../docs/#qasm"><span lang="tr">Kod örnekleri</span><span lang="en">Code samples</span></a></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cta">
+          <div class="cta-copy">
+            <span class="kicker"><span lang="tr">Araştırma iş birliği</span><span lang="en">Research collaboration</span></span>
+            <h2 class="h-lg"><span lang="tr">Üniversite, Ar-Ge merkezi veya hibe projeniz için ortak çalışalım.</span><span lang="en">Let's work together on your university, R&amp;D centre or grant project.</span></h2>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg><span><span lang="tr">Sanayi verisiyle QAOA ve dSB karşılaştırmalı çalışmaları</span><span lang="en">QAOA versus dSB studies on industrial data</span></span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg><span><span lang="tr">Apache-2.0 kodla tekrarlanabilir makale ekleri</span><span lang="en">Reproducible paper supplements with Apache-2.0 code</span></span></li>
+            </ul>
+          </div>
+          <div class="cta-side">
+            <a class="contact-line" href="https://wa.me/905017037004" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" /></svg><span><small>WhatsApp</small><b>0501 703 70 04</b></span></a>
+            <a class="contact-line" href="../research/#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" /></svg><span><small><span lang="tr">Atıf</span><span lang="en">Citation</span></small><b>CITATION.cff &middot; BibTeX</b></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg><span class="logo-text"><b>o2io</b> &middot; QuboForge</span></a>
+          <p><span lang="tr">Kuantum-ilhamlı kombinatoryal optimizasyon motoru. Sanayi, akademi ve araştırma için açık kaynak.</span><span lang="en">Quantum-inspired combinatorial optimisation engine. Open source for industry, academia and research.</span></p>
+        </div>
+        <div>
+          <h4><span lang="tr">Ürün</span><span lang="en">Product</span></h4>
+          <ul>
+            <li><a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a></li>
+            <li><a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a></li>
+            <li><a href="../docs/#rest-api">REST API</a></li>
+            <li><a href="../research/"><span lang="tr">Araştırma</span><span lang="en">Research</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="tr">Çözümler</span><span lang="en">Solutions</span></h4>
+          <ul>
+            <li><a href="../kesim-optimizasyonu-qubo/"><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></a></li>
+            <li><a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a></li>
+            <li><a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a></li>
+            <li><a href="./" aria-current="page">OpenQASM, QAOA, ZNE</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="tr">İletişim</span><span lang="en">Contact</span></h4>
+          <ul>
+            <li><a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a></li>
+            <li><a href="https://asistan.o2io.com.tr/" rel="noopener">asistan.o2io.com.tr</a></li>
+            <li><a href="https://o2io.com.tr/" rel="noopener">o2io.com.tr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span data-year>2026</span> o2io &middot; QuboForge v5.0.0 &middot; Apache-2.0</span>
+        <span><span lang="tr">dSB ve bSB klasik, kuantum-ilhamlı sezgisellerdir; kuantum üstünlüğü iddiası yoktur.</span><span lang="en">dSB and bSB are classical, quantum-inspired heuristics; no quantum-advantage claim is made.</span></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "title": "QuboForge 5.0.0: QUBO/Ising optimisation, OpenQASM 3.0 QAOA, lattice-SVP and post-quantum TLS readiness",
+  "upload_type": "software",
+  "version": "5.0.0",
+  "publication_date": "2026-12-04",
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "creators": [
+    { "name": "o2io" }
+  ],
+  "description": "Discrete and ballistic simulated bifurcation with an optional NumPy batch kernel, classical baselines, an exact statevector QAOA simulator, OpenQASM 3.0 emission, noisy density-matrix QAOA with gate folding and Richardson zero-noise extrapolation (Mitiq bridge), an IBM Quantum Heron r2 runner with a local dry-run mode, Cirq / dimod / Qiskit bridges, and five industrial compilers: 2D cutting stock (guillotine, 2/3-stage and Maximal-Rectangles placement), capacitated vehicle routing, shift rostering, 3D container loading and PV + battery energy arbitrage. JavaScript (Node.js and browser) and pure-Python implementations. Benchmark tables are generated from measured values by benchmarks/run-benchmarks.mjs.",
+  "keywords": [
+    "qubo",
+    "ising",
+    "simulated bifurcation",
+    "qaoa",
+    "openqasm 3",
+    "zero-noise extrapolation",
+    "mitiq",
+    "cutting stock",
+    "vehicle routing",
+    "rostering",
+    "bin packing",
+    "energy arbitrage"
+  ]
+}

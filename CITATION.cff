@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+message: "If you use QuboForge in research, please cite it with the metadata below."
+title: "QuboForge: QUBO/Ising optimisation, OpenQASM 3.0 QAOA, lattice-SVP and post-quantum TLS readiness"
+type: software
+version: 5.0.0
+date-released: 2026-12-04
+license: Apache-2.0
+repository-code: "https://github.com/ocakciomursel-pixel/quboforge"
+url: "https://quantum.o2io.com.tr"
+authors:
+  - name: "o2io"
+keywords:
+  - qubo
+  - ising
+  - simulated bifurcation
+  - qaoa
+  - openqasm 3
+  - zero-noise extrapolation
+  - cutting stock
+  - vehicle routing
+  - rostering
+  - bin packing
+  - energy arbitrage
+abstract: >-
+  QuboForge solves QUBO and Ising problems with discrete and ballistic
+  simulated bifurcation, compares them with classical baselines on identical
+  seeded instances, and emits the same problems as OpenQASM 3.0 QAOA circuits
+  that are simulated exactly, under depolarizing noise with gate folding and
+  Richardson zero-noise extrapolation, or rehearsed for IBM Heron r2
+  processors. Five industrial compilers (2D cutting stock with guillotine and
+  Maximal-Rectangles placement, capacitated vehicle routing, shift rostering,
+  3D container loading and photovoltaic plus battery energy arbitrage) decode
+  solver output into plans checked by independent validators. JavaScript and
+  pure-Python implementations share one API; benchmark tables are generated
+  by a script from measured values.
+references:
+  - type: article
+    title: "Combinatorial optimization by simulating adiabatic bifurcations in nonlinear Hamiltonian systems"
+    authors:
+      - family-names: Goto
+        given-names: Hayato
+      - family-names: Tatsumura
+        given-names: Kosuke
+      - family-names: Dixon
+        given-names: Alexander R.
+    journal: "Science Advances"
+    volume: 5
+    year: 2019
+  - type: article
+    title: "Digital zero noise extrapolation for quantum error mitigation"
+    authors:
+      - family-names: Giurgica-Tiron
+        given-names: Tudor
+      - family-names: Hindy
+        given-names: Yousef
+      - family-names: LaRose
+        given-names: Ryan
+      - family-names: Mari
+        given-names: Andrea
+      - family-names: Zeng
+        given-names: William J.
+    conference:
+      name: "IEEE International Conference on Quantum Computing and Engineering (QCE)"
+    year: 2020

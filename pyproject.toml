@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quboforge"
+version = "5.0.0"
+description = "Quantum-inspired optimisation, five industrial QUBO compilers, an exact bounded lattice-SVP QUBO and LLL benchmark, and OpenQASM 3.0 QAOA."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "o2io" }]
+keywords = [
+    "qubo", "ising", "simulated-bifurcation", "qaoa", "openqasm3", "zero-noise-extrapolation", "mitiq",
+    "quantum-inspired", "cutting-stock", "guillotine", "cvrp", "rostering", "bin-packing", "energy", "optimization",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Manufacturing",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+# The core has no mandatory dependencies; every integration below is optional
+# and imported lazily.
+dependencies = []
+
+[project.optional-dependencies]
+numpy = ["numpy>=1.22"]
+mitiq = ["mitiq>=0.30", "cirq-core>=1.2"]
+ibm = ["qiskit>=1.0", "qiskit-ibm-runtime>=0.40"]
+dwave = ["dimod>=0.12"]
+qiskit = ["qiskit>=1.0"]
+pennylane = ["pennylane>=0.36"]
+all = ["numpy>=1.22", "mitiq>=0.30", "cirq-core>=1.2", "qiskit>=1.0", "qiskit-ibm-runtime>=0.40", "dimod>=0.12"]
+
+[project.scripts]
+quboforge-ibm = "quboforge.ibm_runtime:main"
+
+[tool.setuptools]
+package-dir = { "" = "python" }
+packages = ["quboforge", "quboforge.compilers"]

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="tr" data-theme="dark" data-title-en="Research: mathematical formulation, benchmarks and citation | QuboForge v5.0.0 | o2io">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Akademik Araştırma: Matematiksel Formülasyon, Benchmark ve Atıf | QuboForge v5.0.0 | o2io</title>
+  <meta name="description" content="QuboForge matematiği: QUBO ve Ising dönüşümü, ayrık ve balistik simüle edilmiş çatallanma, QAOA, kapı katlama ve Richardson sıfır gürültü ekstrapolasyonu, tekrarlanabilir benchmark metodolojisi, CITATION.cff ve BibTeX.">
+  <link rel="canonical" href="https://quantum.o2io.com.tr/research/">
+  <link rel="alternate" hreflang="tr" href="https://quantum.o2io.com.tr/research/">
+  <link rel="alternate" hreflang="en" href="https://quantum.o2io.com.tr/research/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://quantum.o2io.com.tr/research/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="o2io quantum">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="QuboForge araştırma: QUBO, simüle edilmiş çatallanma ve ZNE | o2io">
+  <meta property="og:description" content="Denklemler, benchmark metodolojisi, CITATION.cff ve BibTeX ile açık bilim yol haritası.">
+  <meta property="og:url" content="https://quantum.o2io.com.tr/research/">
+  <meta property="og:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta name="theme-color" content="#0a0e0c">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "QuboForge: quantum-inspired QUBO/Ising optimisation with an OpenQASM 3.0 QAOA bridge, zero-noise extrapolation and industrial compilers",
+        "inLanguage": ["tr", "en"],
+        "url": "https://quantum.o2io.com.tr/research/",
+        "datePublished": "2026-12-02",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "keywords": "QUBO, Ising, simulated bifurcation, QAOA, OpenQASM 3, zero-noise extrapolation, cutting stock, vehicle routing, rostering, bin packing, energy arbitrage",
+        "author": { "@type": "Organization", "name": "o2io", "url": "https://o2io.com.tr/" },
+        "about": { "@id": "https://quantum.o2io.com.tr/#code" },
+        "citation": [
+          "H. Goto, K. Tatsumura, A. R. Dixon, Science Advances 5, eaav2372 (2019)",
+          "H. Goto et al., Science Advances 7, eabe7953 (2021)",
+          "E. Farhi, J. Goldstone, S. Gutmann, arXiv:1411.4028 (2014)",
+          "T. Giurgica-Tiron et al., IEEE QCE (2020)",
+          "R. LaRose et al., Quantum 6, 774 (2022)",
+          "A. Cross et al., ACM Transactions on Quantum Computing 3 (2022)",
+          "A. Lucas, Frontiers in Physics 2 (2014)"
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://quantum.o2io.com.tr/#code",
+        "name": "QuboForge",
+        "version": "5.0.0",
+        "programmingLanguage": ["JavaScript", "Python"],
+        "runtimePlatform": ["Node.js 18+", "Python 3.9+", "Web browser"],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "author": { "@type": "Organization", "name": "o2io" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "quantum.o2io.com.tr", "item": "https://quantum.o2io.com.tr/" },
+          { "@type": "ListItem", "position": 2, "name": "Araştırma", "item": "https://quantum.o2io.com.tr/research/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="logo" href="../" aria-label="o2io QuboForge v5.0.0">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg>
+        <span class="logo-text"><b>o2io</b> &middot; QuboForge <small>v5.0.0</small></span>
+      </a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
+        <a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
+        <a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a>
+        <a href="./" aria-current="page"><span lang="tr">Araştırma &amp; Benchmark</span><span lang="en">Research &amp; Benchmarks</span></a>
+        <details>
+          <summary><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <div class="dropdown">
+            <a href="../kesim-optimizasyonu-qubo/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" /><path d="M3 11h11M14 4v16M14 15h7" /></svg><b><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></b><small><span lang="tr">Sac, MDF ve cam; giyotin ve Maximal-Rectangles</span><span lang="en">Sheet metal, MDF and glass; guillotine and Maximal-Rectangles</span></small></a>
+            <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="18" cy="18" r="2" /><path d="M7 18h9M6.4 16.4 17.6 7.6M18.6 8l-.4 8" /></svg><b><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></b><small><span lang="tr">CVRP filo rotalama ve 3B tır/konteyner yükleme</span><span lang="en">CVRP fleet routing and 3D truck/container loading</span></small></a>
+            <a href="../vardiya-ve-enerji-optimizasyonu/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg><b><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></b><small><span lang="tr">3 vardiya çizelgeleme, GES ve batarya arbitrajı</span><span lang="en">3-shift rostering, PV and battery arbitrage</span></small></a>
+            <a href="../openqasm-qaoa-ve-zne/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-6 3 4 5-2s3 5 5-1 3 4 4-2 2 1 4 0" /><path d="M3 20h18" /></svg><b>OpenQASM 3.0 &middot; QAOA &middot; ZNE</b><small><span lang="tr">Devre sentezi, Mitiq ve IBM Heron r2 köprüsü</span><span lang="en">Circuit synthesis, Mitiq and the IBM Heron r2 bridge</span></small></a>
+          </div>
+        </details>
+      </nav>
+      <div class="head-tools">
+        <div class="seg" role="group" aria-label="Dil / Language">
+          <button type="button" data-setlang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="siteTheme" aria-label="Renk temasını değiştir">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" /></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+        </button>
+        <a class="btn primary" href="../studio/"><span lang="tr">Stüdyoyu Aç</span><span lang="en">Open Studio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menü / Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+          <div class="menu-panel">
+            <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
+            <a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
+            <a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a>
+            <a href="./" aria-current="page"><span lang="tr">Araştırma &amp; Benchmark</span><span lang="en">Research &amp; Benchmarks</span></a>
+            <span class="menu-label"><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span></span>
+            <a href="../kesim-optimizasyonu-qubo/"><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></a>
+            <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a>
+            <a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a>
+            <a href="../openqasm-qaoa-ve-zne/">OpenQASM &middot; QAOA &middot; ZNE</a>
+            <a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="breadcrumb"><a href="../">quantum.o2io.com.tr</a><span>/</span><span lang="tr">Araştırma</span><span lang="en">Research</span></nav>
+        <span class="kicker"><span lang="tr">Açık bilim</span><span lang="en">Open science</span></span>
+        <h1 class="h-xl"><span lang="tr">Matematiksel formülasyon, benchmark ve atıf</span><span lang="en">Mathematical formulation, benchmarks and citation</span></h1>
+        <p class="lead"><span lang="tr">QuboForge'un her adımı yazılı bir denkleme karşılık gelir ve testler bu denklemleri sayısal olarak doğrular. dSB ve bSB klasik, kuantum-ilhamlı sezgisellerdir; QAOA aynı örnekler üzerinde karşılaştırılan kapı modeli karşılığıdır. Kuantum üstünlüğü iddiası yoktur.</span><span lang="en">Every step of QuboForge corresponds to a written equation, and the tests check these equations numerically. dSB and bSB are classical, quantum-inspired heuristics; QAOA is the gate-model counterpart compared on the same instances. No quantum-advantage claim is made.</span></p>
+      </div>
+    </section>
+
+    <div class="wrap docs">
+      <nav class="toc" aria-label="İçindekiler / Contents">
+        <b><span lang="tr">Formülasyon</span><span lang="en">Formulation</span></b>
+        <a href="#qubo-ising">QUBO &harr; Ising</a>
+        <a href="#sb"><span lang="tr">Simüle edilmiş çatallanma</span><span lang="en">Simulated bifurcation</span></a>
+        <a href="#qaoa">QAOA</a>
+        <a href="#zne"><span lang="tr">Kapı katlama ve ZNE</span><span lang="en">Gate folding and ZNE</span></a>
+        <a href="#compilers"><span lang="tr">Sanayi Hamiltonyenleri</span><span lang="en">Industrial Hamiltonians</span></a>
+        <b><span lang="tr">Bilim</span><span lang="en">Science</span></b>
+        <a href="#benchmark"><span lang="tr">Benchmark metodolojisi</span><span lang="en">Benchmark methodology</span></a>
+        <a href="#cite"><span lang="tr">Atıf</span><span lang="en">Citation</span></a>
+        <a href="#refs"><span lang="tr">Kaynaklar</span><span lang="en">References</span></a>
+        <a href="#roadmap"><span lang="tr">Yol haritası</span><span lang="en">Roadmap</span></a>
+      </nav>
+
+      <div class="prose">
+        <!-- ======================================================== QUBO <-> Ising -->
+        <section id="qubo-ising">
+          <h2>QUBO &harr; Ising</h2>
+          <p><span lang="tr">İkili değişkenler <math><msub><mi>x</mi><mi>i</mi></msub><mo>&isin;</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></math> ve spinler <math><msub><mi>s</mi><mi>i</mi></msub><mo>&isin;</mo><mo>{</mo><mo>&minus;</mo><mn>1</mn><mo>,</mo><mo>+</mo><mn>1</mn><mo>}</mo></math> arasındaki bağ <math><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>i</mi></msub><mo>)</mo><mo>/</mo><mn>2</mn></math> ile iki model aynı enerji manzarasını tanımlar.</span><span lang="en">With binary variables <math><msub><mi>x</mi><mi>i</mi></msub><mo>&isin;</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></math> and spins <math><msub><mi>s</mi><mi>i</mi></msub><mo>&isin;</mo><mo>{</mo><mo>&minus;</mo><mn>1</mn><mo>,</mo><mo>+</mo><mn>1</mn><mo>}</mo></math> linked by <math><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>i</mi></msub><mo>)</mo><mo>/</mo><mn>2</mn></math>, both models describe the same energy landscape.</span></p>
+          <figure class="eq">
+            <math display="block"><mrow><msub><mi>H</mi><mtext>QUBO</mtext></msub><mo>(</mo><mi mathvariant="bold">x</mi><mo>)</mo><mo>=</mo><msup><mi mathvariant="bold">x</mi><mo>&#x22A4;</mo></msup><mi>Q</mi><mi mathvariant="bold">x</mi><mo>+</mo><mi>c</mi><mspace width="1.2em"></mspace><mo>&harr;</mo><mspace width="1.2em"></mspace><msub><mi>H</mi><mtext>Ising</mtext></msub><mo>(</mo><mi mathvariant="bold">s</mi><mo>)</mo><mo>=</mo><mo>&minus;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi mathvariant="bold">s</mi><mo>&#x22A4;</mo></msup><mi>J</mi><mi mathvariant="bold">s</mi><mo>&minus;</mo><msup><mi mathvariant="bold">h</mi><mo>&#x22A4;</mo></msup><mi mathvariant="bold">s</mi><mo>+</mo><mtext>offset</mtext></mrow></math>
+            <figcaption><span class="eq-label">(1)</span><span>qubo_ising.mjs &middot; quboToIsing / isingToQubo</span></figcaption>
+          </figure>
+          <p><span lang="tr"><math><mi>S</mi><mo>=</mo><mo>(</mo><mi>Q</mi><mo>+</mo><msup><mi>Q</mi><mo>&#x22A4;</mo></msup><mo>)</mo><mo>/</mo><mn>2</mn></math> ile kesin dönüşüm:</span><span lang="en">With <math><mi>S</mi><mo>=</mo><mo>(</mo><mi>Q</mi><mo>+</mo><msup><mi>Q</mi><mo>&#x22A4;</mo></msup><mo>)</mo><mo>/</mo><mn>2</mn></math> the exact conversion is:</span></p>
+          <figure class="eq">
+            <math display="block"><mrow><msub><mi>J</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mo>&minus;</mo><mfrac><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mn>2</mn></mfrac><mspace width="0.4em"></mspace><mo>(</mo><mi>i</mi><mo>&ne;</mo><mi>j</mi><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><msub><mi>h</mi><mi>i</mi></msub><mo>=</mo><mo>&minus;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>&sum;</mo><mi>j</mi></munder><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="1em"></mspace><mtext>offset</mtext><mo>=</mo><mi>c</mi><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><munder><mo>&sum;</mo><mrow><mi>i</mi><mi>j</mi></mrow></munder><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><munder><mo>&sum;</mo><mi>i</mi></munder><msub><mi>S</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub></mrow></math>
+            <figcaption><span class="eq-label">(2)</span><span><span lang="tr">testler: |E<sub>QUBO</sub> &minus; E<sub>Ising</sub>| &lt; 10<sup>&minus;9</sup></span><span lang="en">tests: |E<sub>QUBO</sub> &minus; E<sub>Ising</sub>| &lt; 10<sup>&minus;9</sup></span></span></figcaption>
+          </figure>
+        </section>
+
+        <!-- ======================================================== SB -->
+        <section id="sb">
+          <h2><span lang="tr">Ayrık ve balistik simüle edilmiş çatallanma</span><span lang="en">Discrete and ballistic simulated bifurcation</span></h2>
+          <p><span lang="tr">Simüle edilmiş çatallanma (Goto ve ark., 2019 ve 2021), Kerr-parametrik osilatör ağının adyabatik çatallanmasını klasik olarak taklit eder. Pompa genliği <math><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> 0'dan <math><msub><mi>a</mi><mn>0</mn></msub></math>'a çıkarken her osilatör iki kararlı dala (<math><mi>x</mi><mo>&lt;</mo><mn>0</mn></math> veya <math><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>) çatallanır; dal işaretleri Ising spinleridir. Simplektik Euler adımı ve tam esnek olmayan duvarlar:</span><span lang="en">Simulated bifurcation (Goto et al., 2019 and 2021) classically mimics the adiabatic bifurcation of a network of Kerr parametric oscillators. As the pump amplitude <math><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> rises from 0 to <math><msub><mi>a</mi><mn>0</mn></msub></math>, each oscillator bifurcates into one of two stable branches (<math><mi>x</mi><mo>&lt;</mo><mn>0</mn></math> or <math><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>); the branch signs are the Ising spins. Symplectic Euler step with perfectly inelastic walls:</span></p>
+          <figure class="eq">
+            <math display="block"><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&larr;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>+</mo><mrow><mo>[</mo><mo>&minus;</mo><mo>(</mo><msub><mi>a</mi><mn>0</mn></msub><mo>&minus;</mo><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub><mo>(</mo><msub><mi>f</mi><mi>i</mi></msub><mo>(</mo><mi mathvariant="bold">x</mi><mo>)</mo><mo>+</mo><msub><mi>h</mi><mi>i</mi></msub><mo>)</mo><mo>]</mo></mrow><mi>&Delta;</mi><mi>t</mi><mo>,</mo><mspace width="1.2em"></mspace><msub><mi>x</mi><mi>i</mi></msub><mo>&larr;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msub><mi>a</mi><mn>0</mn></msub><msub><mi>y</mi><mi>i</mi></msub><mi>&Delta;</mi><mi>t</mi></mrow></math>
+            <figcaption><span class="eq-label">(3)</span><span>sb.mjs &middot; simulatedBifurcation</span></figcaption>
+          </figure>
+          <figure class="eq">
+            <math display="block"><mrow><mo>|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>|</mo><mo>&gt;</mo><mn>1</mn><mspace width="0.6em"></mspace><mo>&rArr;</mo><mspace width="0.6em"></mspace><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mo>sgn</mo><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mspace width="1.6em"></mspace><mtext>bSB:</mtext><mspace width="0.3em"></mspace><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><munder><mo>&sum;</mo><mi>j</mi></munder><msub><mi>J</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>x</mi><mi>j</mi></msub><mspace width="1.2em"></mspace><mtext>dSB:</mtext><mspace width="0.3em"></mspace><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><munder><mo>&sum;</mo><mi>j</mi></munder><msub><mi>J</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>sgn</mo><mo>(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>)</mo></mrow></math>
+            <figcaption><span class="eq-label">(4)</span><span><span lang="tr">dSB alanı ayrıklaştırarak analog hatayı bastırır</span><span lang="en">dSB discretises the field to suppress analog error</span></span></figcaption>
+          </figure>
+          <figure class="eq">
+            <math display="block"><mrow><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mn>0.5</mn><mspace width="0.2em"></mspace><msub><mi>a</mi><mn>0</mn></msub></mrow><mrow><msqrt><mi>N</mi></msqrt><mspace width="0.2em"></mspace><msub><mi>&sigma;</mi><mi>J</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1.2em"></mspace><msub><mi>c</mi><mn>0</mn></msub><mo>&le;</mo><mfrac><mrow><mn>0.6</mn><mspace width="0.2em"></mspace><mo>(</mo><mn>4</mn><mo>/</mo><mo>(</mo><msub><mi>a</mi><mn>0</mn></msub><mi>&Delta;</mi><msup><mi>t</mi><mn>2</mn></msup><mo>)</mo><mo>&minus;</mo><msub><mi>a</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mi>&rho;</mi><mo>(</mo><mi>J</mi><mo>)</mo></mrow></mfrac></mrow></math>
+            <figcaption><span class="eq-label">(5)</span><span><span lang="tr">ceza ağırlıklı QUBO'lar için doğrusal kararlılık sınırı</span><span lang="en">linear stability cap for penalty-heavy QUBOs</span></span></figcaption>
+          </figure>
+          <p><span lang="tr">Python NumPy arka ucu M yörüngeyi bir (M, N) matrisi <math><mi>X</mi></math> olarak tutar ve her adımda tek çarpım <math><mi>F</mi><mo>=</mo><mo>sgn</mo><mo>(</mo><mi>X</mi><mo>)</mo><msup><mi>J</mi><mo>&#x22A4;</mo></msup><mo>+</mo><mi>h</mi></math> hesaplar. Ana sayfadaki faz uzayı önizlemesi (3) ve (4) denklemlerinin 3-düzenli Max-Cut üzerindeki doğrudan bir uygulamasıdır.</span><span lang="en">The Python NumPy backend stores the M trajectories as an (M, N) matrix <math><mi>X</mi></math> and computes one product <math><mi>F</mi><mo>=</mo><mo>sgn</mo><mo>(</mo><mi>X</mi><mo>)</mo><msup><mi>J</mi><mo>&#x22A4;</mo></msup><mo>+</mo><mi>h</mi></math> per step. The phase-space preview on the home page is a direct implementation of equations (3) and (4) on 3-regular Max-Cut.</span></p>
+        </section>
+
+        <!-- ======================================================== QAOA -->
+        <section id="qaoa">
+          <h2>QAOA &middot; OpenQASM 3.0</h2>
+          <p><span lang="tr">Aynı Ising modeli maliyet Hamiltonyenine çevrilir; her ZZ terimi <code>cx; rz(2&gamma;w); cx</code>, karıştırıcı <code>rx(2&beta;)</code> olarak yazılır. 14 kübite kadar kesin durum vektörü kullanılır; bağımsız bir kapı seviyesi simülatörü üretilen OpenQASM metnini yeniden çalıştırır.</span><span lang="en">The same Ising model becomes the cost Hamiltonian; each ZZ term is written as <code>cx; rz(2&gamma;w); cx</code>, the mixer as <code>rx(2&beta;)</code>. An exact statevector is used up to 14 qubits; an independent gate-level simulator re-executes the emitted OpenQASM text.</span></p>
+          <figure class="eq">
+            <math display="block"><mrow><msub><mi>H</mi><mi>C</mi></msub><mo>=</mo><munder><mo>&sum;</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mo>(</mo><mo>&minus;</mo><msub><mi>J</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>)</mo><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mi>j</mi></msub><mo>+</mo><munder><mo>&sum;</mo><mi>i</mi></munder><msub><mi>h</mi><mi>i</mi></msub><msub><mi>Z</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.2em"></mspace><mo>|</mo><mi mathvariant="bold">&gamma;</mi><mo>,</mo><mi mathvariant="bold">&beta;</mi><mo>&#x27E9;</mo><mo>=</mo><munderover><mo>&prod;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><msup><mi>e</mi><mrow><mo>&minus;</mo><mi>i</mi><msub><mi>&beta;</mi><mi>k</mi></msub><msub><mi>H</mi><mi>M</mi></msub></mrow></msup><msup><mi>e</mi><mrow><mo>&minus;</mo><mi>i</mi><msub><mi>&gamma;</mi><mi>k</mi></msub><msub><mi>H</mi><mi>C</mi></msub></mrow></msup><msup><mrow><mo>|</mo><mo>+</mo><mo>&#x27E9;</mo></mrow><mrow><mo>&#x2297;</mo><mi>N</mi></mrow></msup></mrow></math>
+            <figcaption><span class="eq-label">(6)</span><span>quantum_bridge.mjs &middot; qaoaQasm3 / optimizeQaoa</span></figcaption>
+          </figure>
+        </section>
+
+        <!-- ======================================================== ZNE -->
+        <section id="zne">
+          <h2><span lang="tr">Kapı katlama ve Richardson ZNE</span><span lang="en">Gate folding and Richardson ZNE</span></h2>
+          <p><span lang="tr">Devre kesin bir yoğunluk matrisi üzerinde çalışır (JavaScript'te 8, saf Python'da 7 kübit). Her 1-kübit kapıdan sonra toplam hata olasılığı <math><msub><mi>p</mi><mn>1</mn></msub></math>, her 2-kübit kapıdan sonra <math><msub><mi>p</mi><mn>2</mn></msub></math> olan düzgün Pauli kanalı uygulanır:</span><span lang="en">The circuit runs on an exact density matrix (8 qubits in JavaScript, 7 in pure Python). After each 1-qubit gate a uniform Pauli channel with total error probability <math><msub><mi>p</mi><mn>1</mn></msub></math> is applied, after each 2-qubit gate one with <math><msub><mi>p</mi><mn>2</mn></msub></math>:</span></p>
+          <figure class="eq">
+            <math display="block"><mrow><mi>&rho;</mi><mo>&rarr;</mo><mo>(</mo><mn>1</mn><mo>&minus;</mo><mfrac><mrow><mn>4</mn><msub><mi>p</mi><mn>1</mn></msub></mrow><mn>3</mn></mfrac><mo>)</mo><mi>&rho;</mi><mo>+</mo><mfrac><mrow><mn>4</mn><msub><mi>p</mi><mn>1</mn></msub></mrow><mn>3</mn></mfrac><msub><mo>Tr</mo><mi>q</mi></msub><mo>(</mo><mi>&rho;</mi><mo>)</mo><mo>&#x2297;</mo><mfrac><mi>I</mi><mn>2</mn></mfrac><mo>,</mo><mspace width="1.2em"></mspace><mi>&rho;</mi><mo>&rarr;</mo><mo>(</mo><mn>1</mn><mo>&minus;</mo><mfrac><mrow><mn>16</mn><msub><mi>p</mi><mn>2</mn></msub></mrow><mn>15</mn></mfrac><mo>)</mo><mi>&rho;</mi><mo>+</mo><mfrac><mrow><mn>16</mn><msub><mi>p</mi><mn>2</mn></msub></mrow><mn>15</mn></mfrac><msub><mo>Tr</mo><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>(</mo><mi>&rho;</mi><mo>)</mo><mo>&#x2297;</mo><mfrac><mi>I</mi><mn>4</mn></mfrac></mrow></math>
+            <figcaption><span class="eq-label">(7)</span><span>noise_mitigation.mjs &middot; depolarize1 / depolarize2</span></figcaption>
+          </figure>
+          <p><span lang="tr">Kapı katlama gürültüyü tek sayılı bir çarpanla ölçekler; Richardson ekstrapolasyonu bu ölçeklerdeki beklenen değerlerden sıfır gürültü tahminini çıkarır:</span><span lang="en">Gate folding scales the noise by an odd factor; Richardson extrapolation recovers the zero-noise estimate from the expectation values at those scales:</span></p>
+          <figure class="eq">
+            <math display="block"><mrow><mi>G</mi><mo>&rarr;</mo><mi>G</mi><msup><mrow><mo>(</mo><msup><mi>G</mi><mo>&#x2020;</mo></msup><mi>G</mi><mo>)</mo></mrow><mi>k</mi></msup><mo>,</mo><mspace width="0.6em"></mspace><mi>&lambda;</mi><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mspace width="1.6em"></mspace><mi>E</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><munder><mo>&sum;</mo><mi>k</mi></munder><mi>E</mi><mo>(</mo><msub><mi>&lambda;</mi><mi>k</mi></msub><mo>)</mo><munder><mo>&prod;</mo><mrow><mi>j</mi><mo>&ne;</mo><mi>k</mi></mrow></munder><mfrac><msub><mi>&lambda;</mi><mi>j</mi></msub><mrow><msub><mi>&lambda;</mi><mi>j</mi></msub><mo>&minus;</mo><msub><mi>&lambda;</mi><mi>k</mi></msub></mrow></mfrac></mrow></math>
+            <figcaption><span class="eq-label">(8)</span><span>&lambda; &isin; {1, 3, 5} &middot; richardsonExtrapolate &middot; Mitiq RichardsonFactory</span></figcaption>
+          </figure>
+          <p><span lang="tr">Sonuçlar deterministiktir (atış gürültüsü yoktur). Okuma hatası katlamayla ölçeklenmez, bu yüzden ZNE onu gidermez. <code>run_with_mitiq</code> aynı deneyi <code>mitiq.zne.execute_with_zne</code>, <code>RichardsonFactory</code> ve <code>fold_gates_at_random</code> ile aynı kanalları taşıyan bir Cirq devresinde tekrarlar.</span><span lang="en">Results are deterministic (no shot noise). Readout error is not scaled by folding, so ZNE does not remove it. <code>run_with_mitiq</code> repeats the experiment through <code>mitiq.zne.execute_with_zne</code>, <code>RichardsonFactory</code> and <code>fold_gates_at_random</code> on a Cirq circuit with the same channels.</span></p>
+        </section>
+
+        <!-- ======================================================== compilers -->
+        <section id="compilers">
+          <h2><span lang="tr">Sanayi Hamiltonyenleri</span><span lang="en">Industrial Hamiltonians</span></h2>
+          <p><span lang="tr">Kesim stoğu, desen havuzu üzerinde tam örtme QUBO'su olarak yazılır; <math><msub><mi>A</mi><mrow><mi>k</mi><mi>p</mi></mrow></msub></math>, desen <math><mi>p</mi></math> içindeki <math><mi>k</mi></math> türü parça sayısı, <math><msub><mi>d</mi><mi>k</mi></msub></math> taleptir:</span><span lang="en">Cutting stock is written as an exact-cover QUBO over a pattern pool; <math><msub><mi>A</mi><mrow><mi>k</mi><mi>p</mi></mrow></msub></math> is the number of type-<math><mi>k</mi></math> parts in pattern <math><mi>p</mi></math>, <math><msub><mi>d</mi><mi>k</mi></msub></math> the demand:</span></p>
+          <figure class="eq">
+            <math display="block"><mrow><mi>H</mi><mo>=</mo><mi>&alpha;</mi><munder><mo>&sum;</mo><mi>p</mi></munder><msub><mi>x</mi><mi>p</mi></msub><mo>+</mo><mi>&lambda;</mi><munder><mo>&sum;</mo><mi>k</mi></munder><msup><mrow><mo>(</mo><munder><mo>&sum;</mo><mi>p</mi></munder><msub><mi>A</mi><mrow><mi>k</mi><mi>p</mi></mrow></msub><msub><mi>x</mi><mi>p</mi></msub><mo>&minus;</mo><msub><mi>d</mi><mi>k</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+            <figcaption><span class="eq-label">(9)</span><span>cutting_stock.mjs</span></figcaption>
+          </figure>
+          <p><span lang="tr">Vardiya çizelgesi; <math><msub><mi>x</mi><mrow><mi>e</mi><mi>d</mi><mi>s</mi></mrow></msub><mo>=</mo><mn>1</mn></math> çalışan <math><mi>e</mi></math>, gün <math><mi>d</mi></math>, vardiya <math><mi>s</mi></math> ise; kapsama, günlük tek vardiya, dinlenme, adil iş yükü ve tercih terimleri:</span><span lang="en">Shift roster; <math><msub><mi>x</mi><mrow><mi>e</mi><mi>d</mi><mi>s</mi></mrow></msub><mo>=</mo><mn>1</mn></math> if employee <math><mi>e</mi></math> works shift <math><mi>s</mi></math> on day <math><mi>d</mi></math>; coverage, one shift per day, rest, fair workload and preference terms:</span></p>
+          <figure class="eq">
+            <math display="block"><mrow><mi>H</mi><mo>=</mo><mi>A</mi><munder><mo>&sum;</mo><mrow><mi>d</mi><mo>,</mo><mi>s</mi></mrow></munder><msup><mrow><mo>(</mo><munder><mo>&sum;</mo><mi>e</mi></munder><msub><mi>x</mi><mrow><mi>e</mi><mi>d</mi><mi>s</mi></mrow></msub><mo>&minus;</mo><msub><mi>r</mi><mrow><mi>d</mi><mi>s</mi></mrow></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>B</mi><munder><mo>&sum;</mo><mrow><mi>e</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>s</mi><mo>&lt;</mo><msup><mi>s</mi><mo>&prime;</mo></msup></mrow></munder><msub><mi>x</mi><mrow><mi>e</mi><mi>d</mi><mi>s</mi></mrow></msub><msub><mi>x</mi><mrow><mi>e</mi><mi>d</mi><msup><mi>s</mi><mo>&prime;</mo></msup></mrow></msub><mo>+</mo><mi>C</mi><munder><mo>&sum;</mo><mtext>forbidden</mtext></munder><msub><mi>x</mi><mrow><mi>e</mi><mi>d</mi><mi>s</mi></mrow></msub><msub><mi>x</mi><mrow><mi>e</mi><mo>(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo>)</mo><msup><mi>s</mi><mo>&prime;</mo></msup></mrow></msub><mo>+</mo><mi>W</mi><munder><mo>&sum;</mo><mi>e</mi></munder><msup><mrow><mo>(</mo><munder><mo>&sum;</mo><mrow><mi>d</mi><mo>,</mo><mi>s</mi></mrow></munder><msub><mi>x</mi><mrow><mi>e</mi><mi>d</mi><mi>s</mi></mrow></msub><mo>&minus;</mo><mi>T</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+            <figcaption><span class="eq-label">(10)</span><span>shift_rostering.mjs</span></figcaption>
+          </figure>
+          <p><span lang="tr">CVRP, 3B yükleme ve enerji arbitrajı Hamiltonyenleri ilgili çözüm sayfalarında ve README'de verilmiştir. Enerji modelindeki ikinci dereceden terim, parçalı doğrusal alış/satış maliyetinin dışbükey bir vekilidir; raporlanan her maliyet kesin maliyettir.</span><span lang="en">The CVRP, 3D loading and energy arbitrage Hamiltonians are given on the solution pages and in the README. The quadratic term of the energy model is a convex surrogate of the piecewise-linear import/export cost; every reported cost is the exact cost.</span></p>
+        </section>
+
+        <!-- ======================================================== benchmark -->
+        <section id="benchmark">
+          <h2><span lang="tr">Tekrarlanabilir benchmark metodolojisi</span><span lang="en">Reproducible benchmark methodology</span></h2>
+          <ul>
+            <li><span lang="tr"><strong>Tohumlu örnekler.</strong> Her rastgele rutin bir tohum alır; amaç değerleri her makinede aynıdır, yalnızca süreler değişir. Süreler birkaç koşunun medyanıdır.</span><span lang="en"><strong>Seeded instances.</strong> Every stochastic routine takes a seed; objective values are identical on every machine, only times change. Times are medians of several runs.</span></li>
+            <li><span lang="tr"><strong>Aynı örnek, aynı tablo.</strong> Klasik referans (FFD, en yakın komşu, açgözlü çizelge, kural tabanlı batarya) ile QUBO yolları aynı girdide karşılaştırılır.</span><span lang="en"><strong>Same instance, same table.</strong> Classical references (FFD, nearest neighbour, greedy roster, rule-based battery) and the QUBO paths are compared on the same input.</span></li>
+            <li><span lang="tr"><strong>Güvenlik ağı kapalı.</strong> "QUBO" satırları güvenlik ağı kapalıyken raporlanır; ürünün döndürdüğü nihai plan ayrı bir satırdır. Onarım veya yerel arama katkısı, aynı işlemin klasik plana uygulandığı referans satırla ayrıştırılır.</span><span lang="en"><strong>Safeguard off.</strong> "QUBO" rows run with the safeguard disabled; the final plan returned by the product is a separate row. The contribution of repair or local search is isolated by a reference row that applies the same step to the classical plan.</span></li>
+            <li><span lang="tr"><strong>Bağımsız doğrulama.</strong> Her plan, çözücüden bağımsız bir doğrulayıcıdan geçer (çakışma, sınır, giyotin kesilebilirlik, kapasite, dinlenme, 3B kesişim, şarj durumu).</span><span lang="en"><strong>Independent validation.</strong> Every plan passes a validator that is independent of the solver (overlap, bounds, guillotine cuttability, capacity, rest, 3D intersection, state of charge).</span></li>
+            <li><span lang="tr"><strong>Elle yazılmış sayı yok.</strong> Tablolar <code>benchmarks/run-benchmarks.mjs</code> tarafından ölçülen değerlerden üretilir.</span><span lang="en"><strong>No hand-typed numbers.</strong> Tables are generated by <code>benchmarks/run-benchmarks.mjs</code> from measured values.</span></li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th><span lang="tr">Senaryo</span><span lang="en">Scenario</span></th><th><span lang="tr">Örnek</span><span lang="en">Instance</span></th><th><span lang="tr">Referans</span><span lang="en">Reference</span></th><th><span lang="tr">Metrik</span><span lang="en">Metric</span></th></tr></thead>
+              <tbody>
+                <tr><td>Max-Cut</td><td>G(n, 0.5), N = 60, 120</td><td>SA, tabu, greedy</td><td><span lang="tr">kesim, süre</span><span lang="en">cut, time</span></td></tr>
+                <tr><td>QAOA vs dSB</td><td><span lang="tr">3-düzenli, N = 10, 12</span><span lang="en">3-regular, N = 10, 12</span></td><td><span lang="tr">kapsamlı arama</span><span lang="en">exhaustive search</span></td><td><span lang="tr">oran, P(optimum)</span><span lang="en">ratio, P(optimum)</span></td></tr>
+                <tr><td><span lang="tr">Sac / MDF / cam kesim</span><span lang="en">Sheet / MDF / glass cutting</span></td><td><span lang="tr">68, 74, 51 parça</span><span lang="en">68, 74, 51 parts</span></td><td>FFD shelf</td><td><span lang="tr">plaka, fire</span><span lang="en">sheets, waste</span></td></tr>
+                <tr><td>CVRP</td><td><span lang="tr">24 teslimat, 4 araç</span><span lang="en">24 deliveries, 4 vehicles</span></td><td>NN, NN + 2-opt</td><td><span lang="tr">mesafe</span><span lang="en">distance</span></td></tr>
+                <tr><td><span lang="tr">Vardiya</span><span lang="en">Roster</span></td><td><span lang="tr">14 kişi, 7 gün, 3 vardiya</span><span lang="en">14 staff, 7 days, 3 shifts</span></td><td><span lang="tr">açgözlü + onarım</span><span lang="en">greedy + repair</span></td><td><span lang="tr">açık vardiya, ihlal</span><span lang="en">open slots, violations</span></td></tr>
+                <tr><td><span lang="tr">3B yükleme</span><span lang="en">3D loading</span></td><td><span lang="tr">70 koli, 20 ft</span><span lang="en">70 boxes, 20 ft</span></td><td><span lang="tr">hacim FFD</span><span lang="en">volume FFD</span></td><td><span lang="tr">konteyner, kesişim</span><span lang="en">containers, intersections</span></td></tr>
+                <tr><td><span lang="tr">Enerji</span><span lang="en">Energy</span></td><td><span lang="tr">400 kWp GES, 400 kWh batarya, 6 parti</span><span lang="en">400 kWp PV, 400 kWh battery, 6 batches</span></td><td><span lang="tr">kural tabanlı</span><span lang="en">rule-based</span></td><td><span lang="tr">günlük maliyet</span><span lang="en">daily cost</span></td></tr>
+                <tr><td>ZNE</td><td><span lang="tr">6 kübit, p = 1</span><span lang="en">6 qubits, p = 1</span></td><td><span lang="tr">gürültüsüz ideal</span><span lang="en">noise-free ideal</span></td><td><span lang="tr">mutlak hata</span><span lang="en">absolute error</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span class="label"><span lang="tr">yeniden üret</span><span lang="en">reproduce</span></span><button type="button" class="copy" data-copy="rep-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button></div>
+<pre><code id="rep-1">npm test                                       # 90+ node:test cases
+python -m unittest discover -s python/tests    # Python suite
+npm run bench                                  # writes benchmarks/results.json
+python python/benchmarks_py.py                 # pure vs NumPy kernels</code></pre>
+          </div>
+          <p><span lang="tr">Ana sayfadaki altı kart aynı <code>results.json</code> dosyasını okur. Ölçülen değerler ve bütün satırlar Canlı Stüdyo'nun "Hibe ve Benchmark" sekmesindedir.</span><span lang="en">The six cards on the home page read the same <code>results.json</code>. Measured values and every row are in the "Grant and Benchmarks" tab of the Live Studio.</span> <a href="../studio/#grant"><span lang="tr">Tabloları aç</span><span lang="en">Open the tables</span></a></p>
+        </section>
+
+        <!-- ======================================================== cite -->
+        <section id="cite">
+          <h2><span lang="tr">Atıf</span><span lang="en">Citation</span></h2>
+          <p><span lang="tr">QuboForge'u araştırmanızda kullanırsanız lütfen aşağıdaki meta veriyle atıf yapın. Depodaki <code>CITATION.cff</code> ve <code>.zenodo.json</code> aynı bilgiyi taşır.</span><span lang="en">If you use QuboForge in research, please cite it with the metadata below. <code>CITATION.cff</code> and <code>.zenodo.json</code> in the repository carry the same information.</span></p>
+          <div class="code" data-tabs>
+            <div class="code-bar" role="tablist">
+              <button type="button" role="tab" data-kind="bibtex" aria-controls="cite-bib" aria-selected="true">BibTeX</button>
+              <button type="button" role="tab" data-kind="cff" aria-controls="cite-cff" aria-selected="false">CITATION.cff</button>
+              <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+            </div>
+<pre id="cite-bib"><code>@software{quboforge_2026,
+  author   = {{o2io}},
+  title    = {{QuboForge}: quantum-inspired {QUBO}/{Ising} optimisation with an {OpenQASM} 3.0 {QAOA} bridge, zero-noise extrapolation and industrial compilers},
+  year     = {2026},
+  month    = dec,
+  version  = {5.0.0},
+  license  = {Apache-2.0},
+  url      = {https://quantum.o2io.com.tr/},
+  keywords = {qubo, ising, simulated bifurcation, qaoa, openqasm 3, zero-noise extrapolation}
+}</code></pre>
+<pre id="cite-cff" hidden><code>cff-version: 1.2.0
+message: "If you use QuboForge in research, please cite it with the metadata below."
+title: "QuboForge: quantum-inspired QUBO/Ising optimisation with an OpenQASM 3.0 QAOA bridge, zero-noise extrapolation and industrial compilers"
+type: software
+version: 5.0.0
+date-released: 2026-12-02
+license: Apache-2.0
+authors:
+  - name: "o2io"
+url: "https://quantum.o2io.com.tr/"
+keywords:
+  - qubo
+  - ising
+  - simulated bifurcation
+  - qaoa
+  - openqasm 3
+  - zero-noise extrapolation
+  - cutting stock
+  - vehicle routing
+  - rostering
+  - bin packing
+  - energy arbitrage</code></pre>
+          </div>
+        </section>
+
+        <!-- ======================================================== refs -->
+        <section id="refs">
+          <h2><span lang="tr">Kaynaklar</span><span lang="en">References</span></h2>
+          <ol class="refs">
+            <li>H. Goto, K. Tatsumura, A. R. Dixon, "Combinatorial optimization by simulating adiabatic bifurcations in nonlinear Hamiltonian systems", Science Advances 5, eaav2372 (2019).</li>
+            <li>H. Goto, K. Endo, M. Suzuki, Y. Sakai, T. Kanao, Y. Hamakawa, R. Hidaka, M. Yamasaki, K. Tatsumura, "High-performance combinatorial optimization based on classical mechanics", Science Advances 7, eabe7953 (2021).</li>
+            <li>E. Farhi, J. Goldstone, S. Gutmann, "A Quantum Approximate Optimization Algorithm", arXiv:1411.4028 (2014).</li>
+            <li>L. Zhou, S.-T. Wang, S. Choi, H. Pichler, M. D. Lukin, "Quantum Approximate Optimization Algorithm: Performance, Mechanism, and Implementation on Near-Term Devices", Physical Review X 10, 021067 (2020).</li>
+            <li>T. Giurgica-Tiron, Y. Hindy, R. LaRose, A. Mari, W. J. Zeng, "Digital zero noise extrapolation for quantum error mitigation", IEEE QCE (2020).</li>
+            <li>R. LaRose et al., "Mitiq: A software package for error mitigation on noisy quantum computers", Quantum 6, 774 (2022).</li>
+            <li>A. Cross et al., "OpenQASM 3: A Broader and Deeper Quantum Assembly Language", ACM Transactions on Quantum Computing 3 (2022).</li>
+            <li>A. Lucas, "Ising formulations of many NP problems", Frontiers in Physics 2 (2014).</li>
+            <li>J. Jylänki, "A Thousand Ways to Pack the Bin" (2010).</li>
+            <li>T. G. Crainic, G. Perboli, R. Tadei, "Extreme point-based heuristics for three-dimensional bin packing", INFORMS Journal on Computing 20 (2008).</li>
+          </ol>
+        </section>
+
+        <!-- ======================================================== roadmap -->
+        <section id="roadmap">
+          <h2><span lang="tr">Apache-2.0 açık bilim yol haritası</span><span lang="en">Apache-2.0 open-science roadmap</span></h2>
+          <p><span lang="tr">Yayınlanan sürüm ile planlanan işler ayrı tutulur; planlanan maddeler taahhüt değil, öncelik sırasıdır.</span><span lang="en">The released version and planned work are kept apart; planned items are a priority order, not a commitment.</span></p>
+          <div class="timeline">
+            <div><b>v0.4.0 &middot; 2026-12 &middot; <span lang="tr">yayında</span><span lang="en">released</span></b><p><span lang="tr">dSB/bSB (NumPy toplu çekirdek), OpenQASM 3.0 QAOA, yoğunluk matrisi gürültüsü ve Richardson ZNE, IBM Heron r2 kuru çalıştırma, beş sanayi derleyicisi, varsayılan olarak gerçek karayolu (OSRM / Google canlı trafik) üzerinde filo rotalama, file:// ile çalışan stüdyo, bu web platformu.</span><span lang="en">dSB/bSB (NumPy batch kernel), OpenQASM 3.0 QAOA, density-matrix noise and Richardson ZNE, IBM Heron r2 dry run, five industrial compilers, fleet routing on real roads (OSRM / Google live traffic) by default, a studio that runs from file://, this web platform.</span></p></div>
+            <div><b>v0.5 &middot; <span lang="tr">plan</span><span lang="en">planned</span></b><p><span lang="tr">Zenodo DOI ile arşivleme, Gset ve QPLIB üzerinde genişletilmiş benchmark paketi, gerçek Heron r2 koşularının kalibrasyon verisiyle yayımlanması.</span><span lang="en">Archiving with a Zenodo DOI, an extended benchmark suite on Gset and QPLIB, publishing real Heron r2 runs together with calibration data.</span></p></div>
+            <div><b>v0.6 &middot; <span lang="tr">plan</span><span lang="en">planned</span></b><p><span lang="tr">Tarayıcıda WebGPU dSB çekirdeği, kesim ve rota için ERP/MES bağlayıcı şablonları, çok amaçlı (fire ve süre) QUBO ağırlıklandırması.</span><span lang="en">A WebGPU dSB kernel in the browser, ERP/MES connector templates for cutting and routing, multi-objective (waste and time) QUBO weighting.</span></p></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg><span class="logo-text"><b>o2io</b> &middot; QuboForge</span></a>
+          <p><span lang="tr">Kuantum-ilhamlı kombinatoryal optimizasyon motoru. Sanayi, akademi ve araştırma için açık kaynak.</span><span lang="en">Quantum-inspired combinatorial optimisation engine. Open source for industry, academia and research.</span></p>
+        </div>
+        <div>
+          <h4><span lang="tr">Ürün</span><span lang="en">Product</span></h4>
+          <ul>
+            <li><a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a></li>
+            <li><a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a></li>
+            <li><a href="../docs/#rest-api">REST API</a></li>
+            <li><a href="./"><span lang="tr">Araştırma</span><span lang="en">Research</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="tr">Çözümler</span><span lang="en">Solutions</span></h4>
+          <ul>
+            <li><a href="../kesim-optimizasyonu-qubo/"><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></a></li>
+            <li><a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a></li>
+            <li><a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a></li>
+            <li><a href="../openqasm-qaoa-ve-zne/">OpenQASM, QAOA, ZNE</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="tr">İletişim</span><span lang="en">Contact</span></h4>
+          <ul>
+            <li><a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a></li>
+            <li><a href="https://asistan.o2io.com.tr/" rel="noopener">asistan.o2io.com.tr</a></li>
+            <li><a href="https://o2io.com.tr/" rel="noopener">o2io.com.tr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span data-year>2026</span> o2io &middot; QuboForge v5.0.0 &middot; Apache-2.0</span>
+        <span><span lang="tr">dSB ve bSB klasik, kuantum-ilhamlı sezgisellerdir; kuantum üstünlüğü iddiası yoktur.</span><span lang="en">dSB and bSB are classical, quantum-inspired heuristics; no quantum-advantage claim is made.</span></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    name: node ${{ matrix.node }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Bundle is up to date
+        run: node scripts/build-bundle.mjs --check
+      - name: Unit and integration tests
+        shell: bash
+        run: node --test test/*.test.mjs
+      - name: Benchmark smoke run
+        run: node benchmarks/run-benchmarks.mjs --quick
+
+  python:
+    name: python ${{ matrix.python }} (${{ matrix.extras }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11", "3.12", "3.13"]
+        extras: [none, numpy]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Optional NumPy backend
+        if: matrix.extras == 'numpy'
+        run: python -m pip install numpy
+      - name: Tests (standard library only unless numpy is installed)
+        run: python -m unittest discover -s python/tests -v
+      - name: Package builds
+        run: |
+          python -m pip install build
+          python -m build
+
+  integrations:
+    name: optional integrations (mitiq, cirq, dimod, qiskit)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ".[all]"
+      - run: python -m unittest discover -s python/tests -v
+      - name: IBM Heron r2 dry run (no account needed)
+        run: python -m quboforge.ibm_runtime --dry-run --nodes 6 --shots 2000
+
+  web:
+    name: web check (http and file, desktop and mobile, TR and EN)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright Chromium (check-only dependency)
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - run: node scripts/build-bundle.mjs
+      - run: node benchmarks/run-benchmarks.mjs --quick
+      - run: node kontrol/check-web.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-check
+          path: |
+            kontrol/*.png
+            kontrol/web-check-report.json

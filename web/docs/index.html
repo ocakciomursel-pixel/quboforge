@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="tr" data-theme="dark" data-title-en="Developer, SDK and REST API documentation | QuboForge v5.0.0 | o2io">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Geliştirici, SDK ve REST API Dokümantasyonu | QuboForge v5.0.0 | o2io</title>
+  <meta name="description" content="QuboForge v5.0.0 geliştirici rehberi: JavaScript ESM ve klasik bundle, Python + NumPy, IBM Quantum Heron r2 CLI, OpenQASM 3.0 ve Mitiq ZNE köprüsü, server.mjs JSON API için curl, fetch ve Python örnekleri.">
+  <link rel="canonical" href="https://quantum.o2io.com.tr/docs/">
+  <link rel="alternate" hreflang="tr" href="https://quantum.o2io.com.tr/docs/">
+  <link rel="alternate" hreflang="en" href="https://quantum.o2io.com.tr/docs/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://quantum.o2io.com.tr/docs/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="o2io quantum">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="QuboForge SDK ve REST API Dokümantasyonu | o2io">
+  <meta property="og:description" content="JavaScript, Python, CLI, OpenQASM 3.0, Mitiq ZNE ve 10 JSON API ucu için kopyalanabilir örnekler.">
+  <meta property="og:url" content="https://quantum.o2io.com.tr/docs/">
+  <meta property="og:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta name="theme-color" content="#0a0e0c">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "QuboForge v5.0.0 SDK ve REST API dokümantasyonu",
+        "inLanguage": ["tr", "en"],
+        "url": "https://quantum.o2io.com.tr/docs/",
+        "proficiencyLevel": "Expert",
+        "dependencies": "Node.js 18+ or Python 3.9+; optional: numpy, mitiq, cirq, qiskit, qiskit-ibm-runtime, dimod, pennylane",
+        "about": { "@id": "https://quantum.o2io.com.tr/#code" },
+        "publisher": { "@type": "Organization", "name": "o2io", "url": "https://o2io.com.tr/" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://quantum.o2io.com.tr/#code",
+        "name": "QuboForge",
+        "version": "5.0.0",
+        "programmingLanguage": ["JavaScript", "Python"],
+        "runtimePlatform": ["Node.js 18+", "Python 3.9+", "Web browser"],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "author": { "@type": "Organization", "name": "o2io" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "quantum.o2io.com.tr", "item": "https://quantum.o2io.com.tr/" },
+          { "@type": "ListItem", "position": 2, "name": "Dokümantasyon", "item": "https://quantum.o2io.com.tr/docs/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="logo" href="../" aria-label="o2io QuboForge v5.0.0">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg>
+        <span class="logo-text"><b>o2io</b> &middot; QuboForge <small>v5.0.0</small></span>
+      </a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
+        <a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
+        <a href="./" aria-current="page"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a>
+        <a href="../research/"><span lang="tr">Araştırma &amp; Benchmark</span><span lang="en">Research &amp; Benchmarks</span></a>
+        <details>
+          <summary><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <div class="dropdown">
+            <a href="../kesim-optimizasyonu-qubo/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" /><path d="M3 11h11M14 4v16M14 15h7" /></svg><b><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></b><small><span lang="tr">Sac, MDF ve cam; giyotin ve Maximal-Rectangles</span><span lang="en">Sheet metal, MDF and glass; guillotine and Maximal-Rectangles</span></small></a>
+            <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="18" cy="18" r="2" /><path d="M7 18h9M6.4 16.4 17.6 7.6M18.6 8l-.4 8" /></svg><b><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></b><small><span lang="tr">CVRP filo rotalama ve 3B tır/konteyner yükleme</span><span lang="en">CVRP fleet routing and 3D truck/container loading</span></small></a>
+            <a href="../vardiya-ve-enerji-optimizasyonu/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg><b><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></b><small><span lang="tr">3 vardiya çizelgeleme, GES ve batarya arbitrajı</span><span lang="en">3-shift rostering, PV and battery arbitrage</span></small></a>
+            <a href="../openqasm-qaoa-ve-zne/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-6 3 4 5-2s3 5 5-1 3 4 4-2 2 1 4 0" /><path d="M3 20h18" /></svg><b>OpenQASM 3.0 &middot; QAOA &middot; ZNE</b><small><span lang="tr">Devre sentezi, Mitiq ve IBM Heron r2 köprüsü</span><span lang="en">Circuit synthesis, Mitiq and the IBM Heron r2 bridge</span></small></a>
+          </div>
+        </details>
+      </nav>
+      <div class="head-tools">
+        <div class="seg" role="group" aria-label="Dil / Language">
+          <button type="button" data-setlang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="siteTheme" aria-label="Renk temasını değiştir">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" /></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+        </button>
+        <a class="btn primary" href="../studio/"><span lang="tr">Stüdyoyu Aç</span><span lang="en">Open Studio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menü / Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+          <div class="menu-panel">
+            <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
+            <a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
+            <a href="./" aria-current="page"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a>
+            <a href="../research/"><span lang="tr">Araştırma &amp; Benchmark</span><span lang="en">Research &amp; Benchmarks</span></a>
+            <span class="menu-label"><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span></span>
+            <a href="../kesim-optimizasyonu-qubo/"><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></a>
+            <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a>
+            <a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a>
+            <a href="../openqasm-qaoa-ve-zne/">OpenQASM &middot; QAOA &middot; ZNE</a>
+            <a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="breadcrumb"><a href="../">quantum.o2io.com.tr</a><span>/</span><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></nav>
+        <span class="kicker">SDK &middot; CLI &middot; REST API</span>
+        <h1 class="h-xl"><span lang="tr">Geliştirici, SDK ve REST API dokümantasyonu</span><span lang="en">Developer, SDK and REST API documentation</span></h1>
+        <p class="lead"><span lang="tr">Aynı API JavaScript (Node.js ve tarayıcı) ve saf Python'da bulunur. Zorunlu bağımlılık yoktur; NumPy, Mitiq, Cirq, Qiskit, dimod ve PennyLane yalnızca kullanıldığında yüklenir. Bütün örnekler kopyalanabilir ve tohumlu olduğu için tekrarlanabilir.</span><span lang="en">The same API exists in JavaScript (Node.js and browser) and pure Python. There are no mandatory dependencies; NumPy, Mitiq, Cirq, Qiskit, dimod and PennyLane are imported only when used. Every example can be copied and is seeded, so it is reproducible.</span></p>
+        <div class="facts">
+          <div class="fact"><small>Node.js</small><b>&ge; 18</b></div>
+          <div class="fact"><small>Python</small><b>&ge; 3.9</b></div>
+          <div class="fact"><small><span lang="tr">Zorunlu bağımlılık</span><span lang="en">Mandatory dependencies</span></small><b>0</b></div>
+          <div class="fact"><small><span lang="tr">JSON API ucu</span><span lang="en">JSON API endpoints</span></small><b>10</b></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap docs">
+      <nav class="toc" aria-label="İçindekiler / Contents">
+        <b><span lang="tr">Başlangıç</span><span lang="en">Getting started</span></b>
+        <a href="#kurulum"><span lang="tr">Kurulum</span><span lang="en">Installation</span></a>
+        <a href="#javascript">JavaScript ESM</a>
+        <a href="#bundle"><span lang="tr">Tarayıcı bundle</span><span lang="en">Browser bundle</span></a>
+        <a href="#python">Python + NumPy</a>
+        <b><span lang="tr">Kuantum köprüsü</span><span lang="en">Quantum bridge</span></b>
+        <a href="#cli">CLI &amp; IBM Heron r2</a>
+        <a href="#qasm">OpenQASM 3.0 &amp; ZNE</a>
+        <b>REST API</b>
+        <a href="#rest-api"><span lang="tr">Sunucu</span><span lang="en">Server</span></a>
+        <a href="#api-health">GET /api/health</a>
+        <a href="#api-benchmarks">GET /api/benchmarks</a>
+        <a href="#api-solve">POST /api/solve</a>
+        <a href="#api-qaoa">POST /api/qaoa</a>
+        <a href="#api-zne">POST /api/zne</a>
+        <a href="#api-cutting">POST /api/cutting-stock</a>
+        <a href="#api-cvrp">POST /api/cvrp</a>
+        <a href="#api-roster">POST /api/roster</a>
+        <a href="#api-load">POST /api/load-3d</a>
+        <a href="#api-energy">POST /api/energy</a>
+        <a href="#api-pqc">POST /api/pqc-audit</a>
+        <a href="#limitler"><span lang="tr">Sınırlar ve hatalar</span><span lang="en">Limits and errors</span></a>
+      </nav>
+
+      <div class="prose">
+        <!-- ======================================================== install -->
+        <section id="kurulum">
+          <h2><span lang="tr">Kurulum</span><span lang="en">Installation</span></h2>
+          <p><span lang="tr">Paket adı her iki dilde <code>quboforge</code>. Depoyu doğrudan kullanıyorsanız kurulum gerekmez: <code>src/index.mjs</code> ve <code>python/quboforge</code> olduğu gibi içe aktarılır.</span><span lang="en">The package is called <code>quboforge</code> in both languages. Working from the repository needs no install step: <code>src/index.mjs</code> and <code>python/quboforge</code> can be imported as they are.</span></p>
+          <div class="code" data-tabs>
+            <div class="code-bar" role="tablist">
+              <button type="button" role="tab" data-kind="npm" aria-controls="k-npm" aria-selected="true">npm</button>
+              <button type="button" role="tab" data-kind="pip" aria-controls="k-pip" aria-selected="false">pip</button>
+              <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+            </div>
+<pre id="k-npm"><code>npm i quboforge</code></pre>
+<pre id="k-pip" hidden><code>pip install quboforge
+pip install "quboforge[numpy]"   # NumPy batch kernel for dSB / bSB
+pip install "quboforge[mitiq]"   # Mitiq + Cirq for run_with_mitiq
+pip install "quboforge[ibm]"     # Qiskit + qiskit-ibm-runtime for Heron r2
+pip install "quboforge[dwave]"   # dimod BQM bridge</code></pre>
+          </div>
+        </section>
+
+        <!-- ======================================================== javascript -->
+        <section id="javascript">
+          <h2>JavaScript ESM</h2>
+          <p><span lang="tr">Çekirdek, Node.js 18+ ve modern tarayıcılarda değişmeden çalışan ES modüllerinden oluşur. <code>solve()</code> her çözücü için tek kapıdır ve hem QUBO hem Ising enerjisini (ikisi aynıdır) döndürür.</span><span lang="en">The core is a set of ES modules that run unchanged in Node.js 18+ and modern browsers. <code>solve()</code> is the single front door for every solver and returns the energy, identical in the QUBO and Ising picture.</span></p>
+          <div class="code">
+            <div class="code-bar"><span class="label">solve.mjs</span><button type="button" class="copy" data-copy="js-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button></div>
+<pre><code id="js-1">import * as qf from 'quboforge';            // or './src/index.mjs' from the repository
+
+// Max-Cut on a seeded 3-regular graph with discrete simulated bifurcation
+const ising = qf.maxCutToIsing(qf.randomRegularGraph(12, 3, 2026));
+const best = qf.solve(ising, { solver: 'dsb', seed: 1, steps: 600, nTrajectories: 32 });
+console.log(best.energy, best.x);             // x: 0/1 bits, spins: -1/+1
+
+// Your own QUBO as a dictionary {"i,j": weight}
+const qubo = qf.quboFromDict({ '0,0': -1, '0,1': 2, '1,1': -1 }, 2);
+console.log(qf.solve(qubo, { solver: 'bruteforce' }).energy);
+
+// Industrial compilers return baseline, optimized and validation
+const cut = qf.cuttingStock.solveCuttingStock(qf.cuttingStock.CUTTING_PRESETS.glass_facade);
+console.log(cut.baseline.sheetCount, cut.optimized.sheetCount, cut.validation.optimized.ok);
+
+const roster = qf.shiftRostering.solveRoster(qf.shiftRostering.ROSTER_PRESETS.factory_3shift);
+console.log(roster.optimized.assignmentCount, roster.optimized.hardViolations);</code></pre>
+          </div>
+          <p><span lang="tr">Çözücüler: <code>dsb</code>, <code>bsb</code>, <code>sa</code>, <code>tabu</code>, <code>greedy</code>, <code>bruteforce</code>, <code>qaoa</code>. Derleyiciler: <code>cuttingStock</code>, <code>cvrp</code>, <code>shiftRostering</code>, <code>binPacking3d</code>, <code>energyArbitrage</code>; gürültü ve ZNE için <code>noise</code>.</span><span lang="en">Solvers: <code>dsb</code>, <code>bsb</code>, <code>sa</code>, <code>tabu</code>, <code>greedy</code>, <code>bruteforce</code>, <code>qaoa</code>. Compilers: <code>cuttingStock</code>, <code>cvrp</code>, <code>shiftRostering</code>, <code>binPacking3d</code>, <code>energyArbitrage</code>; noise and ZNE live in <code>noise</code>.</span></p>
+        </section>
+
+        <!-- ======================================================== bundle -->
+        <section id="bundle">
+          <h2><span lang="tr">Tarayıcı: klasik bundle ve file://</span><span lang="en">Browser: classic bundle and file://</span></h2>
+          <p><span lang="tr">Tarayıcılar diskten açılan sayfalarda ES modülü içe aktarımlarını reddeder. Bu yüzden <code>scripts/build-bundle.mjs</code> aynı kaynakları tek bir klasik betiğe paketler: <code>quboforge.bundle.js</code>. Betik, kütüphaneyi <code>window.QuboForge</code> olarak sunar ve hem http:// hem file:// altında çalışır. Canlı Stüdyo bu yolu kullanır.</span><span lang="en">Browsers refuse ES module imports on pages opened from disk. <code>scripts/build-bundle.mjs</code> therefore packs the same sources into one classic script, <code>quboforge.bundle.js</code>. It exposes the library as <code>window.QuboForge</code> and works under http:// and file:// alike. The Live Studio uses exactly this path.</span></p>
+          <div class="code">
+            <div class="code-bar"><span class="label">index.html</span><button type="button" class="copy" data-copy="js-2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button></div>
+<pre><code id="js-2">&lt;script defer src=&quot;./quboforge.bundle.js&quot;&gt;&lt;/script&gt;
+&lt;script defer src=&quot;./my-app.js&quot;&gt;&lt;/script&gt;
+
+// my-app.js
+const Q = window.QuboForge;
+const res = Q.solve(Q.maxCutToIsing(Q.randomRegularGraph(16, 3, 7)), { solver: 'dsb', seed: 1 });
+document.title = 'energy ' + res.energy;</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span class="label"><span lang="tr">paketi yeniden üret</span><span lang="en">rebuild the bundle</span></span><button type="button" class="copy" data-copy="sh-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button></div>
+<pre><code id="sh-1">npm run build          # writes web/quboforge.bundle.js
+npm run build:check    # exit code 1 if the bundle is stale</code></pre>
+          </div>
+        </section>
+
+        <!-- ======================================================== python -->
+        <section id="python">
+          <h2>Python + NumPy</h2>
+          <p><span lang="tr">Saf Python paketi aynı modülleri yansıtır. NumPy kuruluysa <code>backend="auto"</code> bütün yörüngeleri tek bir (M, N) matrisi olarak işler; her adımda tek çarpım <code>F = sgn(X) J&#7488; + h</code> hesaplanır. Başlangıç koşulları saf arka uçla aynı tohumlu üreteçten gelir.</span><span lang="en">The pure-Python package mirrors the same modules. With NumPy installed, <code>backend="auto"</code> treats all trajectories as one (M, N) matrix and computes a single product <code>F = sgn(X) J&#7488; + h</code> per step. Initial conditions come from the same seeded generator as the pure backend.</span></p>
+          <div class="code">
+            <div class="code-bar"><span class="label">solve.py</span><button type="button" class="copy" data-copy="py-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button></div>
+<pre><code id="py-1">import quboforge as qf                     # or sys.path.insert(0, "python") in the repository
+
+ising = qf.max_cut_to_ising(qf.random_regular_graph(12, 3, seed=2026))
+fast = qf.dsb(ising, seed=1, steps=600, n_trajectories=32, backend="auto")
+print(fast["energy"], fast["params"]["backend"])   # "numpy" when NumPy is installed
+
+from quboforge.compilers import shift_rostering as ro
+plan = ro.solve_roster(ro.ROSTER_PRESETS["factory_3shift"], seed=1)
+print(plan["optimized"]["assignment_count"], plan["optimized"]["hard_violations"])</code></pre>
+          </div>
+        </section>
+
+        <!-- ======================================================== CLI -->
+        <section id="cli">
+          <h2>CLI &amp; IBM Quantum Heron r2</h2>
+          <p><span lang="tr">Kuru çalıştırma (<code>--dry-run</code>) devreyi {rz, sx, x, cz} yerel kapı kümesine yeniden yazar ve varsayılan Heron sınıfı hata oranlarıyla yerelde örnekler. Bu oranlar herhangi bir cihazın kalibrasyon verisi değildir. Gerçek donanım için <code>IBM_QUANTUM_TOKEN</code> ortam değişkenini ayarlayın; heavy-hex yerleşimi ve yönlendirme Qiskit transpiler tarafından yapılır.</span><span lang="en">The dry run (<code>--dry-run</code>) rewrites the circuit to the native {rz, sx, x, cz} gate set and samples locally under assumed Heron-class error rates. These rates are not calibration data of any device. For real hardware set <code>IBM_QUANTUM_TOKEN</code>; heavy-hex layout and routing are done by the Qiskit transpiler.</span></p>
+          <div class="code">
+            <div class="code-bar"><span class="label">shell</span><button type="button" class="copy" data-copy="sh-2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button></div>
+<pre><code id="sh-2"># local rehearsal, no account needed
+python -m quboforge.ibm_runtime --dry-run --nodes 6 --p 1 --shots 4000
+
+# real Heron r2 processor (ibm_fez, ibm_marrakesh, ibm_kingston)
+export IBM_QUANTUM_TOKEN=&lt;your API key&gt;
+python -m quboforge.ibm_runtime --backend ibm_fez --nodes 10 --p 1 --shots 4000</code></pre>
+          </div>
+          <div class="callout"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16h.01" /></svg><p><span lang="tr">Hesabınıza açık işlemcileri IBM Quantum Platform üzerinden kontrol edin. <code>IBM_QUANTUM_CHANNEL</code> ve <code>IBM_QUANTUM_INSTANCE</code> servis kanalını ve örneği değiştirir. Anahtarınızı depoya veya istemlere yazmayın.</span><span lang="en">Check which processors your account can use on the IBM Quantum Platform. <code>IBM_QUANTUM_CHANNEL</code> and <code>IBM_QUANTUM_INSTANCE</code> override the service channel and instance. Never commit your key or paste it into prompts.</span></p></div>
+        </section>
+
+        <!-- ======================================================== QASM -->
+        <section id="qasm">
+          <h2>OpenQASM 3.0 &amp; Mitiq ZNE</h2>
+          <p><span lang="tr">QAOA devresi OpenQASM 3.0 metni olarak üretilir: her ZZ terimi <code>cx; rz(2&gamma;w); cx</code>, karıştırıcı <code>rx(2&beta;)</code>. Bağımsız bir kapı seviyesi simülatörü üretilen metni yeniden yürütür. Gürültü modülü devreyi kesin yoğunluk matrisi üzerinde depolarizan kanallarla çalıştırır, kapıları 1, 3, 5 ölçeğinde katlar ve Richardson ile sıfır gürültüye ekstrapole eder.</span><span lang="en">The QAOA circuit is emitted as OpenQASM 3.0 text: each ZZ term as <code>cx; rz(2&gamma;w); cx</code>, mixer <code>rx(2&beta;)</code>. An independent gate-level simulator re-executes the emitted text. The noise module runs the circuit on an exact density matrix with depolarizing channels, folds gates at scales 1, 3, 5 and extrapolates to zero noise with Richardson.</span></p>
+          <div class="code" data-tabs>
+            <div class="code-bar" role="tablist">
+              <button type="button" role="tab" data-kind="js" aria-controls="q-js" aria-selected="true">JavaScript</button>
+              <button type="button" role="tab" data-kind="python" aria-controls="q-py" aria-selected="false">Python</button>
+              <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+            </div>
+<pre id="q-js"><code>import * as qf from 'quboforge';
+
+const model = qf.maxCutToIsing(qf.randomRegularGraph(6, 3, 3));
+const q = qf.optimizeQaoa(model, { p: 2, seed: 1 });
+console.log(q.approxRatio, q.qasm.split('\n')[0]);       // OPENQASM 3.0;
+console.log(qf.validateQasm3(q.qasm).ok);
+
+const zne = qf.noise.zneQaoa(model, { p: 1, p1: 0.001, p2: 0.01, scales: [1, 3, 5] });
+console.log(zne.ideal, zne.zne.richardson, zne.errors.unmitigated / zne.errors.richardson);
+
+console.log(qf.toQiskit(model).python);                   // SparsePauliOp.from_list([...])
+console.log(qf.toPennyLane(model).python);                // qml.Hamiltonian(...)</code></pre>
+<pre id="q-py" hidden><code>import quboforge as qf
+from quboforge import ecosystem, mitiq_bridge as mb
+
+model = qf.max_cut_to_ising(qf.random_regular_graph(4, 3, seed=1))
+z = qf.zne_qaoa(model, p=1, p1=0.001, p2=0.02)
+print(z["errors"]["unmitigated"], z["errors"]["richardson"])
+
+qasm = ecosystem.to_openqasm3(model, p=1, gammas=[0.3], betas=[0.2])
+circuit = ecosystem.to_qiskit_circuit(qasm)                # needs quboforge[ibm]
+
+if mb.mitiq_available():                                   # needs quboforge[mitiq]
+    out = mb.run_with_mitiq(model, [0.4], [0.3], p1=0.001, p2=0.02)
+    print(out["errors"]["mitigated"], out["errors"]["unmitigated"])</code></pre>
+          </div>
+        </section>
+
+        <!-- ======================================================== REST -->
+        <section id="rest-api">
+          <h2>REST API &middot; server.mjs</h2>
+          <p><span lang="tr"><code>server.mjs</code> sıfır bağımlılıklı bir Node.js HTTP sunucusudur: siteyi, Canlı Stüdyo'yu ve aşağıdaki JSON uçlarını sunar. Varsayılan olarak yalnızca <code>127.0.0.1</code> adresini dinler. Bütün POST gövdeleri JSON'dur; seçenekler sunucu tarafından beyaz listeyle süzülür ve sınırlanır.</span><span lang="en"><code>server.mjs</code> is a zero-dependency Node.js HTTP server: it serves the site, the Live Studio and the JSON endpoints below. By default it listens on <code>127.0.0.1</code> only. Every POST body is JSON; options are whitelisted and clamped by the server.</span></p>
+          <div class="code">
+            <div class="code-bar"><span class="label">shell</span><button type="button" class="copy" data-copy="sh-3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button></div>
+<pre><code id="sh-3">node server.mjs                          # http://127.0.0.1:8820
+PORT=9000 HOST=0.0.0.0 node server.mjs   # behind a reverse proxy</code></pre>
+          </div>
+
+          <article class="endpoint" id="api-health">
+            <div class="endpoint-head"><span class="verb get">GET</span><code>/api/health</code></div>
+            <p><span lang="tr">Sürüm, çözücü ve derleyici listesi ile site sayfalarını döndürür.</span><span lang="en">Returns the version, solver and compiler lists and the site pages.</span></p>
+            <div class="code" data-tabs>
+              <div class="code-bar" role="tablist">
+                <button type="button" role="tab" data-kind="curl" aria-controls="h-curl" aria-selected="true">curl</button>
+                <button type="button" role="tab" data-kind="fetch" aria-controls="h-fetch" aria-selected="false">fetch</button>
+                <button type="button" role="tab" data-kind="python" aria-controls="h-py" aria-selected="false">python</button>
+                <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+              </div>
+<pre id="h-curl"><code>curl -s http://127.0.0.1:8820/api/health</code></pre>
+<pre id="h-fetch" hidden><code>const health = await (await fetch('http://127.0.0.1:8820/api/health')).json();
+console.log(health.version, health.solvers, health.compilers);</code></pre>
+<pre id="h-py" hidden><code>import json, urllib.request
+health = json.load(urllib.request.urlopen("http://127.0.0.1:8820/api/health"))
+print(health["version"], health["compilers"])</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint" id="api-benchmarks">
+            <div class="endpoint-head"><span class="verb get">GET</span><code>/api/benchmarks</code></div>
+            <p><span lang="tr"><code>benchmarks/results.json</code> varsa <code>{ available: true, results }</code>, yoksa <code>{ available: false, hint }</code> döner.</span><span lang="en">Returns <code>{ available: true, results }</code> when <code>benchmarks/results.json</code> exists, otherwise <code>{ available: false, hint }</code>.</span></p>
+            <div class="code" data-tabs>
+              <div class="code-bar" role="tablist">
+                <button type="button" role="tab" data-kind="curl" aria-controls="b-curl" aria-selected="true">curl</button>
+                <button type="button" role="tab" data-kind="fetch" aria-controls="b-fetch" aria-selected="false">fetch</button>
+                <button type="button" role="tab" data-kind="python" aria-controls="b-py" aria-selected="false">python</button>
+                <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+              </div>
+<pre id="b-curl"><code>curl -s http://127.0.0.1:8820/api/benchmarks</code></pre>
+<pre id="b-fetch" hidden><code>const bench = await (await fetch('http://127.0.0.1:8820/api/benchmarks')).json();
+if (bench.available) console.log(bench.results.zne.errorReduction);</code></pre>
+<pre id="b-py" hidden><code>import json, urllib.request
+bench = json.load(urllib.request.urlopen("http://127.0.0.1:8820/api/benchmarks"))
+print(bench["available"])</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint" id="api-solve">
+            <div class="endpoint-head"><span class="verb">POST</span><code>/api/solve</code></div>
+            <p><span lang="tr">Gövde: <code>graph: { n, edges }</code> (Max-Cut) veya <code>qubo: { "i,j": w }</code> + isteğe bağlı <code>n</code>, <code>offset</code>; <code>solver</code> (<code>dsb</code> varsayılan) ve <code>options</code>. Yanıt: <code>energy</code>, <code>x</code>, <code>spins</code>, <code>elapsedMs</code>, <code>params</code>.</span><span lang="en">Body: <code>graph: { n, edges }</code> (Max-Cut) or <code>qubo: { "i,j": w }</code> with optional <code>n</code>, <code>offset</code>; <code>solver</code> (default <code>dsb</code>) and <code>options</code>. Response: <code>energy</code>, <code>x</code>, <code>spins</code>, <code>elapsedMs</code>, <code>params</code>.</span></p>
+            <div class="code" data-tabs>
+              <div class="code-bar" role="tablist">
+                <button type="button" role="tab" data-kind="curl" aria-controls="s-curl" aria-selected="true">curl</button>
+                <button type="button" role="tab" data-kind="fetch" aria-controls="s-fetch" aria-selected="false">fetch</button>
+                <button type="button" role="tab" data-kind="python" aria-controls="s-py" aria-selected="false">python</button>
+                <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+              </div>
+<pre id="s-curl"><code>curl -s -X POST http://127.0.0.1:8820/api/solve \
+  -H 'Content-Type: application/json' \
+  -d '{"graph":{"n":4,"edges":[[0,1],[1,2],[2,3],[3,0],[0,2]]},"solver":"dsb","options":{"seed":1,"steps":300,"nTrajectories":16}}'
+
+curl -s -X POST http://127.0.0.1:8820/api/solve \
+  -H 'Content-Type: application/json' \
+  -d '{"qubo":{"0,0":-1,"0,1":2,"1,1":-1},"n":2,"solver":"bruteforce"}'</code></pre>
+<pre id="s-fetch" hidden><code>const res = await fetch('http://127.0.0.1:8820/api/solve', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    graph: { n: 4, edges: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]] },
+    solver: 'dsb',
+    options: { seed: 1, steps: 300, nTrajectories: 16 },
+  }),
+});
+const { energy, x } = await res.json();</code></pre>
+<pre id="s-py" hidden><code>import json, urllib.request
+
+body = {"graph": {"n": 4, "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]]},
+        "solver": "dsb", "options": {"seed": 1, "steps": 300, "nTrajectories": 16}}
+req = urllib.request.Request("http://127.0.0.1:8820/api/solve", data=json.dumps(body).encode(),
+                             headers={"Content-Type": "application/json"})
+print(json.load(urllib.request.urlopen(req))["energy"])</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint" id="api-qaoa">
+            <div class="endpoint-head"><span class="verb">POST</span><code>/api/qaoa</code></div>
+            <p><span lang="tr">QAOA açılarını kesin durum vektörüyle optimize eder (en çok 14 kübit, <code>p</code> 1 ile 3 arası). Yanıt: <code>gammas</code>, <code>betas</code>, <code>expectation</code>, <code>groundEnergy</code>, <code>approxRatio</code>, <code>pOptimal</code>, <code>bestSample</code>, <code>qasm</code>.</span><span lang="en">Optimises QAOA angles on an exact statevector (at most 14 qubits, <code>p</code> from 1 to 3). Response: <code>gammas</code>, <code>betas</code>, <code>expectation</code>, <code>groundEnergy</code>, <code>approxRatio</code>, <code>pOptimal</code>, <code>bestSample</code>, <code>qasm</code>.</span></p>
+            <div class="code" data-tabs>
+              <div class="code-bar" role="tablist">
+                <button type="button" role="tab" data-kind="curl" aria-controls="qa-curl" aria-selected="true">curl</button>
+                <button type="button" role="tab" data-kind="fetch" aria-controls="qa-fetch" aria-selected="false">fetch</button>
+                <button type="button" role="tab" data-kind="python" aria-controls="qa-py" aria-selected="false">python</button>
+                <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+              </div>
+<pre id="qa-curl"><code>curl -s -X POST http://127.0.0.1:8820/api/qaoa \
+  -H 'Content-Type: application/json' \
+  -d '{"graph":{"n":6,"edges":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,3]]},"p":1,"seed":1}'</code></pre>
+<pre id="qa-fetch" hidden><code>const q = await (await fetch('http://127.0.0.1:8820/api/qaoa', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ graph: { n: 6, edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 3]] }, p: 1, seed: 1 }),
+})).json();
+console.log(q.approxRatio, q.qasm);</code></pre>
+<pre id="qa-py" hidden><code>import json, urllib.request
+
+body = {"graph": {"n": 6, "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 3]]}, "p": 1, "seed": 1}
+req = urllib.request.Request("http://127.0.0.1:8820/api/qaoa", data=json.dumps(body).encode(),
+                             headers={"Content-Type": "application/json"})
+q = json.load(urllib.request.urlopen(req))
+open("qaoa.qasm", "w").write(q["qasm"])</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint" id="api-zne">
+            <div class="endpoint-head"><span class="verb">POST</span><code>/api/zne</code></div>
+            <p><span lang="tr">Gürültülü QAOA + sıfır gürültü ekstrapolasyonu (en çok 8 kübit). <code>p1</code>, <code>p2</code>, <code>readout</code> hata oranları; <code>scales</code> en az iki farklı tek sayı (1 ile 9 arası). Yanıt: <code>ideal</code>, <code>noisy[]</code>, <code>zne.richardson</code>, <code>zne.linear</code>, <code>errors</code>, <code>qasm</code>.</span><span lang="en">Noisy QAOA + zero-noise extrapolation (at most 8 qubits). <code>p1</code>, <code>p2</code>, <code>readout</code> are error rates; <code>scales</code> needs at least two distinct odd integers between 1 and 9. Response: <code>ideal</code>, <code>noisy[]</code>, <code>zne.richardson</code>, <code>zne.linear</code>, <code>errors</code>, <code>qasm</code>.</span></p>
+            <div class="code" data-tabs>
+              <div class="code-bar" role="tablist">
+                <button type="button" role="tab" data-kind="curl" aria-controls="z-curl" aria-selected="true">curl</button>
+                <button type="button" role="tab" data-kind="fetch" aria-controls="z-fetch" aria-selected="false">fetch</button>
+                <button type="button" role="tab" data-kind="python" aria-controls="z-py" aria-selected="false">python</button>
+                <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+              </div>
+<pre id="z-curl"><code>curl -s -X POST http://127.0.0.1:8820/api/zne \
+  -H 'Content-Type: application/json' \
+  -d '{"graph":{"n":4,"edges":[[0,1],[1,2],[2,3],[3,0],[0,2]]},"p":1,"p1":0.001,"p2":0.02,"scales":[1,3,5]}'</code></pre>
+<pre id="z-fetch" hidden><code>const z = await (await fetch('http://127.0.0.1:8820/api/zne', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ graph: { n: 4, edges: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]] }, p: 1, p1: 0.001, p2: 0.02, scales: [1, 3, 5] }),
+})).json();
+console.log(z.ideal, z.zne.richardson, z.errors);</code></pre>
+<pre id="z-py" hidden><code>import json, urllib.request
+
+body = {"graph": {"n": 4, "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]]},
+        "p": 1, "p1": 0.001, "p2": 0.02, "scales": [1, 3, 5]}
+req = urllib.request.Request("http://127.0.0.1:8820/api/zne", data=json.dumps(body).encode(),
+                             headers={"Content-Type": "application/json"})
+print(json.load(urllib.request.urlopen(req))["errors"])</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint" id="api-cutting">
+            <div class="endpoint-head"><span class="verb">POST</span><code>/api/cutting-stock</code></div>
+            <p><span lang="tr">2B kesim planı. Gövde: <code>sheet: { w, h }</code>, <code>kerf</code> (mm), <code>parts[]</code> (<code>id</code>, <code>w</code>, <code>h</code>, <code>qty</code>, isteğe bağlı <code>rotate</code>), isteğe bağlı <code>cutMode</code> (<code>guillotine</code> veya <code>free</code>). Yanıt: <code>baseline</code>, <code>optimized.sheets[].placements</code>, <code>validation</code>, <code>families</code>.</span><span lang="en">2D cutting plan. Body: <code>sheet: { w, h }</code>, <code>kerf</code> (mm), <code>parts[]</code> (<code>id</code>, <code>w</code>, <code>h</code>, <code>qty</code>, optional <code>rotate</code>), optional <code>cutMode</code> (<code>guillotine</code> or <code>free</code>). Response: <code>baseline</code>, <code>optimized.sheets[].placements</code>, <code>validation</code>, <code>families</code>.</span></p>
+            <div class="code" data-tabs>
+              <div class="code-bar" role="tablist">
+                <button type="button" role="tab" data-kind="curl" aria-controls="c-curl" aria-selected="true">curl</button>
+                <button type="button" role="tab" data-kind="fetch" aria-controls="c-fetch" aria-selected="false">fetch</button>
+                <button type="button" role="tab" data-kind="python" aria-controls="c-py" aria-selected="false">python</button>
+                <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+              </div>
+<pre id="c-curl"><code>curl -s -X POST http://127.0.0.1:8820/api/cutting-stock \
+  -H 'Content-Type: application/json' \
+  -d '{"sheet":{"w":2800,"h":2100},"kerf":4,"cutMode":"guillotine","parts":[{"id":"A","w":800,"h":600,"qty":6},{"id":"B","w":1200,"h":400,"qty":4}]}'</code></pre>
+<pre id="c-fetch" hidden><code>const plan = await (await fetch('http://127.0.0.1:8820/api/cutting-stock', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    sheet: { w: 2800, h: 2100 }, kerf: 4, cutMode: 'guillotine',
+    parts: [{ id: 'A', w: 800, h: 600, qty: 6 }, { id: 'B', w: 1200, h: 400, qty: 4 }],
+  }),
+})).json();
+console.log(plan.baseline.sheetCount, plan.optimized.sheetCount, plan.validation.optimized.ok);</code></pre>
+<pre id="c-py" hidden><code>import json, urllib.request
+
+body = {"sheet": {"w": 2800, "h": 2100}, "kerf": 4, "cutMode": "guillotine",
+        "parts": [{"id": "A", "w": 800, "h": 600, "qty": 6}, {"id": "B", "w": 1200, "h": 400, "qty": 4}]}
+req = urllib.request.Request("http://127.0.0.1:8820/api/cutting-stock", data=json.dumps(body).encode(),
+                             headers={"Content-Type": "application/json"})
+plan = json.load(urllib.request.urlopen(req))
+print(plan["optimized"]["sheetCount"], plan["optimized"]["wastePct"])</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint" id="api-cvrp">
+            <div class="endpoint-head"><span class="verb">POST</span><code>/api/cvrp</code></div>
+            <p><span lang="tr">Kapasite kısıtlı araç rotalama. Gövde: <code>depot: { x, y }</code>, <code>customers[]</code> (<code>x</code>, <code>y</code>, <code>demand</code>), <code>vehicles</code>, <code>capacity</code>. Yanıt: <code>baseline</code>, <code>baseline2opt</code>, <code>optimized.routes</code>, <code>improvementPct</code>, <code>validation</code>.</span><span lang="en">Capacitated vehicle routing. Body: <code>depot: { x, y }</code>, <code>customers[]</code> (<code>x</code>, <code>y</code>, <code>demand</code>), <code>vehicles</code>, <code>capacity</code>. Response: <code>baseline</code>, <code>baseline2opt</code>, <code>optimized.routes</code>, <code>improvementPct</code>, <code>validation</code>.</span></p>
+            <div class="code" data-tabs>
+              <div class="code-bar" role="tablist">
+                <button type="button" role="tab" data-kind="curl" aria-controls="v-curl" aria-selected="true">curl</button>
+                <button type="button" role="tab" data-kind="fetch" aria-controls="v-fetch" aria-selected="false">fetch</button>
+                <button type="button" role="tab" data-kind="python" aria-controls="v-py" aria-selected="false">python</button>
+                <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+              </div>
+<pre id="v-curl"><code>curl -s -X POST http://127.0.0.1:8820/api/cvrp \
+  -H 'Content-Type: application/json' \
+  -d '{"depot":{"x":30,"y":30},"customers":[{"x":10,"y":12,"demand":8},{"x":48,"y":20,"demand":6},{"x":40,"y":52,"demand":9},{"x":14,"y":44,"demand":7}],"vehicles":2,"capacity":18}'</code></pre>
+<pre id="v-fetch" hidden><code>const routing = await (await fetch('http://127.0.0.1:8820/api/cvrp', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    depot: { x: 30, y: 30 },
+    customers: [{ x: 10, y: 12, demand: 8 }, { x: 48, y: 20, demand: 6 }, { x: 40, y: 52, demand: 9 }, { x: 14, y: 44, demand: 7 }],
+    vehicles: 2, capacity: 18,
+  }),
+})).json();
+console.log(routing.optimized.distance, routing.improvementPct);</code></pre>
+<pre id="v-py" hidden><code>import json, urllib.request
+
+body = {"depot": {"x": 30, "y": 30}, "vehicles": 2, "capacity": 18,
+        "customers": [{"x": 10, "y": 12, "demand": 8}, {"x": 48, "y": 20, "demand": 6},
+                      {"x": 40, "y": 52, "demand": 9}, {"x": 14, "y": 44, "demand": 7}]}
+req = urllib.request.Request("http://127.0.0.1:8820/api/cvrp", data=json.dumps(body).encode(),
+                             headers={"Content-Type": "application/json"})
+print(json.load(urllib.request.urlopen(req))["improvementPct"])</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint" id="api-roster">
+            <div class="endpoint-head"><span class="verb">POST</span><code>/api/roster</code></div>
+            <p><span lang="tr">Vardiya çizelgesi. Gövde: <code>demand</code> (gün &times; vardiya ihtiyaç matrisi), <code>employees[]</code> (<code>id</code>, isteğe bağlı <code>maxShifts</code>, <code>unavailable</code>, <code>avoid</code>), isteğe bağlı <code>shifts</code>, <code>minRestHours</code> (varsayılan 11). Yanıt: <code>baseline</code> ve <code>optimized</code> içinde <code>assignments[]</code>, <code>assignmentCount</code>, <code>grid</code>, <code>shortfall</code>, <code>hardViolations</code>.</span><span lang="en">Shift roster. Body: <code>demand</code> (day &times; shift requirement matrix), <code>employees[]</code> (<code>id</code>, optional <code>maxShifts</code>, <code>unavailable</code>, <code>avoid</code>), optional <code>shifts</code>, <code>minRestHours</code> (default 11). Response: <code>baseline</code> and <code>optimized</code> with <code>assignments[]</code>, <code>assignmentCount</code>, <code>grid</code>, <code>shortfall</code>, <code>hardViolations</code>.</span></p>
+            <div class="code" data-tabs>
+              <div class="code-bar" role="tablist">
+                <button type="button" role="tab" data-kind="curl" aria-controls="r-curl" aria-selected="true">curl</button>
+                <button type="button" role="tab" data-kind="fetch" aria-controls="r-fetch" aria-selected="false">fetch</button>
+                <button type="button" role="tab" data-kind="python" aria-controls="r-py" aria-selected="false">python</button>
+                <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+              </div>
+<pre id="r-curl"><code>curl -s -X POST http://127.0.0.1:8820/api/roster \
+  -H 'Content-Type: application/json' \
+  -d '{"demand":[[2,1,1],[2,1,1],[1,1,1]],"employees":[{"id":"a"},{"id":"b"},{"id":"c","avoid":["N"]},{"id":"d"},{"id":"e"},{"id":"f"}],"minRestHours":11}'</code></pre>
+<pre id="r-fetch" hidden><code>const roster = await (await fetch('http://127.0.0.1:8820/api/roster', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    demand: [[2, 1, 1], [2, 1, 1], [1, 1, 1]],
+    employees: [{ id: 'a' }, { id: 'b' }, { id: 'c', avoid: ['N'] }, { id: 'd' }, { id: 'e' }, { id: 'f' }],
+    minRestHours: 11,
+  }),
+})).json();
+console.log(roster.optimized.assignmentCount, roster.optimized.hardViolations);</code></pre>
+<pre id="r-py" hidden><code>import json, urllib.request
+
+body = {"demand": [[2, 1, 1], [2, 1, 1], [1, 1, 1]], "minRestHours": 11,
+        "employees": [{"id": "a"}, {"id": "b"}, {"id": "c", "avoid": ["N"]}, {"id": "d"}, {"id": "e"}, {"id": "f"}]}
+req = urllib.request.Request("http://127.0.0.1:8820/api/roster", data=json.dumps(body).encode(),
+                             headers={"Content-Type": "application/json"})
+plan = json.load(urllib.request.urlopen(req))["optimized"]
+print(len(plan["assignments"]), plan["hardViolations"])</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint" id="api-load">
+            <div class="endpoint-head"><span class="verb">POST</span><code>/api/load-3d</code></div>
+            <p><span lang="tr">3B tır/konteyner yükleme. Gövde: <code>container: { l, w, h, maxWeight }</code>, <code>boxes[]</code> (<code>id</code>, <code>l</code>, <code>w</code>, <code>h</code>, <code>weight</code>, <code>qty</code>, <code>rotate</code>: <code>none</code>, <code>upright</code> veya <code>all</code>), isteğe bağlı <code>minSupport</code>. Yanıt: <code>optimized.containers[].boxes</code>, <code>validation.optimized.intersections</code>.</span><span lang="en">3D truck/container loading. Body: <code>container: { l, w, h, maxWeight }</code>, <code>boxes[]</code> (<code>id</code>, <code>l</code>, <code>w</code>, <code>h</code>, <code>weight</code>, <code>qty</code>, <code>rotate</code>: <code>none</code>, <code>upright</code> or <code>all</code>), optional <code>minSupport</code>. Response: <code>optimized.containers[].boxes</code>, <code>validation.optimized.intersections</code>.</span></p>
+            <div class="code" data-tabs>
+              <div class="code-bar" role="tablist">
+                <button type="button" role="tab" data-kind="curl" aria-controls="l-curl" aria-selected="true">curl</button>
+                <button type="button" role="tab" data-kind="fetch" aria-controls="l-fetch" aria-selected="false">fetch</button>
+                <button type="button" role="tab" data-kind="python" aria-controls="l-py" aria-selected="false">python</button>
+                <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+              </div>
+<pre id="l-curl"><code>curl -s -X POST http://127.0.0.1:8820/api/load-3d \
+  -H 'Content-Type: application/json' \
+  -d '{"container":{"l":2400,"w":1200,"h":1200,"maxWeight":2000},"boxes":[{"id":"A","l":600,"w":400,"h":400,"weight":20,"qty":12,"rotate":"all"},{"id":"B","l":800,"w":600,"h":500,"weight":35,"qty":6,"rotate":"upright"}]}'</code></pre>
+<pre id="l-fetch" hidden><code>const load = await (await fetch('http://127.0.0.1:8820/api/load-3d', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    container: { l: 2400, w: 1200, h: 1200, maxWeight: 2000 },
+    boxes: [
+      { id: 'A', l: 600, w: 400, h: 400, weight: 20, qty: 12, rotate: 'all' },
+      { id: 'B', l: 800, w: 600, h: 500, weight: 35, qty: 6, rotate: 'upright' },
+    ],
+  }),
+})).json();
+console.log(load.optimized.containerCount, load.validation.optimized.intersections);</code></pre>
+<pre id="l-py" hidden><code>import json, urllib.request
+
+body = {"container": {"l": 2400, "w": 1200, "h": 1200, "maxWeight": 2000},
+        "boxes": [{"id": "A", "l": 600, "w": 400, "h": 400, "weight": 20, "qty": 12, "rotate": "all"},
+                  {"id": "B", "l": 800, "w": 600, "h": 500, "weight": 35, "qty": 6, "rotate": "upright"}]}
+req = urllib.request.Request("http://127.0.0.1:8820/api/load-3d", data=json.dumps(body).encode(),
+                             headers={"Content-Type": "application/json"})
+print(json.load(urllib.request.urlopen(req))["validation"]["optimized"]["intersections"])</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint" id="api-energy">
+            <div class="endpoint-head"><span class="verb">POST</span><code>/api/energy</code></div>
+            <p><span lang="tr">GES + batarya + kaydırılabilir yük planı. Gövde: <code>pv[]</code> ve <code>baseLoad[]</code> (saatlik kW, en çok 96 dilim), isteğe bağlı <code>tariff[]</code>, <code>exportPrice</code>, <code>battery</code> (<code>capacity</code>, <code>power</code>, <code>efficiency</code>, <code>initial</code>, <code>min</code>), <code>jobs[]</code> (<code>id</code>, <code>duration</code>, <code>power</code>, <code>earliest</code>, <code>latest</code>). Yanıt: <code>baseline.cost</code>, <code>optimized.cost</code>, <code>optimized.schedule</code>, <code>validation</code>.</span><span lang="en">PV + battery + shiftable load plan. Body: <code>pv[]</code> and <code>baseLoad[]</code> (hourly kW, at most 96 slots), optional <code>tariff[]</code>, <code>exportPrice</code>, <code>battery</code> (<code>capacity</code>, <code>power</code>, <code>efficiency</code>, <code>initial</code>, <code>min</code>), <code>jobs[]</code> (<code>id</code>, <code>duration</code>, <code>power</code>, <code>earliest</code>, <code>latest</code>). Response: <code>baseline.cost</code>, <code>optimized.cost</code>, <code>optimized.schedule</code>, <code>validation</code>.</span></p>
+            <div class="code" data-tabs>
+              <div class="code-bar" role="tablist">
+                <button type="button" role="tab" data-kind="curl" aria-controls="e-curl" aria-selected="true">curl</button>
+                <button type="button" role="tab" data-kind="fetch" aria-controls="e-fetch" aria-selected="false">fetch</button>
+                <button type="button" role="tab" data-kind="python" aria-controls="e-py" aria-selected="false">python</button>
+                <button type="button" class="copy" data-copy=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg><span class="idle"><span lang="tr">Kopyala</span><span lang="en">Copy</span></span><span class="ok"><span lang="tr">Kopyalandı</span><span lang="en">Copied</span></span></button>
+              </div>
+<pre id="e-curl"><code>curl -s -X POST http://127.0.0.1:8820/api/energy \
+  -H 'Content-Type: application/json' \
+  -d '{"pv":[0,50,120,80,0,0],"baseLoad":[40,40,60,60,50,40],"exportPrice":1.5,"battery":{"capacity":100,"power":30,"efficiency":0.9,"initial":20,"min":10},"jobs":[{"id":"x","duration":2,"power":50,"earliest":0,"latest":6}]}'</code></pre>
+<pre id="e-fetch" hidden><code>const energy = await (await fetch('http://127.0.0.1:8820/api/energy', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    pv: [0, 50, 120, 80, 0, 0], baseLoad: [40, 40, 60, 60, 50, 40], exportPrice: 1.5,
+    battery: { capacity: 100, power: 30, efficiency: 0.9, initial: 20, min: 10 },
+    jobs: [{ id: 'x', duration: 2, power: 50, earliest: 0, latest: 6 }],
+  }),
+})).json();
+console.log(energy.baseline.cost, energy.optimized.cost);</code></pre>
+<pre id="e-py" hidden><code>import json, urllib.request
+
+body = {"pv": [0, 50, 120, 80, 0, 0], "baseLoad": [40, 40, 60, 60, 50, 40], "exportPrice": 1.5,
+        "battery": {"capacity": 100, "power": 30, "efficiency": 0.9, "initial": 20, "min": 10},
+        "jobs": [{"id": "x", "duration": 2, "power": 50, "earliest": 0, "latest": 6}]}
+req = urllib.request.Request("http://127.0.0.1:8820/api/energy", data=json.dumps(body).encode(),
+                             headers={"Content-Type": "application/json"})
+e = json.load(urllib.request.urlopen(req))
+print(e["baseline"]["cost"], e["optimized"]["cost"])</code></pre>
+            </div>
+          </article>
+        </section>
+
+        <section id="api-pqc">
+          <h2>POST /api/pqc-audit</h2>
+          <p>
+            <span lang="tr">JSON gövdesinde scheme, port veya yol içermeyen bir alan adı gönderin. Sunucu genel DNS adresinin 443 portuna TLS el sıkışması yapar ve seçilen grubu, sertifika algoritmasını, HNDL riskini, 0–100 skoru ve geçiş reçetelerini döndürür.</span>
+            <span lang="en">Send a hostname without scheme, port or path in the JSON body. The server performs a TLS handshake on port 443 of a public DNS address and returns the selected group, certificate algorithm, HNDL risk, 0–100 score and migration recipes.</span>
+          </p>
+          <pre><code>POST /api/pqc-audit
+Content-Type: application/json
+
+{"domain":"example.com"}</code></pre>
+          <p>
+            <span lang="tr">Hibrit gruplar için X25519MLKEM768 destekli bir Node.js/OpenSSL derlemesi kullanın. TLS 1.3 25, varsayılan hibrit 50 (yalnız hibrit teklifte 35), güvenilir sertifika 15 ve doğrulanmış PQC kimlik doğrulaması 10 puan getirir. <code>hybridProbe.status</code> ölçümün kapsamını belirtir.</span>
+            <span lang="en">Use a Node.js/OpenSSL build that supports X25519MLKEM768 for hybrid probes. TLS 1.3 scores 25, default hybrid 50 (35 in the hybrid-only offer), certificate trust 15 and verified PQC authentication 10. <code>hybridProbe.status</code> describes the scope of the observation.</span>
+          </p>
+          <p><a href="../studio/#pqc"><span lang="tr">Kafes-SVP ve TLS denetimi stüdyosu</span><span lang="en">Lattice-SVP and TLS audit studio</span></a></p>
+        </section>
+
+        <!-- ======================================================== limits -->
+        <section id="limitler">
+          <h2><span lang="tr">Sınırlar ve hata kodları</span><span lang="en">Limits and error codes</span></h2>
+          <p><span lang="tr">Tanıtım sunucusu tek bir isteğin sunucuyu kilitlememesi için boyutları kontrol eder ve çözücü seçeneklerini sınırlar. Şirket içi kurulumda bu sınırlar ihtiyaca göre ayarlanır.</span><span lang="en">The demo server checks sizes and clamps solver options so that a single request cannot stall it. On-premise deployments tune these limits.</span></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th><span lang="tr">Uç</span><span lang="en">Endpoint</span></th><th><span lang="tr">Sınır</span><span lang="en">Limit</span></th></tr></thead>
+              <tbody>
+                <tr><td><code>/api/solve</code></td><td><span lang="tr">en çok 2000 değişken</span><span lang="en">at most 2000 variables</span></td></tr>
+                <tr><td><code>/api/qaoa</code></td><td><span lang="tr">en çok 14 kübit, p &le; 3</span><span lang="en">at most 14 qubits, p &le; 3</span></td></tr>
+                <tr><td><code>/api/zne</code></td><td><span lang="tr">en çok 8 kübit, p &le; 2, ölçekler 1 ile 9 arası tek sayılar</span><span lang="en">at most 8 qubits, p &le; 2, scales are odd integers from 1 to 9</span></td></tr>
+                <tr><td><code>/api/cutting-stock</code></td><td><span lang="tr">100 parça türü, 1000 parça</span><span lang="en">100 part types, 1000 parts</span></td></tr>
+                <tr><td><code>/api/cvrp</code></td><td><span lang="tr">müşteri &times; araç &le; 1500</span><span lang="en">customers &times; vehicles &le; 1500</span></td></tr>
+                <tr><td><code>/api/roster</code></td><td><span lang="tr">60 çalışan, 31 gün</span><span lang="en">60 employees, 31 days</span></td></tr>
+                <tr><td><code>/api/load-3d</code></td><td><span lang="tr">30 koli türü, 300 koli</span><span lang="en">30 box types, 300 boxes</span></td></tr>
+                <tr><td><code>/api/energy</code></td><td><span lang="tr">96 zaman dilimi, 30 parti</span><span lang="en">96 time slots, 30 batches</span></td></tr>
+                <tr><td><span lang="tr">Tümü</span><span lang="en">All</span></td><td><span lang="tr">gövde en çok 1 MiB; hatalar <code>{ "error": "..." }</code> ile 400, 404, 405 veya 413 döner</span><span lang="en">body at most 1 MiB; errors return <code>{ "error": "..." }</code> with 400, 404, 405 or 413</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg><span class="logo-text"><b>o2io</b> &middot; QuboForge</span></a>
+          <p><span lang="tr">Kuantum-ilhamlı kombinatoryal optimizasyon motoru. Sanayi, akademi ve araştırma için açık kaynak.</span><span lang="en">Quantum-inspired combinatorial optimisation engine. Open source for industry, academia and research.</span></p>
+        </div>
+        <div>
+          <h4><span lang="tr">Ürün</span><span lang="en">Product</span></h4>
+          <ul>
+            <li><a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a></li>
+            <li><a href="./"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a></li>
+            <li><a href="#rest-api">REST API</a></li>
+            <li><a href="../research/"><span lang="tr">Araştırma</span><span lang="en">Research</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="tr">Çözümler</span><span lang="en">Solutions</span></h4>
+          <ul>
+            <li><a href="../kesim-optimizasyonu-qubo/"><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></a></li>
+            <li><a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a></li>
+            <li><a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a></li>
+            <li><a href="../openqasm-qaoa-ve-zne/">OpenQASM, QAOA, ZNE</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="tr">İletişim</span><span lang="en">Contact</span></h4>
+          <ul>
+            <li><a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a></li>
+            <li><a href="https://asistan.o2io.com.tr/" rel="noopener">asistan.o2io.com.tr</a></li>
+            <li><a href="https://o2io.com.tr/" rel="noopener">o2io.com.tr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span data-year>2026</span> o2io &middot; QuboForge v5.0.0 &middot; Apache-2.0</span>
+        <span><span lang="tr">dSB ve bSB klasik, kuantum-ilhamlı sezgisellerdir; kuantum üstünlüğü iddiası yoktur.</span><span lang="en">dSB and bSB are classical, quantum-inspired heuristics; no quantum-advantage claim is made.</span></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

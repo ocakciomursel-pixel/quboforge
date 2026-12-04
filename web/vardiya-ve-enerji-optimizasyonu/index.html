@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="tr" data-theme="dark" data-title-en="Shift rostering and PV + battery energy optimisation for factories | QuboForge | o2io">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Vardiya ve Enerji Optimizasyonu: Fabrika Vardiya Çizelgeleme ve GES/Batarya Arbitrajı | QuboForge | o2io</title>
+  <meta name="description" content="Fabrika 3 vardiya çizelgeleme (dinlenme süresi, izin, adil iş yükü) ve GES + batarya + kaydırılabilir üretim partileri ile sanayi enerji arbitrajı. QUBO + simüle edilmiş çatallanma, kesin maliyet ve bağımsız doğrulama.">
+  <link rel="canonical" href="https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/">
+  <link rel="alternate" hreflang="tr" href="https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/">
+  <link rel="alternate" hreflang="en" href="https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="o2io quantum">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Vardiya ve enerji optimizasyonu | o2io">
+  <meta property="og:description" content="3 vardiya çizelgeleme ve GES/batarya enerji arbitrajı; 0 açık vardiya, 0 kural ihlali, kesin maliyet.">
+  <meta property="og:url" content="https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/">
+  <meta property="og:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta name="theme-color" content="#0a0e0c">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../bench-data.js"></script>
+  <script src="../assets/site.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "QuboForge Vardiya ve Enerji",
+        "softwareVersion": "5.0.0",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Workforce scheduling and energy management",
+        "operatingSystem": "Web, Windows, macOS, Linux",
+        "url": "https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+        "featureList": ["Three-shift rostering with minimum rest hours", "Days off, shift preferences and fair workload", "PV, battery and time-of-use tariff energy arbitrage", "Shiftable production batch scheduling", "Exact-cost local search and independent validation"],
+        "publisher": { "@type": "Organization", "name": "o2io", "url": "https://o2io.com.tr/" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "quboforge/compilers/shift-rostering and energy-arbitrage",
+        "version": "5.0.0",
+        "programmingLanguage": ["JavaScript", "Python"],
+        "runtimePlatform": ["Node.js 18+", "Python 3.9+", "Web browser"],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "author": { "@type": "Organization", "name": "o2io" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Dinlenme süresi kuralı nasıl uygulanır?", "acceptedAnswer": { "@type": "Answer", "text": "Ardışık iki gündeki iki vardiya arasındaki dinlenme süresi minRestHours değerinin (varsayılan 11 saat) altında kalıyorsa bu çift yasak sayılır. Örneğin akşam vardiyasından ertesi sabaha geçiş engellenir. Çözümün kod çözme adımı her sert ihlali kaldırır." } },
+          { "@type": "Question", "name": "Personelin izin ve vardiya tercihleri girilebilir mi?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. Her çalışan için en fazla vardiya sayısı, çalışamayacağı gün veya gün-vardiya çiftleri ve kaçınmak istediği vardiyalar tanımlanabilir. Kaçınma tercihleri yumuşak kısıt, müsait olmama sert kısıttır." } },
+          { "@type": "Question", "name": "Enerji modelindeki tarife ve batarya değerleri gerçek mi?", "acceptedAnswer": { "@type": "Answer", "text": "Hazır senaryodaki tarife, satış fiyatı ve batarya değerleri senaryo varsayımıdır, resmi bir tarife değildir. Kendi sayaç verinizi, tarifenizi ve batarya parametrelerinizi API'ye vererek kendi tesisinizi modelleyebilirsiniz." } },
+          { "@type": "Question", "name": "Raporlanan maliyet tahmini mi kesin mi?", "acceptedAnswer": { "@type": "Answer", "text": "QUBO'daki ikinci dereceden terim parçalı doğrusal alış ve satış maliyetinin dışbükey bir vekilidir. Kod çözmeden sonra her plan kesin maliyetle yeniden hesaplanır ve kesin maliyetli yerel aramayla iyileştirilir; raporlanan her maliyet kesin maliyettir." } }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "quantum.o2io.com.tr", "item": "https://quantum.o2io.com.tr/" },
+          { "@type": "ListItem", "position": 2, "name": "Vardiya ve enerji optimizasyonu", "item": "https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="logo" href="../" aria-label="o2io QuboForge v5.0.0">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg>
+        <span class="logo-text"><b>o2io</b> &middot; QuboForge <small>v5.0.0</small></span>
+      </a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
+        <a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
+        <a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a>
+        <a href="../research/"><span lang="tr">Araştırma &amp; Benchmark</span><span lang="en">Research &amp; Benchmarks</span></a>
+        <details>
+          <summary><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <div class="dropdown">
+            <a href="../kesim-optimizasyonu-qubo/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" /><path d="M3 11h11M14 4v16M14 15h7" /></svg><b><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></b><small><span lang="tr">Sac, MDF ve cam; giyotin ve Maximal-Rectangles</span><span lang="en">Sheet metal, MDF and glass; guillotine and Maximal-Rectangles</span></small></a>
+            <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="18" cy="18" r="2" /><path d="M7 18h9M6.4 16.4 17.6 7.6M18.6 8l-.4 8" /></svg><b><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></b><small><span lang="tr">CVRP filo rotalama ve 3B tır/konteyner yükleme</span><span lang="en">CVRP fleet routing and 3D truck/container loading</span></small></a>
+            <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg><b><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></b><small><span lang="tr">3 vardiya çizelgeleme, GES ve batarya arbitrajı</span><span lang="en">3-shift rostering, PV and battery arbitrage</span></small></a>
+            <a href="../openqasm-qaoa-ve-zne/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-6 3 4 5-2s3 5 5-1 3 4 4-2 2 1 4 0" /><path d="M3 20h18" /></svg><b>OpenQASM 3.0 &middot; QAOA &middot; ZNE</b><small><span lang="tr">Devre sentezi, Mitiq ve IBM Heron r2 köprüsü</span><span lang="en">Circuit synthesis, Mitiq and the IBM Heron r2 bridge</span></small></a>
+          </div>
+        </details>
+      </nav>
+      <div class="head-tools">
+        <div class="seg" role="group" aria-label="Dil / Language">
+          <button type="button" data-setlang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="siteTheme" aria-label="Renk temasını değiştir">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" /></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+        </button>
+        <a class="btn primary" href="../studio/"><span lang="tr">Stüdyoyu Aç</span><span lang="en">Open Studio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menü / Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+          <div class="menu-panel">
+            <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
+            <a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
+            <a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a>
+            <a href="../research/"><span lang="tr">Araştırma &amp; Benchmark</span><span lang="en">Research &amp; Benchmarks</span></a>
+            <span class="menu-label"><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span></span>
+            <a href="../kesim-optimizasyonu-qubo/"><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></a>
+            <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a>
+            <a href="./" aria-current="page"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a>
+            <a href="../openqasm-qaoa-ve-zne/">OpenQASM &middot; QAOA &middot; ZNE</a>
+            <a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="breadcrumb"><a href="../">quantum.o2io.com.tr</a><span>/</span><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><span>/</span><span lang="tr">Vardiya ve Enerji</span><span lang="en">Shifts and Energy</span></nav>
+        <span class="kicker"><span lang="tr">İş gücü &middot; enerji</span><span lang="en">Workforce &middot; energy</span></span>
+        <h1 class="h-xl"><span lang="tr">Fabrika vardiya çizelgeleme ve GES/batarya enerji arbitrajı</span><span lang="en">Factory shift rostering and PV/battery energy arbitrage</span></h1>
+        <p class="lead"><span lang="tr">Aynı hafta içinde kimin hangi vardiyada çalışacağını ve enerji yoğun üretim partilerinin hangi saatte başlayacağını birlikte planlayın. Vardiya planı dinlenme ve izin kurallarını, enerji planı batarya şarj durumunu ve üretim zaman pencerelerini asla ihlal etmez.</span><span lang="en">Plan who works which shift and when energy-intensive production batches start, within the same week. The roster never breaks rest or leave rules; the energy plan never breaks battery state of charge or production time windows.</span></p>
+        <div class="facts">
+          <div class="fact" data-fact="roster"><small><span lang="tr">14 kişi &times; 7 gün &times; 3 vardiya</span><span lang="en">14 staff &times; 7 days &times; 3 shifts</span></small><b data-slot="value"><span lang="tr">0 açık vardiya</span><span lang="en">0 open shifts</span></b></div>
+          <div class="fact" data-fact="rosterHard"><small><span lang="tr">11 saat dinlenme kuralı</span><span lang="en">11-hour rest rule</span></small><b data-slot="value"><span lang="tr">0 ihlal</span><span lang="en">0 violations</span></b></div>
+          <div class="fact" data-fact="energy"><small><span lang="tr">400 kWp GES + 400 kWh batarya</span><span lang="en">400 kWp PV + 400 kWh battery</span></small><b data-slot="value"><span lang="tr">%12,72 maliyet düşüşü</span><span lang="en">12.72% lower cost</span></b></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="../studio/#industry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg><span lang="tr">Sanayi Paketlerini aç</span><span lang="en">Open Industry Packs</span></a>
+          <a class="btn" href="https://wa.me/905017037004" rel="noopener" target="_blank"><span lang="tr">Tesisiniz için modelleme</span><span lang="en">Modelling for your plant</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="prose">
+          <h2><span lang="tr">Vardiya çizelgeleme</span><span lang="en">Shift rostering</span></h2>
+          <p><span lang="tr">Her çalışan-gün-vardiya üçlüsü bir ikili değişkendir. QUBO; her vardiyanın talebinin karşılanmasını, kimsenin aynı gün iki vardiya almamasını, yasak geçişlerin (örneğin akşamdan sabaha) cezalandırılmasını, iş yükünün herkese adil dağılmasını ve kaçınılan vardiyaların az verilmesini aynı anda dengeler.</span><span lang="en">Every employee-day-shift triple is a binary variable. The QUBO balances, at once, that every shift's demand is met, that nobody works two shifts on one day, that forbidden transitions (for example evening to morning) are penalised, that the workload is fair, and that avoided shifts are assigned rarely.</span></p>
+          <ul>
+            <li><span lang="tr"><strong>Sert kısıtlar:</strong> günde tek vardiya, en az dinlenme süresi, müsait olmama, en fazla vardiya sayısı.</span><span lang="en"><strong>Hard constraints:</strong> one shift per day, minimum rest, unavailability, maximum shifts.</span></li>
+            <li><span lang="tr"><strong>Yumuşak hedefler:</strong> adil iş yükü, vardiya tercihleri, fazla personel atamamak.</span><span lang="en"><strong>Soft goals:</strong> fair workload, shift preferences, no overstaffing.</span></li>
+            <li><span lang="tr"><strong>Onarım:</strong> kod çözme her sert ihlali kaldırır, açık vardiyaları en az yüklü uygun çalışanla doldurur ve iş yükünü dengeler.</span><span lang="en"><strong>Repair:</strong> decoding removes every hard violation, fills open slots with the least-loaded feasible employee and levels the workload.</span></li>
+          </ul>
+        </div>
+        <figure class="figure-svg">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Haftalık vardiya ızgarası örneği / Example weekly roster grid">
+            <g font-family="monospace" font-size="9" fill="currentColor" opacity="0.7">
+              <text x="58" y="16">D1</text><text x="94" y="16">D2</text><text x="130" y="16">D3</text><text x="166" y="16">D4</text><text x="202" y="16">D5</text><text x="238" y="16">D6</text><text x="274" y="16">D7</text>
+              <text x="8" y="38">E01</text><text x="8" y="64">E02</text><text x="8" y="90">E03</text><text x="8" y="116">E04</text><text x="8" y="142">E05</text><text x="8" y="168">E06</text>
+            </g>
+            <g stroke="#0a0e0c" stroke-width="1">
+              <rect x="50" y="26" width="34" height="20" fill="#52e3a4" /><rect x="86" y="26" width="34" height="20" fill="#52e3a4" /><rect x="158" y="26" width="34" height="20" fill="#8fd3ff" /><rect x="194" y="26" width="34" height="20" fill="#8fd3ff" /><rect x="266" y="26" width="34" height="20" fill="#f0b451" />
+              <rect x="50" y="52" width="34" height="20" fill="#8fd3ff" /><rect x="122" y="52" width="34" height="20" fill="#52e3a4" /><rect x="158" y="52" width="34" height="20" fill="#52e3a4" /><rect x="230" y="52" width="34" height="20" fill="#f0b451" />
+              <rect x="86" y="78" width="34" height="20" fill="#f0b451" /><rect x="122" y="78" width="34" height="20" fill="#f0b451" /><rect x="194" y="78" width="34" height="20" fill="#52e3a4" /><rect x="230" y="78" width="34" height="20" fill="#52e3a4" />
+              <rect x="50" y="104" width="34" height="20" fill="#f0b451" /><rect x="158" y="104" width="34" height="20" fill="#f0b451" /><rect x="194" y="104" width="34" height="20" fill="#f0b451" /><rect x="266" y="104" width="34" height="20" fill="#8fd3ff" />
+              <rect x="86" y="130" width="34" height="20" fill="#8fd3ff" /><rect x="122" y="130" width="34" height="20" fill="#8fd3ff" /><rect x="230" y="130" width="34" height="20" fill="#8fd3ff" /><rect x="266" y="130" width="34" height="20" fill="#8fd3ff" />
+              <rect x="50" y="156" width="34" height="20" fill="#52e3a4" /><rect x="122" y="156" width="34" height="20" fill="#8fd3ff" /><rect x="194" y="156" width="34" height="20" fill="#8fd3ff" /><rect x="266" y="156" width="34" height="20" fill="#f0b451" />
+            </g>
+            <g font-family="monospace" font-size="9" fill="currentColor">
+              <rect x="50" y="186" width="10" height="8" fill="#52e3a4" /><text x="64" y="193">M 06-14</text>
+              <rect x="130" y="186" width="10" height="8" fill="#8fd3ff" /><text x="144" y="193">E 14-22</text>
+              <rect x="210" y="186" width="10" height="8" fill="#f0b451" /><text x="224" y="193">N 22-06</text>
+            </g>
+          </svg>
+          <figcaption><span lang="tr">Sabah, akşam ve gece vardiyaları; akşamdan sabaha geçiş yoktur.</span><span lang="en">Morning, evening and night shifts; no evening-to-morning transition.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <figure class="figure-svg">
+          <svg viewBox="0 0 320 200" role="img" aria-label="24 saatlik GES, tarife ve şebeke profili / 24-hour PV, tariff and grid profile">
+            <g fill="currentColor" opacity="0.08">
+              <rect x="20" y="20" width="70" height="150" /><rect x="207" y="20" width="58" height="150" />
+            </g>
+            <path d="M20 170 L80 170 C110 170 120 60 160 50 C200 60 210 170 240 170 L300 170 Z" fill="rgba(240,180,81,0.25)" stroke="#f0b451" stroke-width="1.5" />
+            <polyline points="20,130 60,130 80,120 100,92 140,110 160,128 180,118 210,92 240,96 270,110 300,124" fill="none" stroke="#8fd3ff" stroke-width="1.5" stroke-dasharray="4 3" />
+            <polyline points="20,118 60,116 80,126 100,140 140,150 160,152 180,146 210,124 240,118 270,122 300,126" fill="none" stroke="#52e3a4" stroke-width="2.2" />
+            <line x1="20" y1="170" x2="300" y2="170" stroke="currentColor" opacity="0.5" />
+            <g font-family="monospace" font-size="9" fill="currentColor" opacity="0.8"><text x="20" y="186">00</text><text x="152" y="186">12</text><text x="288" y="186">24</text></g>
+          </svg>
+          <figcaption><span lang="tr">Sarı: GES üretimi; mavi kesikli: klasik şebeke çekişi; yeşil: optimize edilmiş çekiş. Gölgeli saatler pahalı tarife dilimleridir.</span><span lang="en">Yellow: PV output; blue dashed: classical grid draw; green: optimised draw. Shaded hours are expensive tariff bands.</span></figcaption>
+        </figure>
+        <div class="prose">
+          <h2><span lang="tr">GES + batarya enerji arbitrajı</span><span lang="en">PV + battery energy arbitrage</span></h2>
+          <p><span lang="tr">Kaydırılabilir üretim partileri (ısıl işlem fırını, pres hattı, boya kurutma, CNC) ve bataryanın şarj/deşarj kararları saatlik değişkenlerdir. Net şebeke gücü <math><msub><mi>g</mi><mi>h</mi></msub></math> taban yük, GES, partiler ve bataryadan oluşur; maliyet zamanla değişen tarife üzerinden hesaplanır.</span><span lang="en">Shiftable production batches (heat-treatment furnace, press line, paint curing, CNC) and battery charge/discharge decisions are hourly variables. Net grid power <math><msub><mi>g</mi><mi>h</mi></msub></math> combines base load, PV, batches and the battery; cost follows a time-of-use tariff.</span></p>
+          <figure class="eq">
+            <math display="block"><mrow><mi>H</mi><mo>=</mo><munder><mo>&sum;</mo><mi>h</mi></munder><mrow><mo>[</mo><msub><mi>&pi;</mi><mi>h</mi></msub><msub><mi>g</mi><mi>h</mi></msub><mo>+</mo><msub><mi>&rho;</mi><mi>h</mi></msub><msubsup><mi>g</mi><mi>h</mi><mn>2</mn></msubsup><mo>]</mo></mrow><mo>+</mo><msub><mi>A</mi><mi>j</mi></msub><msup><mrow><mo>(</mo><munder><mo>&sum;</mo><mi>t</mi></munder><msub><mi>x</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><mo>&minus;</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>B</mi><munder><mo>&sum;</mo><mi>h</mi></munder><msub><mi>c</mi><mi>h</mi></msub><msub><mi>d</mi><mi>h</mi></msub><mo>+</mo><mi>S</mi><msup><mrow><mo>(</mo><munder><mo>&sum;</mo><mi>h</mi></munder><msub><mi>&eta;</mi><mi>c</mi></msub><msub><mi>P</mi><mi>b</mi></msub><msub><mi>c</mi><mi>h</mi></msub><mo>&minus;</mo><mfrac><msub><mi>P</mi><mi>b</mi></msub><msub><mi>&eta;</mi><mi>d</mi></msub></mfrac><msub><mi>d</mi><mi>h</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+            <figcaption><span>energy_arbitrage.mjs &middot; &pi;<sub>h</sub> = (price<sub>h</sub> + export) / 2</span></figcaption>
+          </figure>
+          <p><span lang="tr">İkinci dereceden terim parçalı doğrusal alış/satış maliyetinin dışbükey vekilidir. Kod çözme şarj durumunu sınırlar içinde tutar ve günü başladığından düşük bitirmez; kesin maliyetli yerel arama sonucu cilalar.</span><span lang="en">The quadratic term is a convex surrogate of the piecewise-linear import/export cost. Decoding keeps the state of charge within limits and never ends the day lower than it started; an exact-cost local search polishes the result.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker"><span lang="tr">Sık sorulan sorular</span><span lang="en">Frequently asked questions</span></span>
+          <h2 class="h-lg"><span lang="tr">Vardiya ve enerji hakkında</span><span lang="en">About shifts and energy</span></h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary><span><span lang="tr">Dinlenme süresi kuralı nasıl uygulanır?</span><span lang="en">How is the rest-time rule applied?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">Ardışık iki gündeki iki vardiya arasındaki dinlenme süresi minRestHours değerinin (varsayılan 11 saat) altında kalıyorsa bu çift yasak sayılır. Örneğin akşam vardiyasından ertesi sabaha geçiş engellenir. Çözümün kod çözme adımı her sert ihlali kaldırır.</span><span lang="en">If the rest between two shifts on consecutive days is below minRestHours (11 hours by default), the pair is forbidden. For example, evening followed by next morning is blocked. The decoding step removes every hard violation.</span></div>
+          </details>
+          <details>
+            <summary><span><span lang="tr">Personelin izin ve vardiya tercihleri girilebilir mi?</span><span lang="en">Can leave and shift preferences be entered?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">Evet. Her çalışan için en fazla vardiya sayısı, çalışamayacağı gün veya gün-vardiya çiftleri ve kaçınmak istediği vardiyalar tanımlanabilir. Kaçınma tercihleri yumuşak kısıt, müsait olmama sert kısıttır.</span><span lang="en">Yes. For each employee you can set the maximum number of shifts, unavailable days or day-shift pairs and shifts to avoid. Avoidance is a soft constraint, unavailability a hard one.</span></div>
+          </details>
+          <details>
+            <summary><span><span lang="tr">Enerji modelindeki tarife ve batarya değerleri gerçek mi?</span><span lang="en">Are the tariff and battery values in the energy model real?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">Hazır senaryodaki tarife, satış fiyatı ve batarya değerleri senaryo varsayımıdır, resmi bir tarife değildir. Kendi sayaç verinizi, tarifenizi ve batarya parametrelerinizi API'ye vererek kendi tesisinizi modelleyebilirsiniz.</span><span lang="en">The tariff, export price and battery values in the preset are scenario assumptions, not an official tariff. Pass your own meter data, tariff and battery parameters to the API to model your plant.</span> <a href="../docs/#api-energy"><span lang="tr">API örneği</span><span lang="en">API example</span></a></div>
+          </details>
+          <details>
+            <summary><span><span lang="tr">Raporlanan maliyet tahmini mi kesin mi?</span><span lang="en">Is the reported cost an estimate or exact?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">QUBO'daki ikinci dereceden terim parçalı doğrusal alış ve satış maliyetinin dışbükey bir vekilidir. Kod çözmeden sonra her plan kesin maliyetle yeniden hesaplanır ve kesin maliyetli yerel aramayla iyileştirilir; raporlanan her maliyet kesin maliyettir.</span><span lang="en">The quadratic term in the QUBO is a convex surrogate of the piecewise-linear import and export cost. After decoding, every plan is re-evaluated at exact cost and improved by an exact-cost local search; every reported cost is exact.</span></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cta">
+          <div class="cta-copy">
+            <span class="kicker"><span lang="tr">Pilot çalışma</span><span lang="en">Pilot project</span></span>
+            <h2 class="h-lg"><span lang="tr">Vardiya kurallarınızı ve sayaç verinizi gönderin, haftalık planı birlikte kuralım.</span><span lang="en">Send your shift rules and meter data and we build the weekly plan together.</span></h2>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg><span><span lang="tr">İK ve bordro sistemleriyle vardiya aktarımı</span><span lang="en">Roster export to HR and payroll systems</span></span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg><span><span lang="tr">SCADA/EMS verisiyle saatlik enerji planı</span><span lang="en">Hourly energy plan from SCADA/EMS data</span></span></li>
+            </ul>
+          </div>
+          <div class="cta-side">
+            <a class="contact-line" href="https://wa.me/905017037004" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" /></svg><span><small>WhatsApp</small><b>0501 703 70 04</b></span></a>
+            <a class="contact-line" href="../studio/#industry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg><span><small><span lang="tr">Hemen deneyin</span><span lang="en">Try it now</span></small><b><span lang="tr">Sanayi Paketleri</span><span lang="en">Industry Packs</span></b></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg><span class="logo-text"><b>o2io</b> &middot; QuboForge</span></a>
+          <p><span lang="tr">Kuantum-ilhamlı kombinatoryal optimizasyon motoru. Sanayi, akademi ve araştırma için açık kaynak.</span><span lang="en">Quantum-inspired combinatorial optimisation engine. Open source for industry, academia and research.</span></p>
+        </div>
+        <div>
+          <h4><span lang="tr">Ürün</span><span lang="en">Product</span></h4>
+          <ul>
+            <li><a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a></li>
+            <li><a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a></li>
+            <li><a href="../docs/#rest-api">REST API</a></li>
+            <li><a href="../research/"><span lang="tr">Araştırma</span><span lang="en">Research</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="tr">Çözümler</span><span lang="en">Solutions</span></h4>
+          <ul>
+            <li><a href="../kesim-optimizasyonu-qubo/"><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></a></li>
+            <li><a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a></li>
+            <li><a href="./" aria-current="page"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a></li>
+            <li><a href="../openqasm-qaoa-ve-zne/">OpenQASM, QAOA, ZNE</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="tr">İletişim</span><span lang="en">Contact</span></h4>
+          <ul>
+            <li><a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a></li>
+            <li><a href="https://asistan.o2io.com.tr/" rel="noopener">asistan.o2io.com.tr</a></li>
+            <li><a href="https://o2io.com.tr/" rel="noopener">o2io.com.tr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span data-year>2026</span> o2io &middot; QuboForge v5.0.0 &middot; Apache-2.0</span>
+        <span><span lang="tr">dSB ve bSB klasik, kuantum-ilhamlı sezgisellerdir; kuantum üstünlüğü iddiası yoktur.</span><span lang="en">dSB and bSB are classical, quantum-inspired heuristics; no quantum-advantage claim is made.</span></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

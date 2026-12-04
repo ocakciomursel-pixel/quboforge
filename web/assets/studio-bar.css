@@ -1,0 +1,33 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* quantum.o2io.com.tr site bar on top of the studio. Uses the studio tokens from ../styles.css. */
+
+html[lang="tr"] [lang="en"], html[lang="en"] [lang="tr"] { display: none !important; }
+
+.sitebar {
+  display: flex; align-items: center; gap: 16px; min-width: 0;
+  padding: 8px 24px; background: var(--panel); border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.sitebar a { color: var(--muted); text-decoration: none; }
+.sitebar a:hover { color: var(--text); }
+.sitebar-brand {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  font: 600 13px/1.2 var(--mono); color: var(--text) !important;
+}
+.sitebar-brand svg { width: 20px; height: 20px; color: var(--accent); stroke-width: 2.2; }
+.sitebar-links {
+  display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1 1 auto;
+  overflow-x: auto; scrollbar-width: thin; white-space: nowrap;
+}
+.sitebar-links a { padding: 6px 10px; border-radius: var(--radius); }
+.sitebar-links a[aria-current="page"] { color: var(--text); background: var(--panel-2); box-shadow: inset 0 -2px 0 var(--accent); }
+.sitebar-links .sitebar-cta { margin-left: auto; color: var(--accent); border: 1px solid var(--line-strong); }
+
+.foot a { color: inherit; }
+.foot a:hover { color: var(--text); }
+
+@media (max-width: 720px) {
+  .sitebar { flex-wrap: wrap; gap: 6px; padding: 8px 14px; }
+  .sitebar-links { flex-basis: 100%; }
+  .sitebar-links .sitebar-cta { margin-left: 0; }
+}

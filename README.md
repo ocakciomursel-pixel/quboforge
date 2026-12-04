@@ -1,0 +1,295 @@
+# QuboForge
+
+Quantum-inspired combinatorial optimisation engine by o2io. Version 5.0.0.
+
+QuboForge solves QUBO / Ising problems with **discrete and ballistic simulated bifurcation (dSB / bSB)**, compares them against classical baselines on identical instances, and bridges the same problem to gate-model quantum computing: it emits **OpenQASM 3.0 QAOA circuits**, simulates them exactly, runs them under **depolarizing noise with gate folding and Richardson zero-noise extrapolation** (with a Mitiq bridge), and rehearses or submits them for **IBM Quantum Heron r2** processors. **Five industrial compilers** turn real planning problems into QUBOs and decode the answers back into plans that an independent validator checks.
+
+- Zero mandatory dependencies. The JavaScript core is a set of ES modules that run unchanged in Node.js (18 or newer) and in the browser; `web/quboforge.bundle.js` packs the same code into one classic script so the web lab also opens with a double click (`file://`). A pure-Python package mirrors the API; NumPy, Mitiq, Cirq, Qiskit and dimod are optional and imported lazily.
+- Deterministic. Every stochastic routine takes a seed; benchmark objective values are reproducible.
+- Honest numbers. Benchmark tables are written by a script from measured values. Nothing in this repository is typed in by hand.
+- Licence: Apache-2.0.
+
+## Post-quantum lab in 5.0.0
+
+The bilingual studio at `/studio/#pqc` runs Goldstein–Mayer, Ajtai q-ary kernel, homogeneous primal LWE lattices and custom square integer bases. For the Ajtai preset, `B = [[qI, C], [0, I]]` generates the kernel of `[I, -C]` modulo q. The LWE preset builds `B = [[I, 0], [A, qI]]` from a seeded public matrix A. All presets use q = 31. The SDKs accept d = 4–10, M = 1–31 and coefficients within the exact numeric budget.
+
+```js
+import { latticeSvp } from './src/index.mjs';
+const { basis } = latticeSvp.latticePreset('lwe-primal', 4, 7);
+const { model, ising } = latticeSvp.compileLatticeSvp(basis, { M: 1 });
+const report = latticeSvp.benchmarkLatticeSvp(basis, { M: 1, seed: 7, p: 1 });
+console.log(model.n, ising.n, report.lll.norm, report.results, report.qasm);
+```
+
+```python
+from quboforge.compilers import lattice_svp
+basis = lattice_svp.lattice_preset("lwe-primal", 4, 7)["basis"]
+compiled = lattice_svp.compile_lattice_svp(basis, m=1)
+report = lattice_svp.benchmark_lattice_svp(basis, m=1, seed=7, p=1)
+print(compiled["model"].n, report["lll"]["norm"], report["results"])
+```
+
+The columns of B span the lattice. Each coordinate has distinct positive and negative bounded binary expansions. Each opposite-sign bit pair incurs a penalty P. A quadratic term `P(sum(data_bits) - 1 - slack)^2` enforces one or more active bits. Here P is one plus the smallest squared norm of a basis column, so an in-box unit vector has better energy than every infeasible assignment. The compiler returns a QUBO and an equivalent Ising Hamiltonian. LLL uses exact integer arithmetic with δ = 3/4 and reports the shortest reduced column. The comparison includes feasibility, wall-clock times, the Euclidean norm and the Hermite factor `‖Bz‖₂ / |det B|^(1/d)`.
+
+The benchmark provides the exact box optimum for up to 100,000 coefficient assignments. It measures the minimax single-bit energy barrier from that optimum to its negative when the model fits the 14-qubit statevector limit. QAOA runs with 512 simulated shots below that limit. Larger instances export a parametric OpenQASM 3.0 circuit.
+
+At fixed M, the encoding uses `2d ceil(log₂(M+1))` data qubits and `ceil(log₂(data_qubits))` slack qubits. The state space grows as `2^qubits`. NIST parameter-scale rows use d = 256k for ML-KEM and d = 256ℓ or 256k for the two ML-DSA-65 vector spaces. On qI, `E(Me₁) = q²M²` and the exact barrier between the unit vectors ±e₁ is one. The separate M = 2^d column illustrates exponential energy scale under an exponentially growing coefficient bound. The table models logical resources for this encoding. Full cryptosystem security and physical qubit requirements require their own models.
+
+### Live TLS readiness API
+
+Run `npm start` to enable the live scanner. The endpoint takes one hostname and uses real TLS with SNI on TCP port 443. Every DNS answer is checked for public routability and TCP uses the selected numeric address. No HTTP payload or redirects are used. The result includes the TLS version, negotiated key share, certificate details and validation status, HNDL risk, score breakdown, and migration recipes for Nginx, Caddy, Node.js and Cloudflare.
+
+```bash
+curl -sS http://127.0.0.1:8820/api/pqc-audit \
+  -H 'Content-Type: application/json' \
+  --data '{"domain":"example.com"}'
+```
+
+The 0–100 endpoint rubric assigns 25 points for observed TLS 1.3, up to 50 for standard hybrid ML-KEM (50 by default, 35 only when forced), 15 for certificate trust, and 10 for trusted ML-DSA authentication with ML-DSA signatures throughout the inspected chain. HNDL follows the reported session. The `offer` field indicates when a hybrid-only probe supplied the report after the default offer failed. Use a Node.js/OpenSSL build supporting X25519MLKEM768 for hybrid measurements. Older runtimes report unavailable probe capability. The audit has a default 12 requests/minute per client (`RATE_LIMIT_PQC`), eight concurrent requests and an eight-second deadline. The result describes the tested address and client offers.
+
+## What was new in 0.4.0
+
+Real-road fleet routing by default: when the studio is served over http(s), every fleet plan is automatically re-solved on the OSRM (or, with a Google Maps key, Google live-traffic) road matrix and drawn along the real streets, motorways and bridges; routes no longer cut straight across buildings or the Bosphorus. The studio opens on the fleet tab with a 3-step strip, a road / traffic source bar with a Google key button, four plain-language result cards, per-vehicle trip cards with one-click Google Maps navigation, a light / dark street map switch, click-to-add stops and direction arrows. Solver internals moved to an "Advanced" section. See `CHANGELOG.md`.
+
+## What is new in 0.3.1
+
+Traffic-aware fleet routing: `solveCvrp(instance, { optimizeBy: 'distance' | 'duration' | 'cost', trafficProfile: 'free_flow' | 'morning_rush' | 'midday' | 'evening_rush' | 'night' })`. Plans report `durationMin`, `trafficDelayMin`, `estimatedCostTl` and per-leg congestion; results report `savedMinutes` and `savedTl` against the traffic-blind classical plan. The studio fleet tab has objective and departure selectors, time / time-saved / trip-cost KPI cards and congestion halos on the map. See `CHANGELOG.md`.
+
+## What is new in 0.3.0
+
+| Area | Change |
+| --- | --- |
+| Fleet routing | `lat`/`lng` (haversine), asymmetric `distanceMatrix` and `durationMatrix` in JS and Python; 2-opt uses the exact directed length change |
+| Real maps | Istanbul / Kocaeli, Ankara and İzmir recipes; `/api/geocode`, `/api/route-matrix`, `/api/map-tile`, `/api/map-config` (Google Maps with a key, else OSM / OSRM, else haversine x 1.28) |
+| Driver output | Google Maps link per vehicle (split at 9 waypoints), dispatch CSV, printable driver sheet |
+| Cutting | Glass facade opens first, CNC laser recipe, Excel / CSV import, ASCII R12 `.dxf`, foreman sheet, plan JSON |
+| Server | `node:worker_threads` solver pool with timeouts, per-IP rate limit (429) |
+| Site | 1200 x 630 `og-card.png` built with `node:zlib`, mobile ecosystem cards, measured numbers on the shift / energy page |
+
+Map API (all JSON; keys sent by a client are never stored):
+
+```
+GET  /api/map-config
+POST /api/geocode       { "query": "İkitelli OSB Başakşehir", "country": "tr", "apiKey": "optional" }
+POST /api/route-matrix  { "points": [{ "lat": 40.88, "lng": 29.37 }, ...], "apiKey": "optional", "routes": [[0, 3, 1, 0]], "skipMatrix": false }
+GET  /api/map-tile/{z}/{x}/{y}.png
+```
+
+Environment: `GOOGLE_MAPS_API_KEY`, `OSRM_URL`, `NOMINATIM_URL`, `NOMINATIM_EMAIL`, `MAP_TILE_URL`, `QUBOFORGE_WORKERS` (default 2), `QUBOFORGE_TASK_TIMEOUT_MS` (default 60000), `RATE_LIMIT_COMPUTE` / `RATE_LIMIT_MAPS` / `RATE_LIMIT_TILES` / `RATE_LIMIT_OTHER` (per minute and IP), `TRUST_PROXY=1` behind a reverse proxy. `npm run fetch:roads` embeds measured OSRM road tables into the Turkish recipes (network needed).
+
+## What was new in 0.2.0
+
+| Area | Change |
+| --- | --- |
+| Web lab | Works from `file://`: classic deferred bundle instead of `type="module"`; benchmark data via `web/bench-data.js` instead of `fetch()` |
+| Cutting | Guillotine free-rectangle splitting with six split rules, 2/3-stage guillotine strips in both orientations, Maximal-Rectangles (free cut mode), tail-sheet repack, guillotine-cuttability validator, `cutMode` |
+| Cutting UI | Order parts as two-row cards; the web check fails if any input clips its value |
+| Python SB | `backend="auto" \| "pure" \| "numpy"`: all trajectories as one (M, N) matrix when NumPy is installed |
+| Noise | Exact density-matrix QAOA, depolarizing gate noise, gate folding (1, 3, 5), Richardson / linear ZNE, optional Mitiq pipeline |
+| Hardware | IBM Heron r2 runner (`IBM_QUANTUM_TOKEN`) and a `--dry-run` that rewrites to {rz, sx, x, cz} and samples under assumed noise |
+| Ecosystem | dimod BQM, Cirq and Qiskit circuit bridges |
+| Compilers | `shift_rostering`, `bin_packing_3d`, `energy_arbitrage` (JavaScript, Python, web tab, API, tests, benchmarks) |
+| Release | `CHANGELOG.md`, `CITATION.cff`, `.zenodo.json`, GitHub Actions CI, PyPI / npm metadata |
+
+## Architecture
+
+```
+          compilers/ (JS + Python)                                 quantum_bridge / noise_mitigation
+   +----------------------------+                         +--------------------------------------+
+   | cutting_stock   (2D)       |                         | OpenQASM 3.0 QAOA emitter            |
+   | cvrp            (fleet)    |--+                  +-->| statevector QAOA (n <= 14)           |--> .qasm, Qiskit, Cirq
+   | shift_rostering (staff)    |  |                  |   | density matrix + depolarizing noise  |--> ZNE (Richardson, Mitiq)
+   | bin_packing_3d  (loading)  |  |                  |   | IBM Heron r2 runner / dry run        |--> SamplerV2 counts
+   | energy_arbitrage(PV, BESS) |  v                  |   +--------------------------------------+
+   +----------------------------+  +--------------+   |
+   | DIMACS / Gset / QPLIB      |->| qubo_ising   |---+   +--------------------------------------+
+   | dimod BQM / {(i, j): w}    |  | QUBO<->Ising |------>| sb         dSB / bSB (+ NumPy batch) |--> spins, energy,
+   +----------------------------+  +--------------+   +-->| baselines  SA / tabu / greedy / exact|    trajectories
+                                                          +--------------------------------------+
+```
+
+| Path | Content |
+| --- | --- |
+| `src/` | JavaScript core (ES modules, no dependencies) |
+| `src/compilers/` | `cutting_stock`, `cvrp`, `shift_rostering`, `bin_packing_3d`, `energy_arbitrage` |
+| `src/noise_mitigation.mjs` | Density-matrix noise model, gate folding, Richardson / linear ZNE |
+| `python/quboforge/` | Pure-Python package with the same modules plus `mitiq_bridge`, `ibm_runtime`, `ecosystem` |
+| `scripts/build-bundle.mjs` | Zero-dependency bundler that writes `web/quboforge.bundle.js` |
+| `test/`, `python/tests/` | `node --test` and `unittest` suites |
+| `benchmarks/` | Reproducible benchmark runner and its generated outputs |
+| `web/`, `server.mjs` | quantum.o2io.com.tr site, the interactive studio (`web/studio/`, TR / EN, six tabs) and a zero-dependency HTTP server |
+| `kontrol/` | Playwright check script (http + file, desktop + mobile, TR + EN), screenshots and report |
+
+## Mathematical formulation
+
+**Models.** With binary `x_i in {0, 1}` and spins `s_i in {-1, +1}`, linked by `x_i = (1 + s_i) / 2`:
+
+```
+E_QUBO(x)  = x^T Q x + c
+E_Ising(s) = -1/2 s^T J s - h^T s + offset
+```
+
+With `S = (Q + Q^T) / 2` the exact conversion is `J_ij = -S_ij / 2` (`i != j`), `h_i = -1/2 sum_j S_ij`, `offset = c + 1/4 sum_ij S_ij + 1/4 sum_i S_ii`; the tests check `|E_QUBO(x) - E_Ising(s)| < 1e-9`.
+
+**Simulated bifurcation** (Goto et al., Science Advances 2019 and 2021), symplectic Euler with perfectly inelastic walls:
+
+```
+y_i <- y_i + [ -(a0 - a(t)) x_i + c0 (f_i(x) + h_i) ] dt
+x_i <- x_i + a0 y_i dt
+|x_i| > 1  =>  x_i = sgn(x_i),  y_i = 0
+bSB: f_i(x) = sum_j J_ij x_j        dSB: f_i(x) = sum_j J_ij sgn(x_j)
+```
+
+`c0 = 0.5 a0 / (sqrt(N) sigma_J)`, capped by the linear stability bound `0.6 (4 / (a0 dt^2) - a0) / rho(J)` for penalty-heavy QUBOs. The Python NumPy backend stores the M trajectories as rows of an (M, N) matrix `X` and computes all fields with one product `F = sgn(X) J^T + h` per step; initial conditions come from the same seeded generator as the pure backend.
+
+**QAOA bridge.** `H_C = sum_{i<j} (-J_ij) Z_i Z_j + sum_i h_i Z_i + offset`, each `ZZ` term as `cx; rz(2 gamma w_ij); cx`, mixer `rx(2 beta)`. Exact statevector up to 14 qubits; an independent gate-level simulator executes the emitted OpenQASM text.
+
+**Noise and zero-noise extrapolation.** The circuit runs on an exact density matrix (8 qubits in JavaScript, 7 in pure Python). After each 1-qubit gate `rho -> (1 - 4 p1 / 3) rho + (4 p1 / 3) Tr_q(rho) (x) I / 2`, after each 2-qubit gate `rho -> (1 - 16 p2 / 15) rho + (16 p2 / 15) Tr_ab(rho) (x) I / 4` (the uniform Pauli channel with total error probability `p1`, `p2`), plus optional symmetric readout error. Gate folding `G -> G (G^dagger G)^k` scales the noise by `lambda = 2k + 1`; Richardson extrapolation gives `E(0) = sum_k E(lambda_k) prod_{j != k} lambda_j / (lambda_j - lambda_k)`. Results are deterministic (no shot noise). `run_with_mitiq` repeats the experiment through `mitiq.zne.execute_with_zne` with `RichardsonFactory` and `fold_gates_at_random` on a Cirq circuit with the same channels.
+
+**Cutting-stock QUBO.** `H = alpha * sum_p x_p + lambda * sum_k ( sum_p A_kp x_p - d_k )^2` over a pattern pool built from shelf FFD, guillotine free-rectangle splitting (BAF / BSSF / BLSF x SLAS / LLAS / SAS / LAS / MAXAS / MINAS), 2/3-stage guillotine strips (horizontal or full-height vertical strips, columns, stacked parts with trim), Maximal-Rectangles (free mode only) and a tail repack. In guillotine mode `validatePlan` also proves that every sheet has a recursive edge-to-edge cut sequence.
+
+**CVRP QUBO.** `H = A sum_i (sum_k x_ik - 1)^2 + B sum_k ((sum_i q_i x_ik [+ slack_k] - T) / C)^2 + D sum_k sum_{i<j} d_ij x_ik x_jk`, decoded with capacity repair and 2-opt.
+
+**Shift rostering QUBO.** `x_eds = 1` if employee `e` works shift `s` on day `d`:
+
+```
+H = A sum_{d,s} (sum_e x_eds - r_ds)^2 + B sum_{e,d} sum_{s<s'} x_eds x_eds'
+  + C sum_{e,d} sum_{(s,s') forbidden} x_eds x_e(d+1)s' + W sum_e (sum_{d,s} x_eds - T)^2 + P sum_avoided x_eds
+```
+
+A pair of shifts on consecutive days is forbidden when the rest between them is below `minRestHours` (11 h by default). Decoding removes every hard violation, fills open slots and levels the workload.
+
+**3D loading.** Extreme-point packing (Crainic, Perboli, Tadei 2008) with orientation rules (`none`, `upright`, `all`), a base-support ratio and a weight limit generates container loads; the same exact-cover QUBO chooses which loads to ship. `validateLoad` checks counts, bounds, orientation, zero intersection volume, support and weight.
+
+**Energy arbitrage.** `x_jt` (batch `j` starts at hour `t`), `c_h`, `d_h` (battery charge / discharge). With net grid power `g_h = base_h - pv_h + sum_j P_j run_jh + P_b (c_h - d_h)`:
+
+```
+H = sum_h [ pi_h g_h + rho_h g_h^2 ] + A_j (sum_t x_jt - 1)^2 + B sum_h c_h d_h + S (sum_h eta_c P_b c_h - P_b / eta_d d_h)^2
+pi_h = (price_h + export) / 2,   rho_h = (price_h - export) / (4 G)
+```
+
+The quadratic term is a convex surrogate of the piecewise-linear import / export cost. Decoding keeps the state of charge within limits and ends it no lower than it started; an exact-cost local search polishes the result, and every reported cost is the exact cost.
+
+## Quick start
+
+JavaScript (Node 18 or newer, no install step):
+
+```js
+import * as qf from './src/index.mjs';
+
+const ising = qf.maxCutToIsing(qf.randomRegularGraph(12, 3, 2026));
+console.log(qf.solve(ising, { solver: 'dsb', seed: 1 }).energy);
+
+const zne = qf.noise.zneQaoa(qf.maxCutToIsing(qf.randomRegularGraph(6, 3, 3)), { p: 1, p2: 0.01 });
+console.log(zne.ideal, zne.noisy.map((r) => r.expectation), zne.zne.richardson);
+
+const cut = qf.cuttingStock.solveCuttingStock(qf.cuttingStock.CUTTING_PRESETS.furniture_mdf);
+console.log(cut.baseline.sheetCount, cut.optimized.sheetCount, cut.validation.optimized.nonGuillotine);
+
+const roster = qf.shiftRostering.solveRoster(qf.shiftRostering.ROSTER_PRESETS.factory_3shift);
+const load = qf.binPacking3d.solveLoad3d(qf.binPacking3d.LOAD_PRESETS.container_20ft);
+const energy = qf.energyArbitrage.solveEnergy(qf.energyArbitrage.ENERGY_PRESETS.factory_ges);
+```
+
+Python (3.9 or newer, standard library only; extras are optional):
+
+```python
+import sys; sys.path.insert(0, "python")
+import quboforge as qf
+
+ising = qf.max_cut_to_ising(qf.random_regular_graph(12, 3, seed=2026))
+print(qf.dsb(ising, seed=1, backend="auto")["energy"])     # NumPy batch kernel if installed
+
+print(qf.zne_qaoa(qf.max_cut_to_ising(qf.random_regular_graph(4, 3, seed=1)), p2=0.02)["errors"])
+
+from quboforge import ibm_runtime
+print(ibm_runtime.dry_run(qf.max_cut_to_ising(qf.random_regular_graph(6, 3, seed=3)), shots=2000)["best_bitstring"])
+```
+
+```
+pip install "quboforge[numpy]"     # NumPy backend for simulated bifurcation
+pip install "quboforge[mitiq]"     # Mitiq + Cirq for run_with_mitiq
+pip install "quboforge[ibm]"       # Qiskit + qiskit-ibm-runtime for Heron r2 hardware
+pip install "quboforge[dwave]"     # dimod BQM bridge
+```
+
+IBM Quantum Heron r2:
+
+```
+python -m quboforge.ibm_runtime --dry-run --nodes 6 --p 1 --shots 4000
+IBM_QUANTUM_TOKEN=<your key> python -m quboforge.ibm_runtime --backend ibm_fez --nodes 10
+```
+
+The dry run uses assumed, typical Heron-class error rates (`HERON_ASSUMED_ERRORS`); they are not calibration data of any device, and layout / routing on the heavy-hex coupling map is only modelled in the hardware path (Qiskit transpiler). `IBM_QUANTUM_CHANNEL` and `IBM_QUANTUM_INSTANCE` can override the service channel and instance. Check the IBM Quantum Platform for the processors currently available to your account.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Writes `web/quboforge.bundle.js` from `src/` and `web/` (also run automatically before `npm test`) |
+| `npm test` | Rebuilds the bundle, then runs `node --test test/*.test.mjs` |
+| `npm run bench` | Runs the benchmark suite, writes `benchmarks/results.json`, `benchmarks/BENCHMARK_REPORT.md` and `web/bench-data.js`, refreshes the tables below |
+| `npm start` | Serves the site and the studio at `http://localhost:8820` (`/`, `/studio/`, `/docs/`, `/research/`, four solution pages, JSON API) |
+| open `web/studio/index.html` | The studio from disk (`file://`), no server needed |
+| `npm run test:site` | Routes, SEO metadata, JSON-LD, TR/EN pairs, internal links, sitemap |
+| `npm run check:web` | Playwright check: 7 site pages (desktop + mobile, TR + EN) and the studio (http + file, 1440x900 + 375x812, TR + EN, six tabs); screenshots and report in `kontrol/` |
+| `python -m unittest discover -s python/tests` | Python test suite |
+| `python python/benchmarks_py.py` | Python benchmark subset including pure versus NumPy kernels, writes `benchmarks/results_python.json` |
+| `npm run verify` | Bundle, tests, benchmarks and web check in sequence |
+
+## Benchmarks
+
+Scenarios: Max-Cut on seeded `G(n, 0.5)` graphs (`N = 60`, `N = 120`); QAOA (`p = 1, 2, 3`) against dSB on 3-regular Max-Cut (`N = 10`, `N = 12`); the three cutting presets (68-part sheet-metal job in free cut mode, 74-part furniture MDF job and 51-pane glass facade job in guillotine mode); a 24-delivery, 4-vehicle routing job; a 14-person, 7-day, 3-shift roster; a 70-box 20 ft container load; a 24-hour PV + battery + 6-batch energy day; a 6-qubit noisy QAOA with ZNE.
+
+<!-- BENCH:START -->
+Not measured in this checkout yet. Run `npm run bench` (or `node benchmarks/run-benchmarks.mjs`): the script fills this section, `benchmarks/BENCHMARK_REPORT.md` and `web/bench-data.js` with values measured on your machine.
+<!-- BENCH:END -->
+
+## Web platform (quantum.o2io.com.tr)
+
+`node server.mjs` serves everything from `web/` with no dependencies:
+
+| Route | File | Content |
+| --- | --- | --- |
+| `/` | `web/index.html` | Home: live dSB phase-space canvas, install box, six benchmark cards (`web/bench-data.js`), ecosystem matrix, consulting |
+| `/studio/` | `web/studio/index.html` | The six-tab studio below; also opens from `file://` |
+| `/docs/` | `web/docs/index.html` | SDK, CLI, OpenQASM / ZNE and REST API with curl, fetch and Python samples |
+| `/research/` | `web/research/index.html` | Equations (MathML), benchmark methodology, CITATION.cff / BibTeX, roadmap |
+| `/kesim-optimizasyonu-qubo/` and three more | `web/<slug>/index.html` | Solution pages with `SoftwareApplication`, `SoftwareSourceCode`, `FAQPage` JSON-LD |
+| `/sitemap.xml`, `/robots.txt`, 404 | `web/` | Search-engine files and the not-found page |
+
+Every page is TR / EN (`?lang=en` or the TR | EN switch; the choice is shared with the studio through `localStorage`) and dark / light. Shared assets live in `web/assets/` (`site.css`, `site.js`, `studio-bar.css`, icons). The Content-Security-Policy allows scripts from the same origin only, so pages contain no inline scripts. For production run `PORT=8820 HOST=127.0.0.1 node server.mjs` behind a TLS reverse proxy for `quantum.o2io.com.tr`.
+
+## Web lab (studio)
+
+`npm start` and open `/studio/`, or double-click `web/studio/index.html`:
+
+1. **Bifurcation Live Lab**: spin trajectories, energy descent, QAOA spectrum, OpenQASM 3.0 export.
+2. **Cutting Studio**: classical FFD against QuboForge, guillotine or free cut mode, best run of each placement family, material-saving calculator.
+3. **Fleet Routing**: nearest neighbour against assignment QUBO + dSB + 2-opt.
+4. **Industry Packs**: shift roster grids, isometric 3D container loads, a 24-hour PV / tariff / battery chart.
+5. **Noise and ZNE**: noisy expectation at folding scales 1, 3, 5, Richardson curve, linear fit and the ideal value.
+6. **Grant and Benchmarks**: the generated benchmark tables, the architecture and the grant budget.
+
+The server exposes `POST /api/solve`, `/api/qaoa`, `/api/cutting-stock`, `/api/cvrp`, `/api/roster`, `/api/load-3d`, `/api/energy` and `/api/zne` and binds to `127.0.0.1` by default.
+
+## Scope and limits
+
+- dSB and bSB are classical, quantum-inspired heuristics. QuboForge makes no quantum-advantage claim; QAOA is the gate-model counterpart compared on the same instances.
+- The statevector simulator is limited to 14 qubits, the density-matrix simulator to 8 (JavaScript) and 7 (pure Python) qubits by design. The noise model is a uniform depolarizing channel per gate plus readout error; real devices also have coherent, crosstalk and leakage errors.
+- Readout error is not scaled by gate folding and is therefore not removed by ZNE.
+- Every compiler has a safeguard: if the best constructive heuristic (or, for rostering and energy, the same repair / local search applied to the classical plan) beats the decoded QUBO plan, it is returned and the `source` field says so. The benchmark tables report the QUBO rows with the safeguard disabled.
+- The energy tariff, export price and battery figures in the preset are scenario assumptions, not an official tariff.
+- The 3D loader models base support and weight but not load-bearing limits of individual boxes, axle loads or unloading order.
+
+## References
+
+- H. Goto, K. Tatsumura, A. R. Dixon, Science Advances 5, eaav2372 (2019); H. Goto et al., Science Advances 7, eabe7953 (2021).
+- E. Farhi, J. Goldstone, S. Gutmann, arXiv:1411.4028 (2014); L. Zhou et al., Physical Review X 10, 021067 (2020).
+- T. Giurgica-Tiron, Y. Hindy, R. LaRose, A. Mari, W. J. Zeng, "Digital zero noise extrapolation for quantum error mitigation", IEEE QCE (2020); R. LaRose et al., "Mitiq: A software package for error mitigation on noisy quantum computers", Quantum 6, 774 (2022).
+- J. Jylänki, "A Thousand Ways to Pack the Bin" (2010); T. G. Crainic, G. Perboli, R. Tadei, "Extreme point-based heuristics for three-dimensional bin packing", INFORMS Journal on Computing 20 (2008).
+- A. Cross et al., "OpenQASM 3: A Broader and Deeper Quantum Assembly Language", ACM Transactions on Quantum Computing 3 (2022); A. Lucas, "Ising formulations of many NP problems", Frontiers in Physics 2 (2014).
+
+## Licence
+
+Apache-2.0. See `LICENSE` and `NOTICE`. Citation metadata: `CITATION.cff`.

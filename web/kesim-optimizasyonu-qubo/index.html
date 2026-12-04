@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="tr" data-theme="dark" data-title-en="2D cutting optimisation with QUBO: sheet metal, MDF and glass | QuboForge | o2io">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Kesim Optimizasyonu QUBO: Sac, MDF ve Cam İçin 2B Giyotin Kesim | QuboForge | o2io</title>
+  <meta name="description" content="Sac, MDF, sunta ve cam için 2B giyotin ve Maximal-Rectangles kesim optimizasyonu. QUBO + simüle edilmiş çatallanma ile daha az plaka ve fire; testere payı, damar yönü ve giyotin kesilebilirlik doğrulaması.">
+  <link rel="canonical" href="https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/">
+  <link rel="alternate" hreflang="tr" href="https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/">
+  <link rel="alternate" hreflang="en" href="https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="o2io quantum">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Kesim optimizasyonu QUBO: sac, MDF ve cam | o2io">
+  <meta property="og:description" content="2B giyotin ve Maximal-Rectangles kesim planı; daha az plaka, daha az fire, doğrulanmış plan.">
+  <meta property="og:url" content="https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/">
+  <meta property="og:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta name="theme-color" content="#0a0e0c">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "QuboForge Kesim Stüdyosu",
+        "softwareVersion": "5.0.0",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "2D cutting stock optimisation",
+        "operatingSystem": "Web, Windows, macOS, Linux",
+        "url": "https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+        "featureList": ["Guillotine free-rectangle splitting", "2/3-stage guillotine strips", "Maximal-Rectangles placement", "Kerf and rotation rules", "Guillotine-cuttability validator", "QUBO exact-cover pattern selection with dSB"],
+        "publisher": { "@type": "Organization", "name": "o2io", "url": "https://o2io.com.tr/" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "quboforge/compilers/cutting-stock",
+        "version": "5.0.0",
+        "programmingLanguage": ["JavaScript", "Python"],
+        "runtimePlatform": ["Node.js 18+", "Python 3.9+", "Web browser"],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "author": { "@type": "Organization", "name": "o2io" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Giyotin kesim nedir ve neden önemlidir?", "acceptedAnswer": { "@type": "Answer", "text": "Giyotin kesimde her kesim plakayı bir kenardan diğerine düz bir çizgiyle ikiye ayırır. Panel ebatlama makineleri ve cam kesim masaları bu şekilde çalışır. QuboForge giyotin modunda her plaka için özyinelemeli bir kenardan kenara kesim sırası bulunduğunu doğrular." } },
+          { "@type": "Question", "name": "Testere payı ve damar yönü hesaba katılıyor mu?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. Kerf (testere payı) milimetre olarak verilir ve her kesimde düşülür. Damar yönü olan parçalarda döndürme parça bazında kapatılabilir." } },
+          { "@type": "Question", "name": "Klasik bir sezgisel daha iyi sonuç verirse ne olur?", "acceptedAnswer": { "@type": "Answer", "text": "Güvenlik ağı en iyi yapıcı sezgisel planı döndürür ve sonuçtaki source alanı bunu açıkça belirtir. Böylece ürün hiçbir zaman klasik plandan daha kötü bir plan döndürmez." } },
+          { "@type": "Question", "name": "Kendi ERP veya CNC yazılımımla nasıl entegre ederim?", "acceptedAnswer": { "@type": "Answer", "text": "POST /api/cutting-stock ucu parça listesini JSON olarak alır ve her plaka için yerleşim koordinatlarını döndürür. Şirket içi kurulum ve özel entegrasyon için WhatsApp 0501 703 70 04 üzerinden iletişime geçebilirsiniz." } }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "quantum.o2io.com.tr", "item": "https://quantum.o2io.com.tr/" },
+          { "@type": "ListItem", "position": 2, "name": "Kesim optimizasyonu", "item": "https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="logo" href="../" aria-label="o2io QuboForge v5.0.0">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg>
+        <span class="logo-text"><b>o2io</b> &middot; QuboForge <small>v5.0.0</small></span>
+      </a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
+        <a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
+        <a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a>
+        <a href="../research/"><span lang="tr">Araştırma &amp; Benchmark</span><span lang="en">Research &amp; Benchmarks</span></a>
+        <details>
+          <summary><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <div class="dropdown">
+            <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" /><path d="M3 11h11M14 4v16M14 15h7" /></svg><b><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></b><small><span lang="tr">Sac, MDF ve cam; giyotin ve Maximal-Rectangles</span><span lang="en">Sheet metal, MDF and glass; guillotine and Maximal-Rectangles</span></small></a>
+            <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="18" cy="18" r="2" /><path d="M7 18h9M6.4 16.4 17.6 7.6M18.6 8l-.4 8" /></svg><b><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></b><small><span lang="tr">CVRP filo rotalama ve 3B tır/konteyner yükleme</span><span lang="en">CVRP fleet routing and 3D truck/container loading</span></small></a>
+            <a href="../vardiya-ve-enerji-optimizasyonu/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg><b><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></b><small><span lang="tr">3 vardiya çizelgeleme, GES ve batarya arbitrajı</span><span lang="en">3-shift rostering, PV and battery arbitrage</span></small></a>
+            <a href="../openqasm-qaoa-ve-zne/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-6 3 4 5-2s3 5 5-1 3 4 4-2 2 1 4 0" /><path d="M3 20h18" /></svg><b>OpenQASM 3.0 &middot; QAOA &middot; ZNE</b><small><span lang="tr">Devre sentezi, Mitiq ve IBM Heron r2 köprüsü</span><span lang="en">Circuit synthesis, Mitiq and the IBM Heron r2 bridge</span></small></a>
+          </div>
+        </details>
+      </nav>
+      <div class="head-tools">
+        <div class="seg" role="group" aria-label="Dil / Language">
+          <button type="button" data-setlang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="siteTheme" aria-label="Renk temasını değiştir">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" /></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+        </button>
+        <a class="btn primary" href="../studio/"><span lang="tr">Stüdyoyu Aç</span><span lang="en">Open Studio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <details class="menu">
+          <summary class="icon-btn" aria-label="Menü / Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+          <div class="menu-panel">
+            <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
+            <a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
+            <a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a>
+            <a href="../research/"><span lang="tr">Araştırma &amp; Benchmark</span><span lang="en">Research &amp; Benchmarks</span></a>
+            <span class="menu-label"><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span></span>
+            <a href="./" aria-current="page"><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></a>
+            <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a>
+            <a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a>
+            <a href="../openqasm-qaoa-ve-zne/">OpenQASM &middot; QAOA &middot; ZNE</a>
+            <a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="breadcrumb"><a href="../">quantum.o2io.com.tr</a><span>/</span><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><span>/</span><span lang="tr">Kesim</span><span lang="en">Cutting</span></nav>
+        <span class="kicker"><span lang="tr">2B kesim stoğu</span><span lang="en">2D cutting stock</span></span>
+        <h1 class="h-xl"><span lang="tr">Sac, MDF ve cam için QUBO tabanlı kesim optimizasyonu</span><span lang="en">QUBO-based cutting optimisation for sheet metal, MDF and glass</span></h1>
+        <p class="lead"><span lang="tr">Sipariş listenizi girin; QuboForge aynı plakadan daha fazla parça çıkaran giyotin veya serbest kesim planını hesaplar, her plakayı çizer ve planın makinede kesilebilir olduğunu doğrular. Testere payı, döndürme yasağı ve plaka ebatları parça bazında tanımlanır.</span><span lang="en">Enter your order list; QuboForge computes a guillotine or free cutting plan that gets more parts out of each sheet, draws every sheet and proves the plan can be cut on the machine. Kerf, no-rotation rules and sheet sizes are set per part.</span></p>
+        <div class="facts">
+          <div class="fact"><small><span lang="tr">Cam cephe referans koşusu</span><span lang="en">Glass facade reference run</span></small><b>8 &rarr; 7 <span lang="tr">plaka</span><span lang="en">sheets</span></b></div>
+          <div class="fact"><small><span lang="tr">Fire</span><span lang="en">Waste</span></small><b><span lang="tr">%12,97</span><span lang="en">12.97%</span></b></div>
+          <div class="fact"><small><span lang="tr">Yerleşim ailesi</span><span lang="en">Placement families</span></small><b>4</b></div>
+          <div class="fact"><small><span lang="tr">Bölme kuralı</span><span lang="en">Split rules</span></small><b>3 &times; 6</b></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="../studio/#cut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg><span lang="tr">Kesim Stüdyosunu aç</span><span lang="en">Open the Cutting Studio</span></a>
+          <a class="btn" href="https://wa.me/905017037004" rel="noopener" target="_blank"><span lang="tr">Kendi siparişinizle pilot</span><span lang="en">Pilot on your own order</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="prose">
+          <h2><span lang="tr">Neden giyotin kesim ve neden QUBO?</span><span lang="en">Why guillotine cutting, and why QUBO?</span></h2>
+          <p><span lang="tr">Panel ebatlama makineleri, sac giyotin makaslar ve cam kesim masaları plakayı kenardan kenara düz kesimlerle böler. Bu yüzden yalnızca alan doldurmak yetmez: plan, özyinelemeli bir giyotin kesim sırasına sahip olmalıdır. QuboForge önce dört yerleşim ailesinden geniş bir desen havuzu üretir, ardından talebi tam karşılayan en az desen kombinasyonunu bir QUBO problemi olarak seçer.</span><span lang="en">Panel saws, sheet-metal guillotine shears and glass cutting tables split the sheet with straight edge-to-edge cuts. Filling the area is therefore not enough: the plan must have a recursive guillotine cut sequence. QuboForge first builds a large pattern pool from four placement families, then picks the fewest patterns that meet demand exactly as a QUBO problem.</span></p>
+          <ul>
+            <li><span lang="tr"><strong>Giyotin serbest-dikdörtgen bölme:</strong> BAF, BSSF, BLSF yerleşim kuralları &times; altı bölme kuralı.</span><span lang="en"><strong>Guillotine free-rectangle splitting:</strong> BAF, BSSF, BLSF placement rules &times; six split rules.</span></li>
+            <li><span lang="tr"><strong>2 ve 3 aşamalı şeritler:</strong> yatay şeritler veya tam boy dikey şeritler, sütunlar ve trim payı.</span><span lang="en"><strong>2- and 3-stage strips:</strong> horizontal strips or full-height vertical strips, columns and trim.</span></li>
+            <li><span lang="tr"><strong>Maximal-Rectangles:</strong> serbest kesim modunda (lazer, plazma, su jeti) en sıkı yerleşim.</span><span lang="en"><strong>Maximal-Rectangles:</strong> the tightest placement in free cut mode (laser, plasma, waterjet).</span></li>
+            <li><span lang="tr"><strong>Kuyruk plaka yeniden paketleme:</strong> son plakaları boşaltmaya çalışan yerel arama.</span><span lang="en"><strong>Tail-sheet repacking:</strong> a local search that tries to empty the last sheets.</span></li>
+          </ul>
+        </div>
+        <figure class="figure-svg">
+          <svg viewBox="0 0 320 220" role="img" aria-label="Giyotin kesim planı örneği / Example guillotine cutting plan">
+            <rect x="10" y="10" width="300" height="200" rx="2" stroke="currentColor" opacity="0.5" />
+            <g stroke="currentColor" stroke-width="1.2">
+              <rect x="14" y="14" width="140" height="96" fill="rgba(82,227,164,0.20)" />
+              <rect x="14" y="114" width="140" height="92" fill="rgba(82,227,164,0.20)" />
+              <rect x="158" y="14" width="96" height="62" fill="rgba(143,211,255,0.22)" />
+              <rect x="158" y="80" width="96" height="62" fill="rgba(143,211,255,0.22)" />
+              <rect x="158" y="146" width="96" height="60" fill="rgba(143,211,255,0.22)" />
+              <rect x="258" y="14" width="48" height="128" fill="rgba(240,180,81,0.22)" />
+            </g>
+            <g stroke="#f0b451" stroke-dasharray="4 4" stroke-width="1.4">
+              <path d="M156 10v200M156 112H10M256 10v200M156 78h100M156 144h100" />
+            </g>
+            <text x="18" y="30" fill="currentColor" font-size="10" font-family="monospace">P1 1450&#215;1050</text>
+            <text x="162" y="30" fill="currentColor" font-size="10" font-family="monospace">P4</text>
+            <text x="262" y="30" fill="currentColor" font-size="10" font-family="monospace">P3</text>
+          </svg>
+          <figcaption><span lang="tr">Kesikli çizgiler kenardan kenara giyotin kesimleridir; doğrulayıcı her plaka için bu sırayı ispatlar.</span><span lang="en">Dashed lines are edge-to-edge guillotine cuts; the validator proves this sequence for every sheet.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker"><span lang="tr">Formülasyon</span><span lang="en">Formulation</span></span>
+          <h2 class="h-lg"><span lang="tr">Desen seçimi bir tam örtme QUBO'sudur.</span><span lang="en">Pattern selection is an exact-cover QUBO.</span></h2>
+        </div>
+        <figure class="eq">
+          <math display="block"><mrow><mi>H</mi><mo>=</mo><mi>&alpha;</mi><munder><mo>&sum;</mo><mi>p</mi></munder><msub><mi>x</mi><mi>p</mi></msub><mo>+</mo><mi>&lambda;</mi><munder><mo>&sum;</mo><mi>k</mi></munder><msup><mrow><mo>(</mo><munder><mo>&sum;</mo><mi>p</mi></munder><msub><mi>A</mi><mrow><mi>k</mi><mi>p</mi></mrow></msub><msub><mi>x</mi><mi>p</mi></msub><mo>&minus;</mo><msub><mi>d</mi><mi>k</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+          <figcaption><span><span lang="tr">x<sub>p</sub> = 1: desen p kullanılır &middot; A<sub>kp</sub>: desendeki k türü parça sayısı &middot; d<sub>k</sub>: talep</span><span lang="en">x<sub>p</sub> = 1: pattern p is used &middot; A<sub>kp</sub>: type-k parts in the pattern &middot; d<sub>k</sub>: demand</span></span></figcaption>
+        </figure>
+        <div class="steps" style="margin-top:28px">
+          <div class="step"><div><h3><span lang="tr">Desen havuzu</span><span lang="en">Pattern pool</span></h3><p><span lang="tr">FFD raf, giyotin bölme, aşamalı şerit, Maximal-Rectangles ve kuyruk yeniden paketleme koşuları; her biri doğrulayıcıdan geçer.</span><span lang="en">FFD shelf, guillotine splitting, staged strips, Maximal-Rectangles and tail repacking runs; each passes the validator.</span></p></div></div>
+          <div class="step"><div><h3><span lang="tr">QUBO + dSB</span><span lang="en">QUBO + dSB</span></h3><p><span lang="tr">Desen seçimi (9) denklemine derlenir ve ayrık simüle edilmiş çatallanma ile çözülür; eksik parçalar onarılır.</span><span lang="en">Pattern selection is compiled into equation (9) and solved with discrete simulated bifurcation; missing parts are repaired.</span></p></div></div>
+          <div class="step"><div><h3><span lang="tr">Doğrulama ve güvenlik ağı</span><span lang="en">Validation and safeguard</span></h3><p><span lang="tr">Çakışma, sınır, testere payı ve giyotin kesilebilirlik kontrol edilir; en iyi klasik koşu daha iyiyse o döndürülür.</span><span lang="en">Overlap, bounds, kerf and guillotine cuttability are checked; if the best classical run is better, it is returned.</span></p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker"><span lang="tr">Hazır senaryolar</span><span lang="en">Ready-made scenarios</span></span>
+          <h2 class="h-lg"><span lang="tr">Üç sektör, üç gerçekçi sipariş.</span><span lang="en">Three sectors, three realistic orders.</span></h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th><span lang="tr">Senaryo</span><span lang="en">Scenario</span></th><th><span lang="tr">Plaka</span><span lang="en">Sheet</span></th><th><span lang="tr">Parça</span><span lang="en">Parts</span></th><th><span lang="tr">Kesim modu</span><span lang="en">Cut mode</span></th></tr></thead>
+            <tbody>
+              <tr><td><span lang="tr">Sac dolap (metal_cabinet)</span><span lang="en">Sheet-metal cabinet (metal_cabinet)</span></td><td class="num">2500 &times; 1250 mm</td><td class="num">68</td><td><span lang="tr">serbest</span><span lang="en">free</span></td></tr>
+              <tr><td><span lang="tr">Mobilya MDF (furniture_mdf)</span><span lang="en">Furniture MDF (furniture_mdf)</span></td><td class="num">2800 &times; 2100 mm</td><td class="num">74</td><td><span lang="tr">giyotin</span><span lang="en">guillotine</span></td></tr>
+              <tr><td><span lang="tr">Cam cephe (glass_facade)</span><span lang="en">Glass facade (glass_facade)</span></td><td class="num">3210 &times; 2250 mm</td><td class="num">51</td><td><span lang="tr">giyotin</span><span lang="en">guillotine</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bench-note"><span lang="tr">Cam cephe referans koşusunda FFD raf planı 8 plaka, QuboForge 7 plaka ve %12,97 fire üretir. Kendi makinenizde <code>npm run bench</code> ile yeniden ölçebilirsiniz; ölçülen tablolar Canlı Stüdyo'nun "Hibe ve Benchmark" sekmesinde görünür.</span><span lang="en">In the glass facade reference run the FFD shelf plan uses 8 sheets, QuboForge 7 sheets at 12.97% waste. Re-measure on your machine with <code>npm run bench</code>; the measured tables appear in the "Grant and Benchmarks" tab of the Live Studio.</span></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker"><span lang="tr">Sık sorulan sorular</span><span lang="en">Frequently asked questions</span></span>
+          <h2 class="h-lg"><span lang="tr">Kesim optimizasyonu hakkında</span><span lang="en">About cutting optimisation</span></h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary><span><span lang="tr">Giyotin kesim nedir ve neden önemlidir?</span><span lang="en">What is guillotine cutting and why does it matter?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">Giyotin kesimde her kesim plakayı bir kenardan diğerine düz bir çizgiyle ikiye ayırır. Panel ebatlama makineleri ve cam kesim masaları bu şekilde çalışır. QuboForge giyotin modunda her plaka için özyinelemeli bir kenardan kenara kesim sırası bulunduğunu doğrular.</span><span lang="en">In guillotine cutting every cut splits the sheet in two with a straight line from edge to edge. Panel saws and glass cutting tables work this way. In guillotine mode QuboForge proves that every sheet has a recursive edge-to-edge cut sequence.</span></div>
+          </details>
+          <details>
+            <summary><span><span lang="tr">Testere payı ve damar yönü hesaba katılıyor mu?</span><span lang="en">Are kerf and grain direction taken into account?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">Evet. Kerf (testere payı) milimetre olarak verilir ve her kesimde düşülür. Damar yönü olan parçalarda döndürme parça bazında kapatılabilir.</span><span lang="en">Yes. Kerf is given in millimetres and subtracted at every cut. For grained parts rotation can be switched off per part.</span></div>
+          </details>
+          <details>
+            <summary><span><span lang="tr">Klasik bir sezgisel daha iyi sonuç verirse ne olur?</span><span lang="en">What if a classical heuristic does better?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">Güvenlik ağı en iyi yapıcı sezgisel planı döndürür ve sonuçtaki source alanı bunu açıkça belirtir. Böylece ürün hiçbir zaman klasik plandan daha kötü bir plan döndürmez.</span><span lang="en">The safeguard returns the best constructive heuristic plan and the source field of the result says so. The product therefore never returns a plan worse than the classical one.</span></div>
+          </details>
+          <details>
+            <summary><span><span lang="tr">Kendi ERP veya CNC yazılımımla nasıl entegre ederim?</span><span lang="en">How do I integrate it with my ERP or CNC software?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+            <div><span lang="tr">POST /api/cutting-stock ucu parça listesini JSON olarak alır ve her plaka için yerleşim koordinatlarını döndürür. Şirket içi kurulum ve özel entegrasyon için WhatsApp 0501 703 70 04 üzerinden iletişime geçebilirsiniz.</span><span lang="en">The POST /api/cutting-stock endpoint takes the parts list as JSON and returns placement coordinates for every sheet. For on-premise deployment and custom integration, contact us on WhatsApp 0501 703 70 04.</span> <a href="../docs/#api-cutting"><span lang="tr">API örneği</span><span lang="en">API example</span></a></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cta">
+          <div class="cta-copy">
+            <span class="kicker"><span lang="tr">Pilot çalışma</span><span lang="en">Pilot project</span></span>
+            <h2 class="h-lg"><span lang="tr">Son ayın kesim listesini gönderin, fireyi birlikte ölçelim.</span><span lang="en">Send last month's cutting list and we measure the waste together.</span></h2>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg><span><span lang="tr">Mevcut planınızla aynı sipariş üzerinde plaka ve fire karşılaştırması</span><span lang="en">Sheet and waste comparison with your current plan on the same order</span></span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg><span><span lang="tr">Ebatlama makinesi ve CNC için dışa aktarım</span><span lang="en">Export for panel saws and CNC</span></span></li>
+            </ul>
+          </div>
+          <div class="cta-side">
+            <a class="contact-line" href="https://wa.me/905017037004" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" /></svg><span><small>WhatsApp</small><b>0501 703 70 04</b></span></a>
+            <a class="contact-line" href="../studio/#cut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg><span><small><span lang="tr">Hemen deneyin</span><span lang="en">Try it now</span></small><b><span lang="tr">Kesim Stüdyosu</span><span lang="en">Cutting Studio</span></b></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg><span class="logo-text"><b>o2io</b> &middot; QuboForge</span></a>
+          <p><span lang="tr">Kuantum-ilhamlı kombinatoryal optimizasyon motoru. Sanayi, akademi ve araştırma için açık kaynak.</span><span lang="en">Quantum-inspired combinatorial optimisation engine. Open source for industry, academia and research.</span></p>
+        </div>
+        <div>
+          <h4><span lang="tr">Ürün</span><span lang="en">Product</span></h4>
+          <ul>
+            <li><a href="../studio/"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a></li>
+            <li><a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Documentation</span></a></li>
+            <li><a href="../docs/#rest-api">REST API</a></li>
+            <li><a href="../research/"><span lang="tr">Araştırma</span><span lang="en">Research</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="tr">Çözümler</span><span lang="en">Solutions</span></h4>
+          <ul>
+            <li><a href="./" aria-current="page"><span lang="tr">Kesim optimizasyonu</span><span lang="en">Cutting optimisation</span></a></li>
+            <li><a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a></li>
+            <li><a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a></li>
+            <li><a href="../openqasm-qaoa-ve-zne/">OpenQASM, QAOA, ZNE</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="tr">İletişim</span><span lang="en">Contact</span></h4>
+          <ul>
+            <li><a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a></li>
+            <li><a href="https://asistan.o2io.com.tr/" rel="noopener">asistan.o2io.com.tr</a></li>
+            <li><a href="https://o2io.com.tr/" rel="noopener">o2io.com.tr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span data-year>2026</span> o2io &middot; QuboForge v5.0.0 &middot; Apache-2.0</span>
+        <span><span lang="tr">dSB ve bSB klasik, kuantum-ilhamlı sezgisellerdir; kuantum üstünlüğü iddiası yoktur.</span><span lang="en">dSB and bSB are classical, quantum-inspired heuristics; no quantum-advantage claim is made.</span></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

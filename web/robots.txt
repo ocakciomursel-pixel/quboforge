@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /src/
+
+Sitemap: https://quantum.o2io.com.tr/sitemap.xml

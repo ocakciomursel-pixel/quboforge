@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="g" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#16211c" stroke-width="1"/></pattern>
+    <radialGradient id="glow" cx="0.78" cy="0.3" r="0.6"><stop offset="0" stop-color="#52e3a4" stop-opacity="0.18"/><stop offset="1" stop-color="#52e3a4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0a0e0c"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g fill="none" stroke-linecap="round" stroke-width="3">
+    <path d="M760 315h90c60 0 70-150 230-150" stroke="#52e3a4"/>
+    <path d="M850 315c60 0 70 150 230 150" stroke="#8fd3ff"/>
+    <path d="M760 315h60c40 0 60-90 170-110" stroke="#52e3a4" opacity="0.4"/>
+    <path d="M820 315c40 0 60 90 170 110" stroke="#8fd3ff" opacity="0.4"/>
+  </g>
+  <circle cx="760" cy="315" r="7" fill="#52e3a4"/>
+  <text x="80" y="150" fill="#52e3a4" font-family="Consolas, monospace" font-size="30">o2io &#183; QuboForge v0.2.0</text>
+  <text x="80" y="250" fill="#e4ece7" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="700">Kuantum-ilhamlı</text>
+  <text x="80" y="330" fill="#e4ece7" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="700">sanayi optimizasyonu</text>
+  <text x="80" y="410" fill="#93a59a" font-family="Segoe UI, Arial, sans-serif" font-size="28">dSB/bSB &#183; OpenQASM 3.0 QAOA &#183; Mitiq ZNE &#183; IBM Heron r2</text>
+  <text x="80" y="540" fill="#5f7067" font-family="Consolas, monospace" font-size="24">quantum.o2io.com.tr &#183; Apache-2.0</text>
+</svg>

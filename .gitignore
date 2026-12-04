@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+kontrol/*.png
+kontrol/*.qasm
+kontrol/web-check-report.json
