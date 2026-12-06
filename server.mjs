@@ -58,7 +58,7 @@ const MAX_BODY = 64 * 1024;
 const NOT_FOUND_PAGE = path.join(WEB_DIR, '404.html');
 
 /** Canonical site origin and every public page (used by sitemap tests and the web check). */
-export const SITE_ORIGIN = 'https://quantum.o2io.com.tr';
+export const SITE_ORIGIN = 'https://quboforge.com';
 export const SITE_PAGES = [
   '/',
   '/studio/',

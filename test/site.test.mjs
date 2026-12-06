@@ -51,7 +51,7 @@ function jsonLd(html) {
 const types = (nodes) => new Set(nodes.map((n) => n['@type']));
 
 test('site: SITE_PAGES lists home, studio, docs, research and the four SEO pages', () => {
-  assert.equal(SITE_ORIGIN, 'https://quantum.o2io.com.tr');
+  assert.equal(SITE_ORIGIN, 'https://quboforge.com');
   assert.deepEqual(SITE_PAGES, ['/', '/studio/', '/docs/', '/research/', ...SEO_PAGES]);
 });
 
@@ -100,7 +100,7 @@ test('site: canonical, OpenGraph and description metadata are correct on every p
     const description = meta(html, 'name', 'description');
     assert.ok(description && description.length >= 80 && description.length <= 320, `${route}: description length ${description && description.length}`);
     const title = /<title>([^<]+)<\/title>/.exec(html);
-    assert.ok(title && /o2io/.test(title[1]), `${route}: title`);
+    assert.ok(title && /QuboForge/.test(title[1]), `${route}: title`);
     assert.match(html, /<html lang="tr" data-theme="dark"/, `${route}: default language and theme`);
     assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
   }
@@ -167,14 +167,14 @@ test('site: navigation, contact and ecosystem links are on every page', async ()
     assert.ok(html.includes('https://wa.me/905017037004'), `${route}: WhatsApp link`);
     assert.ok(html.includes('+90 501 703 70 04'), `${route}: phone number with +90`);
     assert.ok(!html.includes('https://asistan.o2io.com.tr/'), `${route}: no legacy asistan link`);
-    assert.ok(html.includes('https://o2io.com.tr/'), `${route}: o2io.com.tr link`);
+    assert.ok(html.includes('https://o2io.com'), `${route}: o2io.com link`);
     for (const target of ['studio/', 'docs/', 'research/', ...SEO_PAGES.map((p) => p.slice(1))]) {
       if (`/${target}` === route) continue;
       assert.ok(html.includes(`${route === '/' ? './' : '../'}${target}"`), `${route}: link to ${target}`);
     }
   }
   const home = await read('/');
-  assert.ok(home.includes(`o2io</b> &middot; QuboForge <small>v${PKG_VERSION}</small>`));
+  assert.ok(home.includes(`<b>QuboForge</b> <small>v${PKG_VERSION}</small>`));
   for (const label of ['Ana Sayfa', 'Canlı Stüdyo', 'Dokümantasyon', 'Araştırma &amp; Benchmark', 'Sanayi Çözümleri', 'Stüdyoyu Aç']) assert.ok(home.includes(label), label);
   assert.ok(home.includes('npm i quboforge') && home.includes('pip install quboforge'));
   for (const name of ['OpenQASM 3.0', 'Qiskit', 'IBM Heron r2 Runtime', 'PennyLane', 'Cirq', 'Mitiq ZNE', 'D-Wave dimod']) assert.ok(home.includes(`<b>${name}</b>`), name);
@@ -222,7 +222,7 @@ test('site: sitemap.xml and robots.txt list the canonical pages', async () => {
   assert.deepEqual(locs, SITE_PAGES.map((p) => `${SITE_ORIGIN}${p}`));
   assert.match(sitemap, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
   const robots = await readFile(path.join(WEB, 'robots.txt'), 'utf8');
-  assert.match(robots, /^Sitemap: https:\/\/quantum\.o2io\.com\.tr\/sitemap\.xml$/m);
+  assert.match(robots, /^Sitemap: https:\/\/quboforge\.com\/sitemap\.xml$/m);
   assert.match(robots, /^Disallow: \/api\/$/m);
   const notFound = await readFile(path.join(WEB, '404.html'), 'utf8');
   assert.match(notFound, /<meta name="robots" content="noindex">/);
