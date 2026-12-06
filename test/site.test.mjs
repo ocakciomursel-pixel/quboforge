@@ -176,7 +176,7 @@ test('site: navigation, contact and ecosystem links are on every page', async ()
   const home = await read('/');
   assert.ok(home.includes(`<b>QuboForge</b> <small>v${PKG_VERSION}</small>`));
   for (const label of ['Ana Sayfa', 'Canlı Stüdyo', 'Dokümantasyon', 'Araştırma &amp; Benchmark', 'Sanayi Çözümleri', 'Stüdyoyu Aç']) assert.ok(home.includes(label), label);
-  assert.ok(home.includes('npm i quboforge') && home.includes('pip install quboforge'));
+  assert.ok(home.includes('npm i github:ocakciomursel-pixel/quboforge') && home.includes('pip install git+https://github.com/ocakciomursel-pixel/quboforge.git'));
   for (const name of ['OpenQASM 3.0', 'Qiskit', 'IBM Heron r2 Runtime', 'PennyLane', 'Cirq', 'Mitiq ZNE', 'D-Wave dimod']) assert.ok(home.includes(`<b>${name}</b>`), name);
 });
 
