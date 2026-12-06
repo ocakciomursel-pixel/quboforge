@@ -122,7 +122,7 @@ test('cvrp geo: asymmetric road and duration matrices flow through the whole sol
 });
 
 test('cvrp geo: the three Turkish recipes are real-map instances with an honest estimate table', () => {
-  assert.deepEqual(vr.CVRP_PRESET_ORDER, ['istanbul_osb', 'ankara_ostim', 'izmir_ege', 'grid24']);
+  assert.deepEqual(vr.CVRP_PRESET_ORDER, ['istanbul_osb', 'ankara_ostim', 'izmir_ege', 'munich_de', 'london_uk', 'newyork_us', 'paris_fr', 'rotterdam_nl', 'tokyo_jp', 'dubai_ae', 'grid24']);
   const counts = { istanbul_osb: 18, ankara_ostim: 14, izmir_ege: 14 };
   for (const [key, n] of Object.entries(counts)) {
     const preset = vr.CVRP_PRESETS[key];
