@@ -11999,8 +11999,10 @@ const wf = event.target.dataset.windowField;
 }
 
 function init() {
-  const lang = recall('lang');
-  if (lang === 'tr' || lang === 'en') state.lang = lang;
+  const qLang = (() => { try { return new URLSearchParams(location.search).get('lang'); } catch { return null; } })();
+  const rawLang = (qLang || recall('lang') || (window.QuboGlobalI18n ? window.QuboGlobalI18n.detectBrowserLang() : 'en') || 'en').toLowerCase().slice(0, 2);
+  state.lang = rawLang === 'tr' ? 'tr' : 'en';
+  if (qLang) store('lang', rawLang);
   const theme = recall('theme');
   if (theme === 'dark' || theme === 'light') state.theme = theme;
   root.dataset.theme = state.theme;

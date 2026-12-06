@@ -170,7 +170,7 @@ test('security: sliding window releases individual requests, isolates IPs and pr
 
 test('security: trusted origins, optional origins and origin-free API clients can POST', async () => {
   await withServer(async url => {
-    for (const origin of [url, 'https://quantum.o2io.com.tr', 'http://127.0.0.1:9876',
+    for (const origin of [url, 'https://quboforge.com', 'http://127.0.0.1:9876',
       'http://localhost:12345', 'http://localhost', 'https://factory.example', 'https://erp.example']) {
       const res = await post(url, solveBody, { Origin: origin });
       assert.equal(res.status, 200, origin);
@@ -186,7 +186,7 @@ test('security: trusted origins, optional origins and origin-free API clients ca
 
 test('security: untrusted and malformed origins receive clean 403 JSON without CORS permission', async () => {
   await withServer(async url => {
-    for (const origin of ['https://evil.example', 'https://quantum.o2io.com.tr.evil.example',
+    for (const origin of ['https://evil.example', 'https://quboforge.com.evil.example',
       'http://localhost.evil.example:3000', 'http://127.0.0.1.evil.example', 'null',
       'https://localhost:3000', 'http://localhost:3000/path', 'http://user@localhost:3000', 'not-an-origin']) {
       const res = await post(url, solveBody, { Origin: origin });
@@ -203,11 +203,11 @@ test('security: untrusted and malformed origins receive clean 403 JSON without C
 test('security: preflight permits trusted JSON requests and rejects untrusted origins', async () => {
   await withServer(async url => {
     const res = await fetch(`${url}/api/solve`, {
-      method: 'OPTIONS', headers: { Origin: 'https://quantum.o2io.com.tr',
+      method: 'OPTIONS', headers: { Origin: 'https://quboforge.com',
         'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type' },
     });
     assert.equal(res.status, 204);
-    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://quantum.o2io.com.tr');
+    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://quboforge.com');
     assert.match(res.headers.get('Access-Control-Allow-Methods'), /POST/);
     assert.equal(res.headers.get('Access-Control-Allow-Headers'), 'Content-Type');
     securityHeaders(res);

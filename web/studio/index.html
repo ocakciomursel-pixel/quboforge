@@ -38,12 +38,12 @@
       </svg>
       <div class="brand-text">
         <a class="brand-name" href="../">QuboForge <small>v5.1 Industrial Edition</small></a>
-        <span class="brand-by">o2io <span>fabrika planlama araçları</span></span>
+        <span class="brand-by"><span lang="tr">endüstriyel optimizasyon &amp; kuantum stüdyosu</span><span lang="en">industrial optimisation &amp; quantum studio</span></span>
       </div>
     </div>
     <div class="workspace-toggle seg" role="group" aria-label="Çalışma modu">
-      <button type="button" class="seg-btn" data-workspace-mode="business" aria-pressed="true">İşletme / Fabrika Modu</button>
-      <button type="button" class="seg-btn" data-workspace-mode="research" aria-pressed="false">Ar-Ge &amp; Kuantum Lab</button>
+      <button type="button" class="seg-btn" data-workspace-mode="business" aria-pressed="true"><span lang="tr">İşletme / Fabrika Modu</span><span lang="en">Operations / Factory Mode</span></button>
+      <button type="button" class="seg-btn" data-workspace-mode="research" aria-pressed="false"><span lang="tr">Ar-Ge &amp; Kuantum Lab</span><span lang="en">R&amp;D &amp; Quantum Lab</span></button>
     </div>
     <div class="top-actions">
       <div class="seg" role="group" aria-label="Dil / Language">
@@ -92,20 +92,20 @@
 
   <section class="factory-profile" aria-label="Fabrika profili">
     <div class="btn-row">
-      <button type="button" class="btn small" id="factoryProfileSave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8"/></svg>Fabrika Profilini Kaydet</button>
-      <button type="button" class="btn small" id="factoryProfileLoad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h7l2 3h9v13H3zM12 10v7m-3-3 3 3 3-3"/></svg>Yükle</button>
-      <button type="button" class="btn small" id="factoryProfileExport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>JSON Dışa Aktar</button>
-      <label class="btn small profile-import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>JSON İçe Aktar<input type="file" id="factoryProfileImport" accept=".json,application/json" aria-label="Fabrika profili JSON dosyası içe aktar"></label>
+      <button type="button" class="btn small" id="factoryProfileSave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8"/></svg><span lang="tr">Fabrika Profilini Kaydet</span><span lang="en">Save Factory Profile</span></button>
+      <button type="button" class="btn small" id="factoryProfileLoad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h7l2 3h9v13H3zM12 10v7m-3-3 3 3 3-3"/></svg><span lang="tr">Yükle</span><span lang="en">Load</span></button>
+      <button type="button" class="btn small" id="factoryProfileExport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span lang="tr">JSON Dışa Aktar</span><span lang="en">Export JSON</span></button>
+      <label class="btn small profile-import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v6h16v-6"/></svg><span lang="tr">JSON İçe Aktar</span><span lang="en">Import JSON</span><input type="file" id="factoryProfileImport" accept=".json,application/json" aria-label="Import factory profile JSON"></label>
     </div>
-    <p class="hint" id="factoryProfileStatus" role="status">Mermer ayarları, sipariş parçaları ve filo duraklarını bu tarayıcıda saklayın. Fotoğraflar ve API anahtarları profile dahil edilmez.</p>
+    <p class="hint" id="factoryProfileStatus" role="status"><span lang="tr">Mermer ayarları, sipariş parçaları ve filo duraklarını bu tarayıcıda saklayın. Fotoğraflar ve API anahtarları profile dahil edilmez.</span><span lang="en">Store marble settings, order parts, and fleet stops in this browser. Photos and API keys are never included in the profile.</span></p>
   </section>
   <main id="main">
     <section class="panel" id="p-marble" role="tabpanel" aria-labelledby="t-marble" hidden></section>
     <section class="panel" id="p-hardware" role="tabpanel" aria-labelledby="t-hardware" hidden>
-      <div class="head"><p class="eyebrow">o2io · DONANIM KANITI · 6 ARALIK 2026</p><h1>IBM Heron r2 · 3-QPU Donanım Doğrulaması</h1><p>Gerçek ibm_kingston çalıştırmasının kaydedilmiş sonuçları. 156 fiziksel qubitlik işlemcide 16 ve 20 mantıksal qubit devreleri çalıştırıldı. ibm_fez ve ibm_marrakesh üzerinde 40q/60q utility-scale çalışmaları ve ibm_fez üzerinde 12q gerçek donanım ZNE sonuçları da aşağıdadır. Bu ekran sürekli canlı cihaz bağlantısı değildir.</p></div>
+      <div class="head"><p class="eyebrow"><span lang="tr">QuboForge · DONANIM KANITI · 6 ARALIK 2026</span><span lang="en">QuboForge · HARDWARE EVIDENCE · 6 DEC 2026</span></p><h1><span lang="tr">IBM Heron r2 · 3-QPU Donanım Doğrulaması</span><span lang="en">IBM Heron r2 · 3-QPU Hardware Validation</span></h1><p><span lang="tr">Gerçek ibm_kingston çalıştırmasının kaydedilmiş sonuçları. 156 fiziksel qubitlik işlemcide 16 ve 20 mantıksal qubit devreleri çalıştırıldı. ibm_fez ve ibm_marrakesh üzerinde 40q/60q utility-scale çalışmaları ve ibm_fez üzerinde 12q gerçek donanım ZNE sonuçları da aşağıdadır. Bu ekran sürekli canlı cihaz bağlantısı değildir.</span><span lang="en">Recorded results from real IBM Heron r2 hardware runs: 16q and 20q QAOA circuits on 156-qubit ibm_kingston, 40q/60q utility-scale runs on ibm_fez and ibm_marrakesh, and 12q hardware ZNE results on ibm_fez. This panel displays archived hardware evidence rather than a live QPU queue.</span></p></div>
       <div class="metrics" id="hardwareMetrics"></div>
       <div id="hardwareUtility" class="stage" aria-live="polite"></div>
-      <article class="hardware-evidence"><h2>İzlenebilir IBM Quantum işi</h2><p>Resmî Job ID: <code id="hardwareJob"></code></p><p>Ölçüm zamanı: <time id="hardwareTimestamp"></time></p><p>Kaynak: <code>benchmarks/ibm-heron-r2-2026-12-06/quboforge_ibm_heron_r2_results.json</code></p><p>Ham QPU kazancı rastgele kesit beklentisine göredir. Hibrit %100, klasik yerel iyileştirme sonrasındaki en iyi örneğin optimuma oranıdır; ortalama donanım başarısı veya kuantum üstünlüğü iddiası değildir. Bell değerleri bu ölçümde raporlanan çifte özgü fidelite metrikleridir.</p><div class="btn-row"><button class="btn" type="button" id="hardwareDownload">Sonuç JSON indir</button><button class="btn" type="button" id="hardwareRefresh">Kaynak dosyayı yenile</button></div><p id="hardwareStatus" role="status"></p></article>
+      <article class="hardware-evidence"><h2><span lang="tr">İzlenebilir IBM Quantum işi</span><span lang="en">Traceable IBM Quantum Job</span></h2><p><span lang="tr">Resmî Job ID:</span><span lang="en">Official Job ID:</span> <code id="hardwareJob"></code></p><p><span lang="tr">Ölçüm zamanı:</span><span lang="en">Measured at:</span> <time id="hardwareTimestamp"></time></p><p><span lang="tr">Kaynak:</span><span lang="en">Source:</span> <code>benchmarks/ibm-heron-r2-2026-12-06/quboforge_ibm_heron_r2_results.json</code></p><p><span lang="tr">Ham QPU kazancı rastgele kesit beklentisine göredir. Hibrit %100, klasik yerel iyileştirme sonrasındaki en iyi örneğin optimuma oranıdır; ortalama donanım başarısı veya kuantum üstünlüğü iddiası değildir.</span><span lang="en">Raw QPU lift is relative to random-cut expectation. Hybrid 100% reflects the best post-polished sample against the exact optimum, not an average hardware fidelity or quantum-advantage claim.</span></p><div class="btn-row"><button class="btn" type="button" id="hardwareDownload"><span lang="tr">Sonuç JSON indir</span><span lang="en">Download results JSON</span></button><button class="btn" type="button" id="hardwareRefresh"><span lang="tr">Kaynak dosyayı yenile</span><span lang="en">Reload source file</span></button></div><p id="hardwareStatus" role="status"></p></article>
     </section>
     <!-- ================================================= Bifurcation Live Lab -->
     <section class="panel" id="p-lab" role="tabpanel" aria-labelledby="t-lab" hidden>
