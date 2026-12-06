@@ -289,7 +289,8 @@ async function siteInteractions(page, route, pass, report) {
     await page.click('#heroSolve');
     await page.waitForTimeout(3000);
     out.heroSolved = await page.evaluate(() => /^\d+ \/ \d+$/.test(document.querySelector('[data-stat="cut"]').textContent.trim()));
-    await page.click('[data-setlang="en"]');
+    if (await page.locator('#langSelect').isVisible()) await page.selectOption('#langSelect', 'en');
+    else await page.click('[data-setlang="en"]');
     out.switchToEnglish = await page.evaluate(() => document.documentElement.lang === 'en' && localStorage.getItem('quboforge.lang') === 'en');
     await page.click('#siteTheme');
     out.switchTheme = (await page.evaluate(() => document.documentElement.dataset.theme)) === 'light';
@@ -297,7 +298,8 @@ async function siteInteractions(page, route, pass, report) {
     judge(report, `${tag}/en-light-after-switch`, light);
     await page.screenshot({ path: path.join(HERE, `site-${tag}-switched.png`), fullPage: true });
     await page.click('#siteTheme');
-    await page.click('[data-setlang="tr"]');
+    if (await page.locator('#langSelect').isVisible()) await page.selectOption('#langSelect', 'tr');
+    else await page.click('[data-setlang="tr"]');
     out.backToTurkish = await page.evaluate(() => document.documentElement.lang === 'tr');
     await page.click('[data-kind="pip"]');
     out.installTabs = await page.isVisible('#inst-pip');

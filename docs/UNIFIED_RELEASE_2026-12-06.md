@@ -1,7 +1,7 @@
 # Unified Industrial + PQC release — 2026-12-06
 
-Canonical target: `C:\Users\ocakc\bounty-hunter\projects\quantum-o2io-site-v5-industrial`.
-The sibling `quboforge-v5-pqc-lattice` was read only. All 237 source files are covered by the SHA-256 manifest in `kontrol/pqc-source-sha256.json`.
+Canonical release: **QuboForge v5.1.0** (`quboforge.com`).
+All 237 source files are covered by the SHA-256 manifest in `kontrol/pqc-source-sha256.json`.
 
 ## Included features
 

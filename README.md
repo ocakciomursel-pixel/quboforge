@@ -6,9 +6,29 @@
   </picture>
 </p>
 
+<p align="center">
+  <a href="https://github.com/ocakciomursel-pixel/quboforge/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ocakciomursel-pixel/quboforge/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/ocakciomursel-pixel/quboforge/releases/tag/v5.1.0"><img alt="Release v5.1.0" src="https://img.shields.io/badge/release-v5.1.0-0f766e"></a>
+  <a href="https://quboforge.com"><img alt="Live Studio" src="https://img.shields.io/badge/live-quboforge.com-1d4ed8"></a>
+  <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-334155"></a>
+</p>
+
 # QuboForge v5.1 Industrial Edition
 
-Quantum-inspired combinatorial optimisation engine by o2io. Version 5.1.0.
+Quantum-inspired combinatorial optimisation, post-quantum cryptography (PQC) lattice benchmarking, and real IBM Quantum Heron r2 bridge by **o2io**. Version **5.1.0** — live at [quboforge.com](https://quboforge.com).
+
+## Verified Real-Hardware Quantum Runs (3 × 156-Qubit IBM Heron r2 QPUs)
+
+All real-hardware execution results, circuit statistics, and reproducible runner scripts are committed directly in [`benchmarks/ibm-heron-r2-2026-12-06/`](benchmarks/ibm-heron-r2-2026-12-06/) and documented with full methodological caveats in [`docs/IBM_HERON_R2_VALIDATION.md`](docs/IBM_HERON_R2_VALIDATION.md) and [`docs/UNIFIED_RELEASE_2026-12-06.md`](docs/UNIFIED_RELEASE_2026-12-06.md).
+
+| IBM QPU (156q Heron r2) | Official IBM Job ID | Experiment | Recorded Result | Evidence File |
+| --- | --- | --- | --- | --- |
+| `ibm_kingston` | `dcacc306hquc73a7a3ag` | 16q & 20q QAOA (p=2) + 8 Bell pairs (20,480 shots) | +32.98% / +33.62% vs random; 148 & 6 raw exact optimum hits; 100% hybrid-refined best; 97.72% mean / 98.88% peak Bell fidelity; 0.99923 entropy/bit | [`quboforge_ibm_heron_r2_results.json`](benchmarks/ibm-heron-r2-2026-12-06/quboforge_ibm_heron_r2_results.json) |
+| `ibm_fez` | `dcafqkq47qes73bl10ug` | 40q & 60q utility-scale QAOA + 12q hardware ZNE | Hardware ZNE `1x → 3x → 5x`: raw `9.7515 → 9.3252 → 8.4224`, linear zero-noise estimate `10.1632` (`+0.4117` cut-score gain) | [`quboforge_utility_scale_zne_results.json`](benchmarks/ibm-heron-r2-2026-12-06/quboforge_utility_scale_zne_results.json) |
+| `ibm_marrakesh` | `dcafql4aia7s73er9pvg` | 40q & 60q utility-scale QAOA | Cross-QPU utility-scale validation on 156-qubit Heron r2 topology | [`quboforge_utility_scale_zne_results.json`](benchmarks/ibm-heron-r2-2026-12-06/quboforge_utility_scale_zne_results.json) |
+| `ibm_kingston` | `dcafuakaia7s73er9v4g` | 11q PQC Lattice SVP (Goldstein-Mayer, Ajtai SIS, Primal q-ary LWE) | 4,096 shots each; **78 / 174 / 164** raw exact shortest-vector hits matching exact box optimum on all 3 lattice families | [`quboforge_pqc_lattice_ibm_results.json`](benchmarks/ibm-heron-r2-2026-12-06/quboforge_pqc_lattice_ibm_results.json) |
+
+**Automated Test Suite & Reproducibility:** **225/225** JavaScript tests (`npm test`, Node 18/20/22/24), **70/70** Python tests (`unittest`, Python 3.10–3.13, 3 optional-dependency skips), **live TLS `X25519MLKEM768` PQC audit** tests, and deterministic classical benchmark suite (`benchmarks/run.mjs` → [`benchmarks/results.json`](benchmarks/results.json)).
 
 QuboForge solves QUBO / Ising problems with **discrete and ballistic simulated bifurcation (dSB / bSB)**, compares them against classical baselines on identical instances, and bridges the same problem to gate-model quantum computing: it emits **OpenQASM 3.0 QAOA circuits**, simulates them exactly, runs them under **depolarizing noise with gate folding and Richardson zero-noise extrapolation** (with a Mitiq bridge), and rehearses or submits them for **IBM Quantum Heron r2** processors. **Five industrial compilers** turn real planning problems into QUBOs and decode the answers back into plans that an independent validator checks.
 
@@ -114,7 +134,8 @@ CORS permits `https://quboforge.com`, `http://localhost` and `http://127.0.0.1` 
 | `benchmarks/` | Reproducible benchmark runner and its generated outputs |
 | `web/`, `server.mjs` | quboforge.com site, the interactive studio (`web/studio/`, TR / EN, six tabs) and a zero-dependency HTTP server |
 | `kontrol/` | Playwright check script (http + file, desktop + mobile, TR + EN), screenshots and report |
-| `grant/` | Unitary Foundation application, multi-grant and HPC playbook, video script |
+| `benchmarks/ibm-heron-r2-2026-12-06/` | Recorded real-hardware IBM Quantum Heron r2 JSON evidence (`ibm_kingston`, `ibm_fez`, `ibm_marrakesh`) and reproducible runner script |
+| `docs/` | Hardware validation report (`IBM_HERON_R2_VALIDATION.md`), unified verification log (`UNIFIED_RELEASE_2026-12-06.md`), and industrial guide |
 
 ## Mathematical formulation
 
@@ -238,7 +259,144 @@ The dry run uses assumed, typical Heron-class error rates (`HERON_ASSUMED_ERRORS
 Scenarios: Max-Cut on seeded `G(n, 0.5)` graphs (`N = 60`, `N = 120`); QAOA (`p = 1, 2, 3`) against dSB on 3-regular Max-Cut (`N = 10`, `N = 12`); the three cutting presets (68-part sheet-metal job in free cut mode, 74-part furniture MDF job and 51-pane glass facade job in guillotine mode); a 24-delivery, 4-vehicle routing job; a 14-person, 7-day, 3-shift roster; a 70-box 20 ft container load; a 24-hour PV + battery + 6-batch energy day; a 6-qubit noisy QAOA with ZNE.
 
 <!-- BENCH:START -->
-Not measured in this checkout yet. Run `npm run bench` (or `node benchmarks/run-benchmarks.mjs`): the script fills this section, `benchmarks/BENCHMARK_REPORT.md` and `web/bench-data.js` with values measured on your machine.
+Measured on 2026-12-06T10:44:26.531Z with Node 24.14.1 on win32 x64 (12th Gen Intel(R) Core(TM) i7-12700H, 20 logical cores). Times are medians of up to 1 run(s); objective values are seeded and reproducible. Quick mode: reduced budgets.
+
+**Max-Cut, N = 60** (G(n, 0.5), 905 edges, seed 1060)
+
+| Solver | Cut | Gap to best (%) | Time (ms) |
+| --- | --- | --- | --- |
+| Greedy | 534 | 2.377 | 1.32 |
+| Simulated Annealing | 547 | 0.000 | 19.74 |
+| Tabu Search | 547 | 0.000 | 11.27 |
+| bSB | 547 | 0.000 | 77.74 |
+| dSB | 547 | 0.000 | 73.63 |
+| dSB (no polish) | 547 | 0.000 | 68.40 |
+
+**Max-Cut, N = 120** (G(n, 0.5), 3564 edges, seed 1120)
+
+| Solver | Cut | Gap to best (%) | Time (ms) |
+| --- | --- | --- | --- |
+| Greedy | 2026 | 0.589 | 0.45 |
+| Simulated Annealing | 2038 | 0.000 | 27.45 |
+| Tabu Search | 2038 | 0.000 | 17.03 |
+| bSB | 2038 | 0.000 | 195.47 |
+| dSB | 2038 | 0.000 | 202.62 |
+| dSB (no polish) | 2029 | 0.442 | 220.63 |
+
+**QAOA vs dSB, N = 10** (3-regular Max-Cut, 15 edges, seed 510, optimal cut 13)
+
+| Solver | Cut | Ratio to optimum | P(optimum) | Gates | Time (ms) |
+| --- | --- | --- | --- | --- | --- |
+| QAOA p=1 (statevector, expected cut) | 10.3868 | 0.7990 | 0.1320 | 65 | 67.03 |
+| QAOA p=2 (statevector, expected cut) | 11.4792 | 0.8830 | 0.3021 | 120 | 89.58 |
+| QAOA p=3 (statevector, expected cut) | 12.1143 | 0.9319 | 0.5127 | 175 | 175.61 |
+| dSB (32 trajectories, best cut) | 13 | 1.0000 | 1.0000 | - | 1.70 |
+| Exhaustive search (ground truth) | 13 | 1.0000 | - | - | 0.46 |
+
+**QAOA vs dSB, N = 12** (3-regular Max-Cut, 18 edges, seed 512, optimal cut 15)
+
+| Solver | Cut | Ratio to optimum | P(optimum) | Gates | Time (ms) |
+| --- | --- | --- | --- | --- | --- |
+| QAOA p=1 (statevector, expected cut) | 12.0104 | 0.8007 | 0.0281 | 78 | 246.42 |
+| QAOA p=2 (statevector, expected cut) | 13.0938 | 0.8729 | 0.1263 | 144 | 375.11 |
+| QAOA p=3 (statevector, expected cut) | 13.7704 | 0.9180 | 0.3004 | 210 | 598.94 |
+| dSB (32 trajectories, best cut) | 15 | 1.0000 | 0.9375 | - | 3.20 |
+| Exhaustive search (ground truth) | 15 | 1.0000 | - | - | 0.20 |
+
+**Sheet cutting, metal_cabinet**: 68 parts (8 types) on 2500 x 1250 mm sheets, kerf 3 mm, cut mode free, area lower bound 8 sheets
+
+| Method | Sheets | Waste (%) | Valid plan | Time (ms) |
+| --- | --- | --- | --- | --- |
+| Greedy FFD shelf (classical, single pass) | 9 | 14.13 | yes | 0.86 |
+| Best guillotine free-rectangle run (BAF/BSSF/BLSF x 6 split rules) | 9 | 14.13 | yes | 31.13 |
+| Best 2/3-stage guillotine strip run | 9 | 14.13 | yes | 31.13 |
+| Best Maximal-Rectangles run (free cut mode) | 9 | 14.13 | yes | 31.13 |
+| QUBO + Simulated Annealing | 9 | 14.13 | yes | 121.90 |
+| QUBO + dSB | 9 | 14.13 | yes | 192.30 |
+| QuboForge final (dSB, safeguarded) | 9 | 14.13 | yes | 192.30 |
+
+**Sheet cutting, furniture_mdf**: 74 parts (7 types) on 2800 x 2100 mm sheets, kerf 4 mm, cut mode guillotine, area lower bound 5 sheets
+
+| Method | Sheets | Waste (%) | Valid plan | Time (ms) |
+| --- | --- | --- | --- | --- |
+| Greedy FFD shelf (classical, single pass) | 6 | 28.59 | yes | 0.03 |
+| Best guillotine free-rectangle run (BAF/BSSF/BLSF x 6 split rules) | 6 | 28.59 | yes | 10.17 |
+| Best 2/3-stage guillotine strip run | 6 | 28.59 | yes | 10.17 |
+| QUBO + Simulated Annealing | 7 | 38.80 | yes | 56.86 |
+| QUBO + dSB | 6 | 28.59 | yes | 161.87 |
+| QuboForge final (dSB, safeguarded) | 6 | 28.59 | yes | 161.87 |
+
+**Sheet cutting, glass_facade**: 51 parts (6 types) on 3210 x 2250 mm sheets, kerf 0 mm, cut mode guillotine, area lower bound 7 sheets
+
+| Method | Sheets | Waste (%) | Valid plan | Time (ms) |
+| --- | --- | --- | --- | --- |
+| Greedy FFD shelf (classical, single pass) | 8 | 23.85 | yes | 0.03 |
+| Best guillotine free-rectangle run (BAF/BSSF/BLSF x 6 split rules) | 7 | 12.97 | yes | 4.49 |
+| Best 2/3-stage guillotine strip run | 8 | 23.85 | yes | 4.49 |
+| QUBO + Simulated Annealing | 7 | 12.97 | yes | 48.60 |
+| QUBO + dSB | 7 | 12.97 | yes | 177.52 |
+| QuboForge final (dSB, safeguarded) | 7 | 12.97 | yes | 177.52 |
+
+**Sheet cutting, laser_steel_mix**: 36 parts (4 types) on 3000 x 1500 mm sheets, kerf 5 mm, cut mode free, area lower bound 8 sheets
+
+| Method | Sheets | Waste (%) | Valid plan | Time (ms) |
+| --- | --- | --- | --- | --- |
+| Greedy FFD shelf (classical, single pass) | 10 | 28.09 | yes | 0.02 |
+| Best guillotine free-rectangle run (BAF/BSSF/BLSF x 6 split rules) | 9 | 20.10 | yes | 5.61 |
+| Best 2/3-stage guillotine strip run | 9 | 20.10 | yes | 5.61 |
+| Best Maximal-Rectangles run (free cut mode) | 9 | 20.10 | yes | 5.61 |
+| Best run after tail-sheet repack | 8 | 10.12 | yes | 5.61 |
+| QUBO + Simulated Annealing | 9 | 20.10 | yes | 43.72 |
+| QUBO + dSB | 8 | 10.12 | yes | 139.48 |
+| QuboForge final (dSB, safeguarded) | 8 | 10.12 | yes | 139.48 |
+
+**Fleet routing**: 24 deliveries, 4 vehicles, capacity 76, seed 2026
+
+| Method | Distance (km) | Vehicles | Versus Nearest Neighbour (%) | Valid plan | Time (ms) |
+| --- | --- | --- | --- | --- | --- |
+| Greedy Nearest Neighbour (classical) | 290.98 | 4 | 0.00 | yes | 0.06 |
+| Nearest Neighbour + 2-opt (reference) | 284.88 | 4 | 2.10 | yes | - |
+| QUBO + Simulated Annealing + 2-opt | 314.25 | 4 | -8.00 | yes | 54.18 |
+| QUBO + dSB + 2-opt | 280.38 | 4 | 3.64 | yes | 231.51 |
+
+**Shift rostering**: 14 employees, 7 days, 3 shifts, 57 shift slots, minimum rest 11 h
+
+| Method | Open slots | Rule violations | Load spread | Load std. | Penalty score | Valid | Time (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Greedy first-available roster (classical) | 1 | 0 | 4 | 1.464 | 10300.7 | no | 0.4 |
+| Classical roster + the same repair/levelling (reference) | 1 | 0 | 2 | 0.378 | 10020.7 | no | 1.2 |
+| Roster QUBO + Simulated Annealing + repair | 0 | 0 | 2 | 0.457 | 29.3 | yes | 35.8 |
+| Roster QUBO + dSB + repair | 0 | 0 | 2 | 0.457 | 29.3 | yes | 122.0 |
+
+**3D container loading**: 70 boxes into 5898 x 2352 x 2393 mm containers, lower bound 2
+
+| Method | Containers | Fill (%) | 3D intersections | Unsupported | Valid | Time (ms) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Volume FFD, bottom-left-back, no rotation (classical) | 2 | 58.18 | 0 | 0 | yes | 5.9 |
+| Best extreme-point heuristic in the pool (reference) | 2 | 58.18 | 0 | 0 | yes | 50.2 |
+| Load QUBO + Simulated Annealing | 2 | 58.18 | 0 | 0 | yes | 68.4 |
+| Load QUBO + dSB | 2 | 58.18 | 0 | 0 | yes | 50.2 |
+
+**Energy arbitrage**: 400 kWp PV, 400 kWh / 100 kW battery, 6 shiftable batches, 24 hourly slots, tariff and export prices are scenario assumptions
+
+| Method | Daily cost (TRY) | Saving (%) | Peak (kW) | Self-consumption (%) | Valid | Time (ms) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Earliest start + rule-based battery (classical) | 9534.80 | 0.00 | 442.0 | 86.47 | yes | 0.3 |
+| Classical + exact-cost local search (reference) | 8462.00 | 11.25 | 460.0 | 99.33 | yes | 2.6 |
+| Energy QUBO + dSB, decoded (no local search) | 8590.00 | 9.91 | 360.0 | 97.89 | yes | 85.1 |
+| Energy QUBO + Simulated Annealing + local search | 8849.60 | 7.19 | 280.0 | 98.37 | yes | 23.5 |
+| Energy QUBO + dSB + local search | 8322.00 | 12.72 | 360.0 | 99.33 | yes | 97.2 |
+
+**Noisy QAOA and zero-noise extrapolation**: 6 qubits, p = 1, depolarizing 1-qubit 0.1 %, 2-qubit 1 %, exact density matrix; error reduction 56.76x
+
+| Method | Expected cut | Absolute error |
+| --- | --- | --- |
+| Noisy, scale factor 1 (39 gates) | 5.8173 | 0.1220 |
+| Noisy, scale factor 3 (117 gates) | 5.6040 | 0.3352 |
+| Noisy, scale factor 5 (195 gates) | 5.4258 | 0.5134 |
+| ZNE, Richardson (1, 3, 5) | 5.9371 | 0.0022 |
+| ZNE, linear least squares | 5.9093 | 0.0300 |
+| Ideal, noise-free (reference) | 5.9392 | 0.0000 |
 <!-- BENCH:END -->
 
 ## Web platform (quboforge.com)

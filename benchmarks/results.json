@@ -1,0 +1,965 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-06T10:44:26.531Z",
+    "quboforge": "5.1.0",
+    "node": "24.14.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "cores": 20,
+    "repeats": 1,
+    "quick": true,
+    "command": "node benchmarks/run-benchmarks.mjs --quick",
+    "totalSeconds": 4.94
+  },
+  "maxcut": [
+    {
+      "n": 60,
+      "edges": 905,
+      "density": 0.5,
+      "seed": 1060,
+      "bestCut": 547,
+      "rows": [
+        {
+          "solver": "Greedy",
+          "cut": 534,
+          "ms": 1.32,
+          "gapPct": 2.377
+        },
+        {
+          "solver": "Simulated Annealing",
+          "cut": 547,
+          "ms": 19.74,
+          "gapPct": 0
+        },
+        {
+          "solver": "Tabu Search",
+          "cut": 547,
+          "ms": 11.27,
+          "gapPct": 0
+        },
+        {
+          "solver": "bSB",
+          "cut": 547,
+          "ms": 77.74,
+          "gapPct": 0
+        },
+        {
+          "solver": "dSB",
+          "cut": 547,
+          "ms": 73.63,
+          "gapPct": 0
+        },
+        {
+          "solver": "dSB (no polish)",
+          "cut": 547,
+          "ms": 68.4,
+          "gapPct": 0
+        }
+      ]
+    },
+    {
+      "n": 120,
+      "edges": 3564,
+      "density": 0.5,
+      "seed": 1120,
+      "bestCut": 2038,
+      "rows": [
+        {
+          "solver": "Greedy",
+          "cut": 2026,
+          "ms": 0.45,
+          "gapPct": 0.589
+        },
+        {
+          "solver": "Simulated Annealing",
+          "cut": 2038,
+          "ms": 27.45,
+          "gapPct": 0
+        },
+        {
+          "solver": "Tabu Search",
+          "cut": 2038,
+          "ms": 17.03,
+          "gapPct": 0
+        },
+        {
+          "solver": "bSB",
+          "cut": 2038,
+          "ms": 195.47,
+          "gapPct": 0
+        },
+        {
+          "solver": "dSB",
+          "cut": 2038,
+          "ms": 202.62,
+          "gapPct": 0
+        },
+        {
+          "solver": "dSB (no polish)",
+          "cut": 2029,
+          "ms": 220.63,
+          "gapPct": 0.442
+        }
+      ]
+    }
+  ],
+  "qaoa": [
+    {
+      "n": 10,
+      "edges": 15,
+      "seed": 510,
+      "optimumCut": 13,
+      "rows": [
+        {
+          "solver": "QAOA p=1 (statevector, expected cut)",
+          "cut": 10.3868,
+          "ratio": 0.799,
+          "pOptimal": 0.132,
+          "bestSampleCut": 13,
+          "gates": 65,
+          "twoQubitGates": 30,
+          "depth": 23,
+          "ms": 67.03
+        },
+        {
+          "solver": "QAOA p=2 (statevector, expected cut)",
+          "cut": 11.4792,
+          "ratio": 0.883,
+          "pOptimal": 0.3021,
+          "bestSampleCut": 13,
+          "gates": 120,
+          "twoQubitGates": 60,
+          "depth": 39,
+          "ms": 89.58
+        },
+        {
+          "solver": "QAOA p=3 (statevector, expected cut)",
+          "cut": 12.1143,
+          "ratio": 0.9319,
+          "pOptimal": 0.5127,
+          "bestSampleCut": 13,
+          "gates": 175,
+          "twoQubitGates": 90,
+          "depth": 55,
+          "ms": 175.61
+        },
+        {
+          "solver": "dSB (32 trajectories, best cut)",
+          "cut": 13,
+          "ratio": 1,
+          "pOptimal": 1,
+          "ms": 1.7
+        },
+        {
+          "solver": "Exhaustive search (ground truth)",
+          "cut": 13,
+          "ratio": 1,
+          "pOptimal": null,
+          "ms": 0.46
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "edges": 18,
+      "seed": 512,
+      "optimumCut": 15,
+      "rows": [
+        {
+          "solver": "QAOA p=1 (statevector, expected cut)",
+          "cut": 12.0104,
+          "ratio": 0.8007,
+          "pOptimal": 0.0281,
+          "bestSampleCut": 15,
+          "gates": 78,
+          "twoQubitGates": 36,
+          "depth": 26,
+          "ms": 246.42
+        },
+        {
+          "solver": "QAOA p=2 (statevector, expected cut)",
+          "cut": 13.0938,
+          "ratio": 0.8729,
+          "pOptimal": 0.1263,
+          "bestSampleCut": 15,
+          "gates": 144,
+          "twoQubitGates": 72,
+          "depth": 45,
+          "ms": 375.11
+        },
+        {
+          "solver": "QAOA p=3 (statevector, expected cut)",
+          "cut": 13.7704,
+          "ratio": 0.918,
+          "pOptimal": 0.3004,
+          "bestSampleCut": 15,
+          "gates": 210,
+          "twoQubitGates": 108,
+          "depth": 64,
+          "ms": 598.94
+        },
+        {
+          "solver": "dSB (32 trajectories, best cut)",
+          "cut": 15,
+          "ratio": 1,
+          "pOptimal": 0.9375,
+          "ms": 3.2
+        },
+        {
+          "solver": "Exhaustive search (ground truth)",
+          "cut": 15,
+          "ratio": 1,
+          "pOptimal": null,
+          "ms": 0.2
+        }
+      ]
+    }
+  ],
+  "cutting": [
+    {
+      "scenario": {
+        "name": "metal_cabinet",
+        "sheet": {
+          "w": 2500,
+          "h": 1250
+        },
+        "kerf": 3,
+        "cutMode": "free",
+        "parts": 68,
+        "partTypes": 8,
+        "lowerBoundSheets": 8
+      },
+      "rows": [
+        {
+          "method": "Greedy FFD shelf (classical, single pass)",
+          "sheets": 9,
+          "wastePct": 14.135,
+          "valid": true,
+          "ms": 0.86
+        },
+        {
+          "method": "Best guillotine free-rectangle run (BAF/BSSF/BLSF x 6 split rules)",
+          "sheets": 9,
+          "wastePct": 14.135,
+          "valid": true,
+          "ms": 31.13
+        },
+        {
+          "method": "Best 2/3-stage guillotine strip run",
+          "sheets": 9,
+          "wastePct": 14.135,
+          "valid": true,
+          "ms": 31.13
+        },
+        {
+          "method": "Best Maximal-Rectangles run (free cut mode)",
+          "sheets": 9,
+          "wastePct": 14.135,
+          "valid": true,
+          "ms": 31.13
+        },
+        {
+          "method": "QUBO + Simulated Annealing",
+          "sheets": 9,
+          "wastePct": 14.135,
+          "valid": true,
+          "ms": 121.9,
+          "solverMs": 60.07,
+          "quboVariables": 50,
+          "exactCover": true,
+          "repairedParts": 0
+        },
+        {
+          "method": "QUBO + dSB",
+          "sheets": 9,
+          "wastePct": 14.135,
+          "valid": true,
+          "ms": 192.3,
+          "solverMs": 152.38,
+          "quboVariables": 50,
+          "exactCover": false,
+          "repairedParts": 14
+        },
+        {
+          "method": "QuboForge final (dSB, safeguarded)",
+          "sheets": 9,
+          "wastePct": 14.135,
+          "valid": true,
+          "ms": 192.3,
+          "source": "qubo"
+        }
+      ],
+      "sheetsSavedVsFfd": 0,
+      "wasteReductionPts": 0
+    },
+    {
+      "scenario": {
+        "name": "furniture_mdf",
+        "sheet": {
+          "w": 2800,
+          "h": 2100
+        },
+        "kerf": 4,
+        "cutMode": "guillotine",
+        "parts": 74,
+        "partTypes": 7,
+        "lowerBoundSheets": 5
+      },
+      "rows": [
+        {
+          "method": "Greedy FFD shelf (classical, single pass)",
+          "sheets": 6,
+          "wastePct": 28.594,
+          "valid": true,
+          "ms": 0.03
+        },
+        {
+          "method": "Best guillotine free-rectangle run (BAF/BSSF/BLSF x 6 split rules)",
+          "sheets": 6,
+          "wastePct": 28.594,
+          "valid": true,
+          "ms": 10.17
+        },
+        {
+          "method": "Best 2/3-stage guillotine strip run",
+          "sheets": 6,
+          "wastePct": 28.594,
+          "valid": true,
+          "ms": 10.17
+        },
+        {
+          "method": "QUBO + Simulated Annealing",
+          "sheets": 7,
+          "wastePct": 38.795,
+          "valid": true,
+          "ms": 56.86,
+          "solverMs": 38.15,
+          "quboVariables": 50,
+          "exactCover": false,
+          "repairedParts": 1
+        },
+        {
+          "method": "QUBO + dSB",
+          "sheets": 6,
+          "wastePct": 28.594,
+          "valid": true,
+          "ms": 161.87,
+          "solverMs": 146.15,
+          "quboVariables": 50,
+          "exactCover": false,
+          "repairedParts": 12
+        },
+        {
+          "method": "QuboForge final (dSB, safeguarded)",
+          "sheets": 6,
+          "wastePct": 28.594,
+          "valid": true,
+          "ms": 161.87,
+          "source": "qubo"
+        }
+      ],
+      "sheetsSavedVsFfd": 0,
+      "wasteReductionPts": 0
+    },
+    {
+      "scenario": {
+        "name": "glass_facade",
+        "sheet": {
+          "w": 3210,
+          "h": 2250
+        },
+        "kerf": 0,
+        "cutMode": "guillotine",
+        "parts": 51,
+        "partTypes": 6,
+        "lowerBoundSheets": 7
+      },
+      "rows": [
+        {
+          "method": "Greedy FFD shelf (classical, single pass)",
+          "sheets": 8,
+          "wastePct": 23.853,
+          "valid": true,
+          "ms": 0.03
+        },
+        {
+          "method": "Best guillotine free-rectangle run (BAF/BSSF/BLSF x 6 split rules)",
+          "sheets": 7,
+          "wastePct": 12.974,
+          "valid": true,
+          "ms": 4.49
+        },
+        {
+          "method": "Best 2/3-stage guillotine strip run",
+          "sheets": 8,
+          "wastePct": 23.853,
+          "valid": true,
+          "ms": 4.49
+        },
+        {
+          "method": "QUBO + Simulated Annealing",
+          "sheets": 7,
+          "wastePct": 12.974,
+          "valid": true,
+          "ms": 48.6,
+          "solverMs": 42.2,
+          "quboVariables": 50,
+          "exactCover": true,
+          "repairedParts": 0
+        },
+        {
+          "method": "QUBO + dSB",
+          "sheets": 7,
+          "wastePct": 12.974,
+          "valid": true,
+          "ms": 177.52,
+          "solverMs": 171.1,
+          "quboVariables": 50,
+          "exactCover": false,
+          "repairedParts": 4
+        },
+        {
+          "method": "QuboForge final (dSB, safeguarded)",
+          "sheets": 7,
+          "wastePct": 12.974,
+          "valid": true,
+          "ms": 177.52,
+          "source": "qubo"
+        }
+      ],
+      "sheetsSavedVsFfd": 1,
+      "wasteReductionPts": 10.879
+    },
+    {
+      "scenario": {
+        "name": "laser_steel_mix",
+        "sheet": {
+          "w": 3000,
+          "h": 1500
+        },
+        "kerf": 5,
+        "cutMode": "free",
+        "parts": 36,
+        "partTypes": 4,
+        "lowerBoundSheets": 8
+      },
+      "rows": [
+        {
+          "method": "Greedy FFD shelf (classical, single pass)",
+          "sheets": 10,
+          "wastePct": 28.093,
+          "valid": true,
+          "ms": 0.02
+        },
+        {
+          "method": "Best guillotine free-rectangle run (BAF/BSSF/BLSF x 6 split rules)",
+          "sheets": 9,
+          "wastePct": 20.104,
+          "valid": true,
+          "ms": 5.61
+        },
+        {
+          "method": "Best 2/3-stage guillotine strip run",
+          "sheets": 9,
+          "wastePct": 20.104,
+          "valid": true,
+          "ms": 5.61
+        },
+        {
+          "method": "Best Maximal-Rectangles run (free cut mode)",
+          "sheets": 9,
+          "wastePct": 20.104,
+          "valid": true,
+          "ms": 5.61
+        },
+        {
+          "method": "Best run after tail-sheet repack",
+          "sheets": 8,
+          "wastePct": 10.117,
+          "valid": true,
+          "ms": 5.61
+        },
+        {
+          "method": "QUBO + Simulated Annealing",
+          "sheets": 9,
+          "wastePct": 20.104,
+          "valid": true,
+          "ms": 43.72,
+          "solverMs": 35.99,
+          "quboVariables": 50,
+          "exactCover": true,
+          "repairedParts": 0
+        },
+        {
+          "method": "QUBO + dSB",
+          "sheets": 8,
+          "wastePct": 10.117,
+          "valid": true,
+          "ms": 139.48,
+          "solverMs": 133.28,
+          "quboVariables": 50,
+          "exactCover": true,
+          "repairedParts": 0
+        },
+        {
+          "method": "QuboForge final (dSB, safeguarded)",
+          "sheets": 8,
+          "wastePct": 10.117,
+          "valid": true,
+          "ms": 139.48,
+          "source": "qubo"
+        }
+      ],
+      "sheetsSavedVsFfd": 2,
+      "wasteReductionPts": 17.976
+    }
+  ],
+  "cvrp": {
+    "scenario": {
+      "customers": 24,
+      "vehicles": 4,
+      "capacity": 76,
+      "seed": 2026,
+      "totalDemand": 248
+    },
+    "rows": [
+      {
+        "method": "Greedy Nearest Neighbour (classical)",
+        "distanceKm": 290.98,
+        "vehicles": 4,
+        "improvementPct": 0,
+        "valid": true,
+        "ms": 0.06
+      },
+      {
+        "method": "Nearest Neighbour + 2-opt (reference)",
+        "distanceKm": 284.878,
+        "vehicles": 4,
+        "improvementPct": 2.097,
+        "valid": true,
+        "ms": null
+      },
+      {
+        "method": "QUBO + Simulated Annealing + 2-opt",
+        "distanceKm": 314.252,
+        "vehicles": 4,
+        "improvementPct": -7.998,
+        "valid": true,
+        "ms": 54.18,
+        "quboVariables": 96
+      },
+      {
+        "method": "QUBO + dSB + 2-opt",
+        "distanceKm": 280.379,
+        "vehicles": 4,
+        "improvementPct": 3.643,
+        "valid": true,
+        "ms": 231.51,
+        "quboVariables": 96
+      }
+    ],
+    "improvementPct": 3.643
+  },
+  "roster": {
+    "scenario": {
+      "e": 14,
+      "d": 7,
+      "t": 57,
+      "minRestHours": 11
+    },
+    "columns": [
+      {
+        "key": "method",
+        "i18n": "colMethod",
+        "label": "Method"
+      },
+      {
+        "key": "shortfall",
+        "i18n": "colShortfall",
+        "label": "Open slots",
+        "num": true,
+        "digits": 0
+      },
+      {
+        "key": "hard",
+        "i18n": "colHard",
+        "label": "Rule violations",
+        "num": true,
+        "digits": 0
+      },
+      {
+        "key": "spread",
+        "i18n": "colSpread",
+        "label": "Load spread",
+        "num": true,
+        "digits": 0
+      },
+      {
+        "key": "std",
+        "i18n": "colStd",
+        "label": "Load std.",
+        "num": true,
+        "digits": 3
+      },
+      {
+        "key": "cost",
+        "i18n": "colCost",
+        "label": "Penalty score",
+        "num": true,
+        "digits": 1
+      },
+      {
+        "key": "valid",
+        "i18n": "colValid",
+        "label": "Valid",
+        "bool": true
+      },
+      {
+        "key": "ms",
+        "i18n": "colMs",
+        "label": "Time (ms)",
+        "num": true,
+        "digits": 1
+      }
+    ],
+    "rows": [
+      {
+        "method": "Greedy first-available roster (classical)",
+        "shortfall": 1,
+        "hard": 0,
+        "spread": 4,
+        "std": 1.464,
+        "cost": 10300.7,
+        "valid": false,
+        "ms": 0.36
+      },
+      {
+        "method": "Classical roster + the same repair/levelling (reference)",
+        "shortfall": 1,
+        "hard": 0,
+        "spread": 2,
+        "std": 0.378,
+        "cost": 10020.7,
+        "valid": false,
+        "ms": 1.2
+      },
+      {
+        "method": "Roster QUBO + Simulated Annealing + repair",
+        "shortfall": 0,
+        "hard": 0,
+        "spread": 2,
+        "std": 0.457,
+        "cost": 29.3,
+        "valid": true,
+        "ms": 35.81
+      },
+      {
+        "method": "Roster QUBO + dSB + repair",
+        "shortfall": 0,
+        "hard": 0,
+        "spread": 2,
+        "std": 0.457,
+        "cost": 29.3,
+        "valid": true,
+        "ms": 121.97
+      }
+    ],
+    "bestIndex": 2
+  },
+  "load3d": {
+    "scenario": {
+      "n": 70,
+      "lb": 2,
+      "container": {
+        "l": 5898,
+        "w": 2352,
+        "h": 2393,
+        "maxWeight": 28000
+      }
+    },
+    "columns": [
+      {
+        "key": "method",
+        "i18n": "colMethod",
+        "label": "Method"
+      },
+      {
+        "key": "containers",
+        "i18n": "colContainers",
+        "label": "Containers",
+        "num": true,
+        "digits": 0
+      },
+      {
+        "key": "fillPct",
+        "i18n": "colFill",
+        "label": "Fill (%)",
+        "num": true,
+        "digits": 2
+      },
+      {
+        "key": "intersections",
+        "i18n": "colIntersections",
+        "label": "3D intersections",
+        "num": true,
+        "digits": 0
+      },
+      {
+        "key": "unsupported",
+        "i18n": "colUnsupported",
+        "label": "Unsupported",
+        "num": true,
+        "digits": 0
+      },
+      {
+        "key": "valid",
+        "i18n": "colValid",
+        "label": "Valid",
+        "bool": true
+      },
+      {
+        "key": "ms",
+        "i18n": "colMs",
+        "label": "Time (ms)",
+        "num": true,
+        "digits": 1
+      }
+    ],
+    "rows": [
+      {
+        "method": "Volume FFD, bottom-left-back, no rotation (classical)",
+        "containers": 2,
+        "fillPct": 58.18,
+        "intersections": 0,
+        "unsupported": 0,
+        "valid": true,
+        "ms": 5.92
+      },
+      {
+        "method": "Best extreme-point heuristic in the pool (reference)",
+        "containers": 2,
+        "fillPct": 58.18,
+        "intersections": 0,
+        "unsupported": 0,
+        "valid": true,
+        "ms": 50.24
+      },
+      {
+        "method": "Load QUBO + Simulated Annealing",
+        "containers": 2,
+        "fillPct": 58.18,
+        "intersections": 0,
+        "unsupported": 0,
+        "valid": true,
+        "ms": 68.39
+      },
+      {
+        "method": "Load QUBO + dSB",
+        "containers": 2,
+        "fillPct": 58.18,
+        "intersections": 0,
+        "unsupported": 0,
+        "valid": true,
+        "ms": 50.24
+      }
+    ],
+    "bestIndex": 0
+  },
+  "energy": {
+    "scenario": {
+      "pv": 400,
+      "cap": 400,
+      "pow": 100,
+      "j": 6,
+      "tariff": [
+        {
+          "id": "T1",
+          "label": "Gece",
+          "labelEn": "Night",
+          "from": 22,
+          "to": 6,
+          "price": 2.2
+        },
+        {
+          "id": "T2",
+          "label": "Gündüz",
+          "labelEn": "Day",
+          "from": 6,
+          "to": 17,
+          "price": 3.6
+        },
+        {
+          "id": "T3",
+          "label": "Puant",
+          "labelEn": "Peak",
+          "from": 17,
+          "to": 22,
+          "price": 5.8
+        }
+      ],
+      "exportPrice": 2
+    },
+    "columns": [
+      {
+        "key": "method",
+        "i18n": "colMethod",
+        "label": "Method"
+      },
+      {
+        "key": "cost",
+        "i18n": "colDailyCost",
+        "label": "Daily cost (TRY)",
+        "num": true,
+        "digits": 2
+      },
+      {
+        "key": "savingPct",
+        "i18n": "colSavingPct",
+        "label": "Saving (%)",
+        "num": true,
+        "digits": 2
+      },
+      {
+        "key": "peakKw",
+        "i18n": "colPeak",
+        "label": "Peak (kW)",
+        "num": true,
+        "digits": 1
+      },
+      {
+        "key": "selfPct",
+        "i18n": "colSelf",
+        "label": "Self-consumption (%)",
+        "num": true,
+        "digits": 2
+      },
+      {
+        "key": "valid",
+        "i18n": "colValid",
+        "label": "Valid",
+        "bool": true
+      },
+      {
+        "key": "ms",
+        "i18n": "colMs",
+        "label": "Time (ms)",
+        "num": true,
+        "digits": 1
+      }
+    ],
+    "rows": [
+      {
+        "method": "Earliest start + rule-based battery (classical)",
+        "cost": 9534.8,
+        "savingPct": 0,
+        "peakKw": 442,
+        "selfPct": 86.47,
+        "valid": true,
+        "ms": 0.25
+      },
+      {
+        "method": "Classical + exact-cost local search (reference)",
+        "cost": 8462,
+        "savingPct": 11.251,
+        "peakKw": 460,
+        "selfPct": 99.33,
+        "valid": true,
+        "ms": 2.56
+      },
+      {
+        "method": "Energy QUBO + dSB, decoded (no local search)",
+        "cost": 8590,
+        "savingPct": 9.909,
+        "peakKw": 360,
+        "selfPct": 97.89,
+        "valid": true,
+        "ms": 85.14
+      },
+      {
+        "method": "Energy QUBO + Simulated Annealing + local search",
+        "cost": 8849.6,
+        "savingPct": 7.186,
+        "peakKw": 280,
+        "selfPct": 98.37,
+        "valid": true,
+        "ms": 23.48
+      },
+      {
+        "method": "Energy QUBO + dSB + local search",
+        "cost": 8322,
+        "savingPct": 12.72,
+        "peakKw": 360,
+        "selfPct": 99.33,
+        "valid": true,
+        "ms": 97.17
+      }
+    ],
+    "bestIndex": 4
+  },
+  "zne": {
+    "scenario": {
+      "n": 6,
+      "p": 1,
+      "p2": 1,
+      "p1": 0.1,
+      "edges": 9,
+      "ms": 29.5
+    },
+    "columns": [
+      {
+        "key": "method",
+        "i18n": "colMethod",
+        "label": "Method"
+      },
+      {
+        "key": "expectedCut",
+        "i18n": "colExpCut",
+        "label": "Expected cut",
+        "num": true,
+        "digits": 4
+      },
+      {
+        "key": "absError",
+        "i18n": "colAbsError",
+        "label": "Absolute error",
+        "num": true,
+        "digits": 4
+      }
+    ],
+    "rows": [
+      {
+        "method": "Noisy, scale factor 1 (39 gates)",
+        "expectedCut": 5.81726,
+        "absError": 0.12196
+      },
+      {
+        "method": "Noisy, scale factor 3 (117 gates)",
+        "expectedCut": 5.60399,
+        "absError": 0.33523
+      },
+      {
+        "method": "Noisy, scale factor 5 (195 gates)",
+        "expectedCut": 5.42585,
+        "absError": 0.51337
+      },
+      {
+        "method": "ZNE, Richardson (1, 3, 5)",
+        "expectedCut": 5.93707,
+        "absError": 0.00215
+      },
+      {
+        "method": "ZNE, linear least squares",
+        "expectedCut": 5.90926,
+        "absError": 0.02997
+      },
+      {
+        "method": "Ideal, noise-free (reference)",
+        "expectedCut": 5.93922,
+        "absError": 0
+      }
+    ],
+    "bestIndex": 3,
+    "errorReduction": 56.76
+  }
+}
