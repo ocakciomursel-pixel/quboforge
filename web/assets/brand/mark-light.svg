@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="6 2 88 90" role="img" aria-label="QuboForge">
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M50 8 86 29V65L50 86 14 65V29Z" fill="rgba(10,116,74,0.08)" stroke="#0F172A" stroke-width="6.5"/>
+    <path d="M14 29 50 50 86 29M50 50V86" stroke="#1E293B" stroke-width="4.5"/>
+    <path d="M32 19 68 40V76M68 19 32 40V76M14 47 50 68 86 47" stroke="#0E7490" stroke-width="2.8" opacity="0.9"/>
+    <path d="M50 8 86 29 50 50" stroke="#059669" stroke-width="6.5"/>
+    <path d="M63 68 88 84" stroke="#059669" stroke-width="8.5"/>
+  </g>
+</svg>

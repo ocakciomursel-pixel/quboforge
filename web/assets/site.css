@@ -501,5 +501,9 @@ td.num, th.num { text-align: right; }
 html[data-theme="light"] .site-head { background: rgba(246, 248, 246, 0.92); border-bottom-color: var(--line); }
 html[data-theme="light"] .lab-card, html[data-theme="light"] .menu-panel { box-shadow: 0 18px 42px -24px rgba(15, 23, 20, 0.14); }
 html[data-theme="light"] .lang-select, html[data-theme="light"] .lang-select option { background: #ffffff; color: #151d18; border-color: #cfd8d2; }
-.qf-logo-mark { height: 28px; width: auto; display: block; }
+.qf-logo-mark { height: 38px; width: 38px; display: block; flex-shrink: 0; filter: drop-shadow(0 2px 8px rgba(52, 211, 176, 0.22)); }
+.logo, .brand { gap: 11px !important; align-items: center !important; }
+.logo-text, .brand-name { font-size: 18.5px !important; font-weight: 800 !important; letter-spacing: -0.025em !important; }
+.logo-text small, .brand-name small { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: rgba(52, 211, 176, 0.14); color: var(--accent); margin-left: 4px; vertical-align: middle; }
+html[data-theme="light"] .qf-logo-mark { filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.12)); }
 html[data-theme="dark"] .qf-logo-light, html[data-theme="light"] .qf-logo-dark { display: none !important; }

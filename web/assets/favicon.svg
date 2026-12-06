@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc" style="font-family:Inter, &#x27;SF Pro Display&#x27;, &#x27;Segoe UI&#x27;, system-ui, sans-serif">
-<title id="title">QuboForge — Precision quantum lattice — square dark</title>
-<desc id="desc">An isometric Q-cube. Exact lattice intersections connect discrete states to a single, decisive cut. Rounded app icon canvas.</desc>
-<rect width="512" height="512" rx="104" fill="#101820"/><g transform="translate(86 82) scale(3.4)"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M50 8 86 29V65L50 86 14 65V29Z" stroke="#F1F5F9" stroke-width="6"/>
-  <path d="M14 29 50 50 86 29M50 50V86" stroke="#F1F5F9" stroke-width="4"/>
-  <path d="M32 19 68 40V76M68 19 32 40V76M14 47 50 68 86 47" stroke="#56B8CF" stroke-width="2.5"/>
-  <path d="M63 68 87 83" stroke="#34D3B0" stroke-width="8"/>
-  <path d="M50 8 86 29 50 50" stroke="#34D3B0" stroke-width="6"/>
-</g></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 100 100" role="img" aria-label="QuboForge">
+  <rect width="100" height="100" rx="22" fill="#0B1319"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(2 3) scale(0.96)">
+    <path d="M50 8 86 29V65L50 86 14 65V29Z" stroke="#F8FAFC" stroke-width="7"/>
+    <path d="M14 29 50 50 86 29M50 50V86" stroke="#CBD5E1" stroke-width="4.8"/>
+    <path d="M32 19 68 40V76M68 19 32 40V76M14 47 50 68 86 47" stroke="#38BDF8" stroke-width="3"/>
+    <path d="M50 8 86 29 50 50" stroke="#34D3B0" stroke-width="7"/>
+    <path d="M63 68 88 84" stroke="#34D3B0" stroke-width="9.5"/>
+  </g>
 </svg>

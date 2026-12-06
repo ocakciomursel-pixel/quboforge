@@ -104,5 +104,9 @@ input[type="file"] { width: 100%; max-width: 100%; font-size: 12px; }
 
 .lang-select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 13px; font-weight: 600; cursor: pointer; max-width: 148px; }
 html[data-theme="light"] .lang-select, html[data-theme="light"] .lang-select option { background: #ffffff; color: #17201b; border-color: #cfd8d2; }
-.qf-logo-mark { height: 28px; width: auto; display: block; }
+.qf-logo-mark { height: 38px; width: 38px; display: block; flex-shrink: 0; filter: drop-shadow(0 2px 8px rgba(52, 211, 176, 0.22)); }
+.logo, .brand { gap: 11px !important; align-items: center !important; }
+.logo-text, .brand-name { font-size: 18.5px !important; font-weight: 800 !important; letter-spacing: -0.025em !important; }
+.logo-text small, .brand-name small { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: rgba(52, 211, 176, 0.14); color: var(--accent); margin-left: 4px; vertical-align: middle; }
+html[data-theme="light"] .qf-logo-mark { filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.12)); }
 html[data-theme="dark"] .qf-logo-light, html[data-theme="light"] .qf-logo-dark { display: none !important; }
