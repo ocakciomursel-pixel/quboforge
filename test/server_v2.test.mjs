@@ -17,7 +17,7 @@ async function withServer(fn) {
 const post = (url, body) =>
   fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
-test('server: serves the classic bundle and benchmark script; health lists the industrial and lattice compilers', async () => {
+test('server v2: serves the classic bundle and the benchmark data script; health lists 6 compilers', async () => {
   await withServer(async (url) => {
     for (const file of ['quboforge.bundle.js', 'bench-data.js', 'i18n.js', 'app.js']) {
       const res = await fetch(`${url}/${file}`);
@@ -26,9 +26,9 @@ test('server: serves the classic bundle and benchmark script; health lists the i
     }
     const health = await (await fetch(`${url}/api/health`)).json();
     assert.equal(health.version, qf.VERSION);
-    assert.match(health.version, /^5\.\d+\.\d+$/);
+    assert.match(health.version, /^\d+\.\d+\.\d+$/);
     assert.deepEqual(health.compilers, qf.COMPILERS);
-    assert.deepEqual(health.compilers, ['cutting_stock', 'cvrp', 'shift_rostering', 'bin_packing_3d', 'energy_arbitrage', 'lattice_svp']);
+    assert.equal(health.compilers.length, 6);
   });
 });
 

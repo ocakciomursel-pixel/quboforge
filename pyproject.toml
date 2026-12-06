@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quboforge"
-version = "5.0.0"
-description = "Quantum-inspired optimisation, five industrial QUBO compilers, an exact bounded lattice-SVP QUBO and LLL benchmark, and OpenQASM 3.0 QAOA."
+version = "0.4.0"
+description = "Quantum-inspired combinatorial optimisation: discrete/ballistic simulated bifurcation, OpenQASM 3.0 QAOA bridge with noisy simulation and zero-noise extrapolation, IBM Heron r2 runner and five industrial QUBO compilers."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "Apache-2.0" }

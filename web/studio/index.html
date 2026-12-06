@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Filo ve Kurye Rotalama, Kesim ve Vardiya Stüdyosu | QuboForge v5.0.0 | o2io</title>
-  <meta name="description" content="QuboForge v5.0.0 canlı stüdyosu: depo ve durakları girin, gerçek karayolu (OpenStreetMap / OSRM veya Google Maps canlı trafik) üzerinde araç rotalarını, km, süre ve TL kazancını görün; plaka kesim, vardiya ve enerji planlama da tarayıcıda çalışır.">
-  <link rel="canonical" href="https://quantum.o2io.com.tr/studio/">
+  <title>QuboForge v5.1 Industrial Edition | Mermer, Filo ve Fabrika Stüdyosu</title>
+  <meta name="description" content="QuboForge v5.1.0 canlı stüdyosu: depo ve durakları girin, gerçek karayolu (OpenStreetMap / OSRM veya Google Maps canlı trafik) üzerinde araç rotalarını, km, süre ve TL kazancını görün; plaka kesim, vardiya ve enerji planlama da tarayıcıda çalışır.">
+  <link rel="canonical" href="https://quboforge.com/studio/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="o2io quantum">
-  <meta property="og:title" content="QuboForge v5.0.0 Canlı Stüdyo: gerçek yol üzerinde filo rotalama | o2io">
+  <meta property="og:site_name" content="QuboForge">
+  <meta property="og:title" content="QuboForge v5.1.0 Canlı Stüdyo: gerçek yol üzerinde filo rotalama">
   <meta property="og:description" content="Gerçek sokak ve köprü geometrisiyle filo rotalama, Google Haritalar navigasyonu, CNC DXF kesim planı ve vardiya planlama; tarayıcıda çalışır.">
-  <meta property="og:url" content="https://quantum.o2io.com.tr/studio/">
-  <meta property="og:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta property="og:url" content="https://quboforge.com/studio/">
+  <meta property="og:image" content="https://quboforge.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta name="twitter:image" content="https://quboforge.com/assets/og-card.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c100e'/%3E%3Cpath d='M6 16h7c4 0 5-8 13-8M13 16c4 0 5 8 13 8' fill='none' stroke='%2352e3a4' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../assets/studio-bar.css">
@@ -24,28 +24,11 @@
   <script defer src="../bench-data.js"></script>
   <script defer src="../assets/fleet-map.js"></script>
   <script defer src="../quboforge.bundle.js"></script>
+  <script src="../assets/i18n-global.js"></script>
   <script defer src="../assets/site.js"></script>
 </head>
-<body data-page="studio">
+<body data-page="studio" data-workspace="business">
   <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
-
-  <nav class="sitebar" aria-label="quantum.o2io.com.tr">
-    <a class="sitebar-brand" href="../">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg>
-      <span>o2io · QuboForge v5.0.0</span>
-    </a>
-    <div class="sitebar-links">
-      <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
-      <a href="./" aria-current="page"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
-      <a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Docs</span></a>
-      <a href="../research/"><span lang="tr">Araştırma</span><span lang="en">Research</span></a>
-      <a href="../kesim-optimizasyonu-qubo/"><span lang="tr">Kesim</span><span lang="en">Cutting</span></a>
-      <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Lojistik</span><span lang="en">Logistics</span></a>
-      <a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve Enerji</span><span lang="en">Shifts and Energy</span></a>
-      <a href="../openqasm-qaoa-ve-zne/">OpenQASM · ZNE</a>
-      <a class="sitebar-cta" href="https://wa.me/905017037004" rel="noopener" target="_blank"><span lang="tr">Danışmanlık</span><span lang="en">Consulting</span></a>
-    </div>
-  </nav>
 
   <header class="top">
     <div class="brand">
@@ -54,9 +37,13 @@
         <circle cx="4" cy="16" r="1.6" /><circle cx="28" cy="7" r="1.6" /><circle cx="28" cy="25" r="1.6" />
       </svg>
       <div class="brand-text">
-        <span class="brand-name">QuboForge</span>
-        <span class="brand-by">o2io <span data-i18n="brandTag">kuantum-ilhamlı optimizasyon motoru</span></span>
+        <a class="brand-name" href="../">QuboForge <small>v5.1 Industrial Edition</small></a>
+        <span class="brand-by">o2io <span>fabrika planlama araçları</span></span>
       </div>
+    </div>
+    <div class="workspace-toggle seg" role="group" aria-label="Çalışma modu">
+      <button type="button" class="seg-btn" data-workspace-mode="business" aria-pressed="true">İşletme / Fabrika Modu</button>
+      <button type="button" class="seg-btn" data-workspace-mode="research" aria-pressed="false">Ar-Ge &amp; Kuantum Lab</button>
     </div>
     <div class="top-actions">
       <div class="seg" role="group" aria-label="Dil / Language">
@@ -69,8 +56,9 @@
     </div>
   </header>
 
-  <!-- v0.4.0: everyday tools first (fleet, cutting, shifts), the quantum lab and research after them. -->
+  <!-- v5.1.0: everyday tools first (fleet, cutting, shifts), the quantum lab and research after them. -->
   <nav class="tabs" role="tablist" aria-label="QuboForge">
+    <button type="button" class="tab" role="tab" id="t-marble" data-tab="marble" aria-controls="p-marble" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="m3 16 8-12m-1 16 11-16M3 12h18"/></svg><span lang="tr">Mermer Kesim</span><span lang="en">Marble Cutting</span></button>
     <button type="button" class="tab" role="tab" id="t-cvrp" data-tab="cvrp" aria-controls="p-cvrp" aria-selected="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="18" cy="18" r="2" /><path d="M7 18h9M6.4 16.4 17.6 7.6M18.6 8l-.4 8" /></svg>
       <span data-i18n="tabCvrp">Filo ve Kurye Rotalama</span>
@@ -83,25 +71,42 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6l8 4v10z" /><path d="M7 20v-3M12 20v-3M17 20v-3" /></svg>
       <span data-i18n="tabIndustry">Vardiya, Yükleme ve Enerji</span>
     </button>
-    <button type="button" class="tab" role="tab" id="t-lab" data-tab="lab" aria-controls="p-lab" aria-selected="false" tabindex="-1">
+    <button type="button" class="tab" role="tab" hidden id="t-lab" data-tab="lab" aria-controls="p-lab" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h5c3 0 4-6 13-6M8 12c3 0 4 6 13 6" /></svg>
       <span data-i18n="tabLab">Kuantum Çözücü Lab</span>
     </button>
-    <button type="button" class="tab" role="tab" id="t-noise" data-tab="noise" aria-controls="p-noise" aria-selected="false" tabindex="-1">
+    <button type="button" class="tab" role="tab" hidden id="t-noise" data-tab="noise" aria-controls="p-noise" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-6 3 4 5-2s3 5 5-1 3 4 4-2 2 1 4 0" /><path d="M3 20h18" /></svg>
       <span data-i18n="tabNoise">Gürültü ve ZNE</span>
     </button>
-    <button type="button" class="tab" role="tab" id="t-pqc" data-tab="pqc" aria-controls="p-pqc" aria-selected="false" tabindex="-1">
+    <button type="button" class="tab" role="tab" id="t-hardware" data-tab="hardware" aria-controls="p-hardware" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m14 0h3M2 15h3m14 0h3M9 9h6v6H9z"/></svg><span>IBM Heron r2 · 156q</span></button>
+    <button type="button" class="tab" role="tab" hidden id="t-pqc" data-tab="pqc" aria-controls="p-pqc" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 4.5 3.3 8.2 8 10 4.7-1.8 8-5.5 8-10V6zM9 10h6v5H9zM10 10V8a2 2 0 0 1 4 0v2" /></svg>
       <span data-i18n="tabPqc">PQC ve Kafes Laboratuvarı</span>
     </button>
-    <button type="button" class="tab" role="tab" id="t-grant" data-tab="grant" aria-controls="p-grant" aria-selected="false" tabindex="-1">
+    <button type="button" class="tab" role="tab" hidden id="t-grant" data-tab="grant" aria-controls="p-grant" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
       <span data-i18n="tabGrant">Akademik Benchmark</span>
     </button>
   </nav>
 
+  <section class="factory-profile" aria-label="Fabrika profili">
+    <div class="btn-row">
+      <button type="button" class="btn small" id="factoryProfileSave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8"/></svg>Fabrika Profilini Kaydet</button>
+      <button type="button" class="btn small" id="factoryProfileLoad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h7l2 3h9v13H3zM12 10v7m-3-3 3 3 3-3"/></svg>Yükle</button>
+      <button type="button" class="btn small" id="factoryProfileExport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>JSON Dışa Aktar</button>
+      <label class="btn small profile-import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>JSON İçe Aktar<input type="file" id="factoryProfileImport" accept=".json,application/json" aria-label="Fabrika profili JSON dosyası içe aktar"></label>
+    </div>
+    <p class="hint" id="factoryProfileStatus" role="status">Mermer ayarları, sipariş parçaları ve filo duraklarını bu tarayıcıda saklayın. Fotoğraflar ve API anahtarları profile dahil edilmez.</p>
+  </section>
   <main id="main">
+    <section class="panel" id="p-marble" role="tabpanel" aria-labelledby="t-marble" hidden></section>
+    <section class="panel" id="p-hardware" role="tabpanel" aria-labelledby="t-hardware" hidden>
+      <div class="head"><p class="eyebrow">o2io · DONANIM KANITI · 6 ARALIK 2026</p><h1>IBM Heron r2 · 3-QPU Donanım Doğrulaması</h1><p>Gerçek ibm_kingston çalıştırmasının kaydedilmiş sonuçları. 156 fiziksel qubitlik işlemcide 16 ve 20 mantıksal qubit devreleri çalıştırıldı. ibm_fez ve ibm_marrakesh üzerinde 40q/60q utility-scale çalışmaları ve ibm_fez üzerinde 12q gerçek donanım ZNE sonuçları da aşağıdadır. Bu ekran sürekli canlı cihaz bağlantısı değildir.</p></div>
+      <div class="metrics" id="hardwareMetrics"></div>
+      <div id="hardwareUtility" class="stage" aria-live="polite"></div>
+      <article class="hardware-evidence"><h2>İzlenebilir IBM Quantum işi</h2><p>Resmî Job ID: <code id="hardwareJob"></code></p><p>Ölçüm zamanı: <time id="hardwareTimestamp"></time></p><p>Kaynak: <code>benchmarks/ibm-heron-r2-2026-12-06/quboforge_ibm_heron_r2_results.json</code></p><p>Ham QPU kazancı rastgele kesit beklentisine göredir. Hibrit %100, klasik yerel iyileştirme sonrasındaki en iyi örneğin optimuma oranıdır; ortalama donanım başarısı veya kuantum üstünlüğü iddiası değildir. Bell değerleri bu ölçümde raporlanan çifte özgü fidelite metrikleridir.</p><div class="btn-row"><button class="btn" type="button" id="hardwareDownload">Sonuç JSON indir</button><button class="btn" type="button" id="hardwareRefresh">Kaynak dosyayı yenile</button></div><p id="hardwareStatus" role="status"></p></article>
+    </section>
     <!-- ================================================= Bifurcation Live Lab -->
     <section class="panel" id="p-lab" role="tabpanel" aria-labelledby="t-lab" hidden>
       <div class="head">
@@ -229,7 +234,7 @@
                   <span data-i18n="importApply">Listeye aktar</span>
                 </button>
                 <label class="btn small file-btn">
-                  <input type="file" id="cutCsvFile" accept=".csv,.tsv,.txt,text/csv,text/plain">
+                  <input type="file" id="cutCsvFile" accept=".xlsx,.csv,.tsv,.txt,text/csv,text/plain">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg>
                   <span data-i18n="importFile">Dosya yükle</span>
                 </label>
@@ -282,8 +287,8 @@
             </section>
           </div>
           <div class="legend-row" id="cutLegend"></div>
-          <div class="table-wrap"><table class="data" id="cutFamilies"></table></div>
-          <p class="note" id="cutNote"></p>
+          <div class="table-wrap"><table class="data research-only" id="cutFamilies"></table></div>
+          <p class="note research-only" id="cutNote"></p>
         </div>
       </div>
     </section>
@@ -324,7 +329,7 @@
           <fieldset class="field">
             <legend data-i18n="objTitle">Optimizasyon Hedefi</legend>
             <div class="choice tri" role="group" id="cvrpObjective" data-i18n-aria="objTitle" aria-label="Optimizasyon Hedefi">
-              <button type="button" class="choice-btn" data-cvrp-obj="distance" aria-pressed="true">
+              <button type="button" class="choice-btn" data-cvrp-obj="distance" aria-pressed="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M3 14v6M21 14v6M7 17v-2M11 17v-3M15 17v-2M19 17v-3" /></svg>
                 <b data-i18n="objDistance">En Kısa Mesafe</b><small data-i18n="objDistanceSub">km</small>
               </button>
@@ -332,7 +337,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l3 2M9 2h6" /></svg>
                 <b data-i18n="objDuration">Trafikte En Kısa Süre</b><small data-i18n="objDurationSub">dk</small>
               </button>
-              <button type="button" class="choice-btn" data-cvrp-obj="cost" aria-pressed="false">
+              <button type="button" class="choice-btn" data-cvrp-obj="cost" aria-pressed="true">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v14c0 1.5 1.5 2 3 2 3.5 0 6-2.5 6-6M6 10l8-3M6 14l8-3" /></svg>
                 <b data-i18n="objCost">En Düşük Toplam Maliyet</b><small data-i18n="objCostSub">TL</small>
               </button>
@@ -341,7 +346,7 @@
           <fieldset class="field">
             <legend data-i18n="trafficTitle">Çıkış Saati ve Trafik Yoğunluğu</legend>
             <div class="choice" role="group" id="cvrpTraffic" data-i18n-aria="trafficTitle" aria-label="Çıkış Saati ve Trafik Yoğunluğu">
-              <button type="button" class="choice-btn" data-cvrp-traffic="free_flow" aria-pressed="true">
+              <button type="button" class="choice-btn" data-cvrp-traffic="free_flow" aria-pressed="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h13M12 7l5 5-5 5M20 5v14" /></svg>
                 <b data-i18n="trFree">Akıcı Trafik</b><small data-i18n="trFreeSub">serbest akış</small>
               </button>
@@ -349,7 +354,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5.6 10.6l2 2M18.4 10.6l-2 2" /></svg>
                 <b data-i18n="trMorning">Sabah Zirve</b><small class="num">08:30</small>
               </button>
-              <button type="button" class="choice-btn" data-cvrp-traffic="midday" aria-pressed="false">
+              <button type="button" class="choice-btn" data-cvrp-traffic="midday" aria-pressed="true">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></svg>
                 <b data-i18n="trMidday">Öğle Dağıtımı</b><small class="num">13:00</small>
               </button>
@@ -366,10 +371,12 @@
           <div class="grid2">
             <label class="field">
               <span class="field-row"><span data-i18n="vehicles">Araç sayısı</span><output id="cvrpKOut" class="num">4</output></span>
-              <input type="range" id="cvrpK" min="2" max="6" step="1" value="4">
+              <input type="range" id="cvrpK" min="1" max="5" step="1" value="4">
             </label>
             <label class="field"><span data-i18n="vehicleCap">Araç kapasitesi</span><input type="number" id="cvrpCap" min="1" max="100000" step="1" value="60" inputmode="numeric"></label>
           </div>
+          <div class="grid2"><label class="field"><span>Depodan çıkış saati</span><input type="time" id="fleetDeparture" value="13:00" required></label><label class="field"><span>Şoför / araç zaman bedeli (TL/dk)</span><input type="number" id="fleetDriverCost" min="0" step="0.1" value="9"></label></div>
+          <p class="hint">Trafik profili sefer boyunca sabit planlama tahminidir. Yoğunluk bacak süresini ve tahmini yakıtı artırır; canlı trafik yalnızca Google bağlantısıyla alınır.</p>
           <div class="grid2" id="cvrpGridFields" hidden>
             <label class="field">
               <span class="field-row"><span data-i18n="customers">Teslimat noktası</span><output id="cvrpNOut" class="num">24</output></span>
@@ -394,6 +401,7 @@
                 <span data-i18n="bulkImport">Toplu adres veya CSV içe aktar</span>
               </summary>
               <div class="drawer-body">
+                <label class="field drop-zone" id="cvrpDrop"><span>Excel / CSV / TSV dosyasını bırakın veya seçin</span><input type="file" id="cvrpCsvFile" accept=".xlsx,.csv,.tsv,.txt"></label><p class="hint">İlk XLSX sayfası: Ad; Enlem; Boylam; Talep kg; Başlangıç SS:DD; Bitiş SS:DD; Servis dk. Saatler aynı gün içindir.</p>
                 <textarea id="cvrpCsv" rows="5" spellcheck="false" data-i18n-aria="bulkImport" aria-label="CSV"></textarea>
                 <p class="hint" data-i18n="bulkHint">Her satır: Ad, Enlem, Boylam, Talep veya Ad, Adres, Talep. Excel hücrelerini doğrudan yapıştırabilirsiniz.</p>
                 <div class="btn-row">
@@ -501,7 +509,7 @@
             </header>
             <div class="driver-list" id="cvrpDrivers"></div>
           </section>
-          <details class="drawer advanced" id="cvrpAdvanced">
+          <details class="drawer advanced research-only" id="cvrpAdvanced">
             <summary>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h5c3 0 4-6 13-6M8 12c3 0 4 6 13 6" /></svg>
               <span data-i18n="advancedTitle">Gelişmiş Kuantum / QUBO Çözücü Detayları</span>
@@ -711,6 +719,7 @@
           <p class="note" id="zneNote"></p>
         </div>
       </div>
+      <p class="note"><a href="#pqc" id="openPqc">PQC &amp; Kafes Laboratuvarı · canlı TLS/PQC tarayıcıyı aç</a></p>
     </section>
 
     <section class="panel" id="p-pqc" role="tabpanel" aria-labelledby="t-pqc" hidden>
@@ -864,16 +873,35 @@
           <tfoot><tr><td></td><td data-i18n="planTotal">Toplam</td><td class="num r" data-num="4000">4.000</td></tr></tfoot>
         </table>
       </div>
-      <p class="note" data-i18n="grantNote">QuboForge, Apache-2.0 lisansı ile yayımlanır.</p>
+      <p class="note" data-i18n="grantNote">Başvuru metni: grant/UNITARY_FOUNDATION_APPLICATION.md.</p>
     </section>
   </main>
 
+  <details class="studio-site-links"><summary>o2io · Site bağlantıları</summary>  <nav class="footer-site-nav" aria-label="quboforge.com">
+    <a class="sitebar-brand" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg>
+      <span>o2io · QuboForge v5.1.0</span>
+    </a>
+    <div class="sitebar-links">
+      <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
+      <a href="./" aria-current="page"><span lang="tr">Canlı Stüdyo</span><span lang="en">Live Studio</span></a>
+      <a href="../docs/"><span lang="tr">Dokümantasyon</span><span lang="en">Docs</span></a>
+      <a href="../research/"><span lang="tr">Araştırma</span><span lang="en">Research</span></a>
+      <a href="../kesim-optimizasyonu-qubo/"><span lang="tr">Kesim</span><span lang="en">Cutting</span></a>
+      <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Lojistik</span><span lang="en">Logistics</span></a>
+      <a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve Enerji</span><span lang="en">Shifts and Energy</span></a>
+      <a href="../openqasm-qaoa-ve-zne/">OpenQASM · ZNE</a>
+      <a class="sitebar-cta" href="https://wa.me/905017037004" rel="noopener" target="_blank"><span lang="tr">Danışmanlık</span><span lang="en">Consulting</span></a>
+    </div>
+  </nav>
+
+</details>
   <footer class="foot">
-    <span>QuboForge 5.0.0</span>
+    <span>QuboForge 5.1.0</span>
     <span>Apache-2.0</span>
     <span>o2io</span>
-    <a href="https://wa.me/905017037004" rel="noopener" target="_blank">0501 703 70 04</a>
-    <a href="https://asistan.o2io.com.tr/" rel="noopener">asistan.o2io.com.tr</a>
+    <a href="https://wa.me/905017037004" rel="noopener" target="_blank">+90 501 703 70 04</a>
+    <a href="mailto:iletisim@o2io.com.tr">iletisim@o2io.com.tr</a>
     <a href="https://o2io.com.tr/" rel="noopener">o2io.com.tr</a>
     <span id="protoTag" data-i18n="protoNote">http:// ve file:// ile çalışır</span>
   </footer>

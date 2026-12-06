@@ -57,7 +57,7 @@ html[data-theme="light"] {
 }
 
 /* Bilingual content: both languages are in the markup, the html[lang] attribute picks one. */
-html[lang="tr"] [lang="en"], html[lang="en"] [lang="tr"] { display: none !important; }
+html[lang="tr"] [lang="en"], html[lang="en"] [lang="tr"], html[lang]:not([lang="tr"]) [lang="tr"] { display: none !important; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -309,6 +309,15 @@ td.num, th.num { text-align: right; }
 .pill.native { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .pill.bridge { color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); }
 
+/* Open-Core paths use the site's existing palette, type and responsive grid. */
+.open-core-paths h3 { font: 600 20px/1.35 var(--display); }
+.open-core-free { border-color: var(--accent); }
+.open-core-free .open-core-license { color: var(--accent); font-weight: 600; }
+.open-core-paths .btn { justify-self: start; }
+.open-core-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.open-core-contact p { flex-basis: 100%; color: var(--muted); }
+.open-core-contact .btn { white-space: normal; text-align: left; }
+
 /* ---------------------------------------------------------------- CTA */
 .cta {
   position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; align-items: center;
@@ -485,3 +494,6 @@ td.num, th.num { text-align: right; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+.lang-select { appearance: auto; background: var(--surface, #111820); color: var(--text, #e8eef4); border: 1px solid var(--line, rgba(255,255,255,.16)); border-radius: 6px; padding: 5px 8px; font-size: 13px; font-weight: 600; cursor: pointer; max-width: 140px; }
+.lang-select:focus-visible { outline: 2px solid var(--accent, #22c55e); outline-offset: 2px; }

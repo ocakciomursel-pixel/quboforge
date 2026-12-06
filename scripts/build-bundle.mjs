@@ -118,6 +118,9 @@ export async function buildBundle() {
   parts.push("'use strict';");
   parts.push('var __factories = {};');
   parts.push('var __cache = {};');
+  const heron = JSON.parse(await readFile(path.join(ROOT, 'benchmarks/ibm-heron-r2-2026-12-06/quboforge_ibm_heron_r2_results.json'), 'utf8'));
+  heron.utilityScaleAndZne = JSON.parse(await readFile(path.join(ROOT, 'benchmarks/ibm-heron-r2-2026-12-06/quboforge_utility_scale_zne_results.json'), 'utf8'));
+  parts.push(`globalThis.QUBOFORGE_HERON = ${JSON.stringify(heron)};`);
   parts.push('function __require(id) {');
   parts.push('  if (__cache[id]) return __cache[id];');
   parts.push('  var factory = __factories[id];');

@@ -1,3 +1,4 @@
+import { clockMinutes, deliveryFields, scheduleRoute, improveWindows } from './delivery_windows.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Capacitated vehicle routing compiler (cluster-first, route-second).
 //
@@ -105,6 +106,14 @@ export const TR_ROAD_FACTOR = 1.28;
 /** Average speed (km/h) used to estimate durations when no duration matrix is given. */
 export const ESTIMATE_SPEED_KMH = 40;
 
+// Frozen opening recipe: coordinate-based distance estimate + documented midday model.
+// Both plans use identical demand, capacities, traffic and monetary assumptions.
+export const INDUSTRIAL_ROUTING_DEFAULTS = {
+  preset: 'istanbul_osb', optimizeBy: 'cost', trafficProfile: 'midday', trafficFuel: true,
+  fuelCostPerKm: 6.6, driverCostPerMin: 9, seed: 1,
+  sb: { steps: 400, nTrajectories: 24 },
+};
+
 /** Great-circle distance in km between two { lat, lng } points (haversine formula). */
 export function haversineKm(a, b) {
   const rad = Math.PI / 180;
@@ -181,6 +190,7 @@ export function normaliseInstance(input, options = {}) {
     const out = { id: c && present(c.id) ? c.id : i + 1, ...readPoint(c, `customer ${i + 1}`), demand: Number(c.demand) };
     if (present(c.label)) out.label = String(c.label);
     if (present(c.address)) out.address = String(c.address);
+    Object.assign(out, deliveryFields(c));
     return out;
   });
   const vehicles = Math.floor(Number(input.vehicles));
@@ -259,11 +269,16 @@ export function normaliseInstance(input, options = {}) {
     trafficSource = 'corridor-model';
   }
 
+  const trafficFuel = Boolean(opt.trafficFuel ?? input.trafficFuel);
+  const fuelKm = Float64Array.from(dist, (km, k) => km * (trafficFuel && freeFlow[k] > 0 ? 1 + Math.max(-.2, Math.min(2, traffic[k] / freeFlow[k] - 1)) * .12 : 1));
+  const departureClock = input.departureClock || TRAFFIC_PROFILES[trafficProfile].clock || '08:00';
+  const departureMin = clockMinutes(departureClock);
+  const hasWindows = customers.some(c => c.windowStart !== null || c.windowEnd !== null || c.serviceMin > 0);
   let weight = dist;
   if (optimizeBy === 'duration') weight = traffic;
   else if (optimizeBy === 'cost') {
     weight = new Float64Array(m * m);
-    for (let k = 0; k < m * m; k++) weight[k] = dist[k] * fuelCostPerKm + traffic[k] * driverCostPerMin;
+    for (let k = 0; k < m * m; k++) weight[k] = fuelKm[k] * fuelCostPerKm + traffic[k] * driverCostPerMin;
   }
   const wSym = weight === dist ? symmetric : isSymmetric(weight, m);
   return {
@@ -290,6 +305,7 @@ export function normaliseInstance(input, options = {}) {
     driverCostPerMin,
     weight,
     weightSymmetric: wSym,
+    trafficFuel, fuelKm, departureClock, departureMin, hasWindows,
   };
 }
 
@@ -350,6 +366,7 @@ function routeLegs(inst, route) {
       const free = inst.freeFlow ? inst.freeFlow[at] : leg.min;
       leg.freeMin = free;
       leg.delayMin = leg.min - free;
+      leg.fuelKm = inst.fuelKm?.[at] ?? leg.km;
       leg.congestion = free > 0 ? congestionLevel(leg.min / free) : 'free';
     }
     legs.push(leg);
@@ -370,7 +387,10 @@ function summarise(inst, routes, method, extra = {}) {
       out.durationMin = routeDuration(inst, r);
       out.freeFlowMin = routeFreeFlowDuration(inst, r);
       out.trafficDelayMin = out.durationMin - out.freeFlowMin;
-      out.estimatedCostTl = costOf(inst, out.distance, out.durationMin);
+out.fuelKm = sumOver(inst.fuelKm || inst.dist, inst.m, r);
+      out.schedule = scheduleRoute(inst, r);
+      out.elapsedMin = out.schedule.elapsedMin;
+      out.estimatedCostTl = costOf(inst, out.fuelKm, out.elapsedMin);
     }
     if (inst.geo || inst.duration || inst.metric === 'matrix') out.legs = routeLegs(inst, r);
     return out;
@@ -387,10 +407,14 @@ function summarise(inst, routes, method, extra = {}) {
     plan.durationMin = details.reduce((a, r) => a + r.durationMin, 0);
     plan.freeFlowMin = details.reduce((a, r) => a + r.freeFlowMin, 0);
     plan.trafficDelayMin = plan.durationMin - plan.freeFlowMin;
-    plan.estimatedCostTl = costOf(inst, plan.distance, plan.durationMin);
+    plan.fuelKm = details.reduce((a, r) => a + r.fuelKm, 0);
+    plan.elapsedMin = details.reduce((a, r) => a + r.elapsedMin, 0);
+    plan.waitingMin = details.reduce((a, r) => a + r.schedule.waitingMin, 0);
+    plan.lateMin = details.reduce((a, r) => a + r.schedule.lateMin, 0);
+    plan.estimatedCostTl = details.reduce((a, r) => a + r.estimatedCostTl, 0);
     plan.congestedLegs = details.reduce((a, r) => a + r.legs.filter((l) => l.congestion === 'heavy').length, 0);
   }
-  plan.objectiveValue = kept.reduce((a, r) => a + routeCost(inst, r), 0);
+  plan.objectiveValue = inst.optimizeBy === 'cost' ? plan.estimatedCostTl : inst.optimizeBy === 'duration' && inst.hasWindows ? plan.elapsedMin : kept.reduce((a, r) => a + routeCost(inst, r), 0);
   return plan;
 }
 
@@ -688,7 +712,8 @@ export function validateCvrp(input, solution) {
   const inst = input.dist ? input : normaliseInstance(input);
   const errors = [];
   const visits = new Int32Array(inst.n);
-  let capacityViolations = 0;
+  let capacityViolations = 0, windowViolations = 0;
+  if (solution.routes.length > inst.vehicles) errors.push('Requested fleet size exceeded');
   for (const r of solution.routes) {
     let load = 0;
     for (const i of r.indices) {
@@ -703,6 +728,7 @@ export function validateCvrp(input, solution) {
       capacityViolations++;
       errors.push(`route load ${load} exceeds capacity ${inst.capacity}`);
     }
+    if (inst.hasWindows && scheduleRoute(inst, r.indices).lateMin > 1e-6) { windowViolations++; errors.push('Teslimat zaman penceresi aşıldı'); }
     if (Math.abs(routeLength(inst, r.indices) - r.distance) > 1e-6) errors.push('route distance mismatch');
   }
   let missing = 0;
@@ -713,7 +739,7 @@ export function validateCvrp(input, solution) {
   }
   if (missing) errors.push(`${missing} customer(s) not visited`);
   if (repeated) errors.push(`${repeated} customer(s) visited more than once`);
-  return { ok: errors.length === 0, errors: errors.slice(0, 20), missing, repeated, capacityViolations };
+  return { ok: errors.length === 0, errors: errors.slice(0, 20), missing, repeated, capacityViolations, windowViolations };
 }
 
 // ------------------------------------------------------------------- pipeline
@@ -766,8 +792,10 @@ export function solveCvrp(input, options = {}) {
   }
   let best = null;
   const consider = (routes, decoded, energy, origin) => {
-    const value = routes.reduce((a, r) => a + routeCost(inst, r), 0);
-    const rank = decoded.extraVehicles * 1e9 + value;
+if (inst.hasWindows) routes = routes.map(r => improveWindows(inst, r));
+    const evaluated = summarise(inst, routes, 'candidate');
+    const value = evaluated.objectiveValue;
+    const rank = decoded.extraVehicles * 1e12 + (evaluated.lateMin || 0) * 1e8 + value;
     if (!best || rank < best.rank) best = { rank, routes, decoded, energy, origin };
   };
   for (const spins of candidates) {
@@ -814,7 +842,8 @@ export function solveCvrp(input, options = {}) {
       optimizeBy: inst.optimizeBy,
       trafficProfile: inst.trafficProfile,
       trafficSource: inst.trafficSource,
-      departureClock: TRAFFIC_PROFILES[inst.trafficProfile].clock,
+      departureClock: input.departureClock || TRAFFIC_PROFILES[inst.trafficProfile].clock,
+      trafficFuel: inst.trafficFuel, hasWindows: inst.hasWindows,
       fuelCostPerKm: inst.fuelCostPerKm,
       driverCostPerMin: inst.driverCostPerMin,
     },
@@ -862,7 +891,7 @@ export function solveCvrp(input, options = {}) {
  */
 export function cvrpSavings(result, { litersPer100Km = 12, fuelPriceTry = 0, workingDaysPerYear = 300, usdTry = 1 } = {}) {
   const kmPerDay = result.baseline.distance - result.optimized.distance;
-  const litersPerDay = (kmPerDay * litersPer100Km) / 100;
+  const litersPerDay = ((result.baseline.fuelKm ?? result.baseline.distance) - (result.optimized.fuelKm ?? result.optimized.distance)) * litersPer100Km / 100;
   const yearlyKm = kmPerDay * workingDaysPerYear;
   const yearlyLiters = litersPerDay * workingDaysPerYear;
   const yearlyTry = yearlyLiters * fuelPriceTry;
@@ -1064,7 +1093,13 @@ export function dispatchRows(result, { plan = 'optimized' } = {}) {
         legKm: leg.km ?? null,
         cumKm: legs.length ? cumKm : null,
         legMin: leg.min ?? null,
-        cumMin: leg.min !== undefined ? cumMin : null,
+cumMin: leg.min !== undefined ? cumMin : null,
+        arrivalMin: route.schedule?.stops[k]?.arrivalMin ?? null,
+        startMin: route.schedule?.stops[k]?.startMin ?? null,
+        waitMin: route.schedule?.stops[k]?.waitMin ?? 0,
+        lateMin: route.schedule?.stops[k]?.lateMin ?? 0,
+        serviceMin: c.serviceMin ?? 0,
+        windowStart: c.windowStart, windowEnd: c.windowEnd,
       });
     });
     const back = legs[route.indices.length] || {};
@@ -1080,10 +1115,39 @@ export function dispatchRows(result, { plan = 'optimized' } = {}) {
       legKm: back.km ?? null,
       cumKm: legs.length ? cumKm + (back.km ?? 0) : route.distance,
       legMin: back.min ?? null,
-      cumMin: back.min !== undefined ? cumMin + back.min : route.durationMin ?? null,
+      cumMin: route.schedule?.elapsedMin ?? (back.min !== undefined ? cumMin + back.min : route.durationMin ?? null),
+      startMin: route.schedule?.returnMin ?? null,
     });
   });
   return rows;
+}
+
+/** Plain-text sefer order, suitable for sharing without a WhatsApp API or phone number. */
+export function formatDriverDispatch(result, vehicleIndex, { vehicleLabel = `Araç ${vehicleIndex + 1}` } = {}) {
+  const route = result.optimized.routes[vehicleIndex], inst = result.instance;
+  if (!Number.isInteger(vehicleIndex) || !route) throw new Error('cvrp: unknown dispatch vehicle');
+  if (result.validation && !result.validation.optimized.ok) throw new Error('cvrp: dispatch needs a feasible plan');
+  const clock = value => {
+    if (value == null || !Number.isFinite(value)) return '—';
+    const min = Math.round(value), day = Math.floor(min / 1440), wrapped = ((min % 1440) + 1440) % 1440;
+    return `${String(Math.floor(wrapped / 60)).padStart(2, '0')}:${String(wrapped % 60).padStart(2, '0')}${day ? ` (+${day} gün)` : ''}`;
+  };
+  const clean = value => String(value).replace(/[\r\n]+/g, ' ');
+  const lines = [`o2io · Sefer emri · ${clean(vehicleLabel)}`, `Depo: ${clean(inst.depot.label || 'Depo')} · Çıkış ${inst.departureClock || clock(inst.departureMin)}`];
+  for (const row of dispatchRows(result).filter(r => r.vehicle === vehicleIndex + 1)) {
+    const arrival = row.arrivalMin ?? row.startMin ?? (row.cumMin == null ? null : (inst.departureMin || 0) + row.cumMin);
+    if (row.stopId === 0) { lines.push(`Depoya dönüş: ${clock(arrival)}`); continue; }
+    lines.push(`${row.seq}. ${clean(row.label)} · ETA ${clock(arrival)} · Pencere ${clock(row.windowStart)}–${clock(row.windowEnd)} · Servis ${row.serviceMin} dk${row.waitMin ? ` · Teslimat ${clock(row.startMin)} (bekleme ${row.waitMin} dk)` : ''}${row.lateMin ? ` · Gecikme ${row.lateMin} dk` : ''}`);
+  }
+  const nf = value => Number.isFinite(value) ? new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(value) : '—';
+  lines.push(`Toplam: ${nf(route.distance)} km / ${nf(route.elapsedMin ?? route.durationMin)} dk`, 'Google Maps navigasyon:');
+  const urls = googleMapsRouteUrls(inst, route);
+  urls.forEach((url, i) => lines.push(urls.length > 1 ? `Bölüm ${i + 1}/${urls.length}: ${url}` : url));
+  return lines.join('\n');
+}
+
+export function driverDispatchWhatsAppUrl(result, vehicleIndex, options) {
+  return `https://wa.me/?text=${encodeURIComponent(formatDriverDispatch(result, vehicleIndex, options))}`;
 }
 
 /**
@@ -1096,6 +1160,9 @@ export function dispatchCsv(result, { plan = 'optimized', lang = 'tr' } = {}) {
   const head = tr
     ? ['Araç', 'Sıra', 'Durak No', 'Durak', 'Enlem', 'Boylam', 'Talep', 'Kümülatif Yük', 'Bacak km', 'Kümülatif km', 'Bacak dk', 'Kümülatif dk']
     : ['Vehicle', 'Seq', 'Stop No', 'Stop', 'Latitude', 'Longitude', 'Demand', 'Cumulative load', 'Leg km', 'Cumulative km', 'Leg min', 'Cumulative min'];
+  if (result.instance.hasWindows) head.push(...(tr
+    ? ['Varış (gün dk)', 'Servis başlangıcı (gün dk)', 'Bekleme dk', 'Gecikme dk', 'Servis dk', 'Pencere başlangıcı (gün dk)', 'Pencere bitişi (gün dk)']
+    : ['Arrival (day min)', 'Service start (day min)', 'Wait min', 'Late min', 'Service min', 'Window start (day min)', 'Window end (day min)']));
   const numText = (v, digits) => {
     if (v === null || v === undefined || !Number.isFinite(Number(v))) return '';
     const s = Number(v).toFixed(digits);
@@ -1121,6 +1188,7 @@ export function dispatchCsv(result, { plan = 'optimized', lang = 'tr' } = {}) {
         numText(r.cumKm, 2),
         numText(r.legMin, 1),
         numText(r.cumMin, 1),
+        ...(result.instance.hasWindows ? [r.arrivalMin, r.startMin, r.waitMin, r.lateMin, r.serviceMin, r.windowStart, r.windowEnd].map(v => numText(v, 1)) : []),
       ].join(sep),
     );
   }

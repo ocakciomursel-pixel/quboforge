@@ -1,0 +1,67 @@
+{
+  "timestamp_utc": "2026-12-06T06:14:44.052057+00:00",
+  "instance_name": "o2io-quboforge",
+  "jobs": {
+    "ibm_fez_job_id": "dcafqkq47qes73bl10ug",
+    "ibm_marrakesh_job_id": "dcafql4aia7s73er9pvg"
+  },
+  "utility_scale_40q": {
+    "qubits": 40,
+    "state_space": "2^40 = 1.0995e12",
+    "edges": 50,
+    "random_expectation": 27.295,
+    "classical_ref_best": 52.68,
+    "ibm_fez": {
+      "shots": 2048,
+      "raw_qpu_mean_cut": 32.0707,
+      "gain_over_random_pct": 17.5,
+      "raw_qpu_best_cut": 46.5,
+      "hybrid_refined_best_cut": 52.58,
+      "ratio_vs_classical_ref": 0.9981
+    },
+    "ibm_marrakesh": {
+      "shots": 2048,
+      "raw_qpu_mean_cut": 30.6056,
+      "gain_over_random_pct": 12.13,
+      "raw_qpu_best_cut": 44.95,
+      "hybrid_refined_best_cut": 52.68,
+      "ratio_vs_classical_ref": 1.0
+    }
+  },
+  "utility_scale_60q": {
+    "qubits": 60,
+    "state_space": "2^60 = 1.1529e18",
+    "edges": 75,
+    "random_expectation": 42.42,
+    "classical_ref_best": 83.07,
+    "ibm_fez": {
+      "shots": 2048,
+      "raw_qpu_mean_cut": 44.6633,
+      "gain_over_random_pct": 5.29,
+      "raw_qpu_best_cut": 63.03,
+      "hybrid_refined_best_cut": 83.07,
+      "ratio_vs_classical_ref": 1.0
+    },
+    "ibm_marrakesh": {
+      "shots": 2048,
+      "raw_qpu_mean_cut": 43.7637,
+      "gain_over_random_pct": 3.17,
+      "raw_qpu_best_cut": 60.13,
+      "hybrid_refined_best_cut": 78.62,
+      "ratio_vs_classical_ref": 0.9464
+    }
+  },
+  "real_hardware_zne_12q_ibm_fez": {
+    "qubits": 12,
+    "edges": 15,
+    "random_expectation": 7.5,
+    "classical_ref_best": 13.0,
+    "scale_1x": 9.7515,
+    "scale_3x": 9.3252,
+    "scale_5x": 8.4224,
+    "zne_linear_extrapolated_zero_noise": 10.1632,
+    "zne_richardson_extrapolated_zero_noise": 9.786,
+    "zne_improvement_over_raw_1x": 0.4117
+  },
+  "wall_time_sec": 27.32
+}

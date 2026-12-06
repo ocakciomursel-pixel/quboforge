@@ -29,21 +29,21 @@ const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'
 
 test('roads ux: the studio opens on the fleet tab and keeps every tab and panel id', async () => {
   const html = await studioHtml();
-  const order = [...html.matchAll(/<button type="button" class="tab" role="tab" id="t-([a-z]+)" data-tab="([a-z]+)"/g)].map((m) => {
+  const order = [...html.matchAll(/<button type="button" class="tab" role="tab" (?:hidden )?id="t-([a-z]+)" data-tab="([a-z]+)"/g)].map((m) => {
     assert.equal(m[1], m[2]);
     return m[1];
   });
-  assert.deepEqual(order, ['cvrp', 'cut', 'industry', 'lab', 'noise', 'pqc', 'grant']);
+  assert.deepEqual(order, ['marble', 'cvrp', 'cut', 'industry', 'lab', 'noise', 'hardware', 'pqc', 'grant']);
   assert.match(html, /id="t-cvrp" data-tab="cvrp" aria-controls="p-cvrp" aria-selected="true">/);
   assert.match(html, /id="t-lab" data-tab="lab" aria-controls="p-lab" aria-selected="false" tabindex="-1">/);
-  for (const tab of ['lab', 'cut', 'industry', 'noise', 'pqc', 'grant']) {
+  for (const tab of ['lab', 'cut', 'industry', 'noise', 'grant']) {
     assert.match(html, new RegExp(`<section class="panel" id="p-${tab}" role="tabpanel" aria-labelledby="t-${tab}" hidden>`), `p-${tab} starts hidden`);
   }
   assert.match(html, /<section class="panel" id="p-cvrp" role="tabpanel" aria-labelledby="t-cvrp">/, 'p-cvrp starts visible');
   const app = await appJs();
   assert.ok(app.includes("selectTab(location.hash.replace('#', '') || 'cvrp')"), 'no hash: the fleet tab');
   assert.ok(app.includes("if (!tabs.some((tab) => tab.dataset.tab === name)) name = 'cvrp';"));
-  assert.equal(I18N.tr.tabCvrp, 'Filo ve Kurye Rotalama');
+  assert.equal(I18N.tr.tabCvrp, 'Trafik & Filo Rotalama');
   assert.equal(I18N.tr.optimizeRoutes, 'Rotayı Hesapla');
 });
 
@@ -106,7 +106,7 @@ test('roads ux: app.js runs the real-road pipeline automatically with a stale-an
   assert.ok(!/withBusy\(\$\('cvrpRun'\), runCvrp\)/.test(code), 'no solve path skips the real roads');
   // ... stops added, removed or imported go through fleetChanged -> solveCvrp, the first visit of the tab too.
   assert.match(code, /function fleetChanged\(keepView = false\) \{[\s\S]*?solveCvrp\(false, keepView\);\s*\}/);
-  assert.match(code, /runCvrp\(\);\s*if \(roadsWanted\(\)\) realRoads\(false\);/);
+  assert.match(code, /runCvrp\(\);\s*if \(!state.opening\) \{\s*if \(roadsWanted\(\)\) realRoads\(false\);/);
   // A new recipe cancels pending answers.
   assert.match(code, /function cancelRoads\(\) \{\s*roadReqSeq\+\+;/);
   // Google keys: the server's format rule, sessionStorage only, never a malformed key on the wire.

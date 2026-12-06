@@ -4,6 +4,7 @@
 'use strict';
 var __factories = {};
 var __cache = {};
+globalThis.QUBOFORGE_HERON = {"timestamp_utc":"2026-12-06T02:18:56.535512+00:00","backend":"ibm_kingston","backend_qubits":156,"instance_name":"o2io-quboforge","job_id":"dcacc306hquc73a7a3ag","shots_per_circuit":4096,"quantum_seconds_used":null,"circuit_stats":[{"name":"qf_16q_3reg_qaoa_p1","logical_qubits":16,"isa_depth":221,"two_qubit_cz_gates":100,"total_ops":{"sx":202,"rz":131,"cz":100,"measure":16,"x":1,"barrier":1}},{"name":"qf_16q_3reg_qaoa_p2","logical_qubits":16,"isa_depth":406,"two_qubit_cz_gates":199,"total_ops":{"sx":396,"rz":249,"cz":199,"measure":16,"x":4,"barrier":1}},{"name":"qf_20q_weighted_qaoa_p1","logical_qubits":20,"isa_depth":289,"two_qubit_cz_gates":122,"total_ops":{"sx":249,"rz":134,"cz":122,"measure":20,"x":6,"barrier":1}},{"name":"qf_20q_weighted_qaoa_p2","logical_qubits":20,"isa_depth":477,"two_qubit_cz_gates":206,"total_ops":{"sx":429,"rz":278,"cz":206,"measure":20,"x":7,"barrier":1}},{"name":"quboforge_bell_qrng_16q","logical_qubits":16,"isa_depth":7,"two_qubit_cz_gates":8,"total_ops":{"rz":40,"sx":24,"measure":16,"cz":8,"barrier":1}}],"problem_A_16q_3regular":{"exact_optimum":22,"random_expectation":12,"ideal_sim_p1":16.581304,"ideal_sim_p2":18.686669,"angles_p1":{"gammas":[0.65],"betas":[0.4167]},"angles_p2":{"gammas":[0.4225,0.7475],"betas":[0.5209,0.2709]},"qpu_p1":{"shots":4096,"unique_bitstrings":3285,"raw_qpu_mean_cut":15.7456,"raw_qpu_approx_ratio":0.7157,"gain_over_random_pct":31.21,"raw_qpu_best_cut":22,"raw_qpu_best_ratio":1,"raw_qpu_best_bitstring":"0101001010101101","exact_optimum_raw_hits":134,"hybrid_refined_best_cut":22,"hybrid_refined_ratio":1,"hybrid_refined_bitstring":"1010101101010100","hybrid_top10_exact_hits":10},"qpu_p2":{"shots":4096,"unique_bitstrings":3048,"raw_qpu_mean_cut":15.9575,"raw_qpu_approx_ratio":0.7253,"gain_over_random_pct":32.98,"raw_qpu_best_cut":22,"raw_qpu_best_ratio":1,"raw_qpu_best_bitstring":"0101101010100101","exact_optimum_raw_hits":148,"hybrid_refined_best_cut":22,"hybrid_refined_ratio":1,"hybrid_refined_bitstring":"0101101010100101","hybrid_top10_exact_hits":10}},"problem_B_20q_weighted_heavyhex":{"exact_optimum":26.3,"random_expectation":13.15,"angles_p1":{"gammas":[0.5422],"betas":[0.39]},"angles_p2":{"gammas":[0.3673,0.6821],"betas":[0.48,0.25]},"qpu_p1":{"shots":4096,"unique_bitstrings":3986,"raw_qpu_mean_cut":17.2417,"raw_qpu_approx_ratio":0.6556,"gain_over_random_pct":31.12,"raw_qpu_best_cut":26.3,"raw_qpu_best_ratio":1,"raw_qpu_best_bitstring":"01010101010101010101","exact_optimum_raw_hits":3,"hybrid_refined_best_cut":26.3,"hybrid_refined_ratio":1,"hybrid_refined_bitstring":"01010101010101010101","hybrid_top10_exact_hits":4},"qpu_p2":{"shots":4096,"unique_bitstrings":3921,"raw_qpu_mean_cut":17.5709,"raw_qpu_approx_ratio":0.6681,"gain_over_random_pct":33.62,"raw_qpu_best_cut":26.3,"raw_qpu_best_ratio":1,"raw_qpu_best_bitstring":"01010101010101010101","exact_optimum_raw_hits":6,"hybrid_refined_best_cut":26.3,"hybrid_refined_ratio":1,"hybrid_refined_bitstring":"01010101010101010101","hybrid_top10_exact_hits":3}},"bell_qrng_16q":{"shots":4096,"bell_pair_fidelities_8pairs":[0.9836,0.9644,0.9785,0.9873,0.9602,0.9753,0.9888,0.9795],"mean_bell_fidelity":0.9772,"max_bell_fidelity":0.9888,"mean_shannon_entropy_per_bit":0.99923,"min_shannon_entropy_per_bit":0.99752},"wall_time_sec":26.32,"utilityScaleAndZne":{"timestamp_utc":"2026-12-06T06:14:44.052057+00:00","instance_name":"o2io-quboforge","jobs":{"ibm_fez_job_id":"dcafqkq47qes73bl10ug","ibm_marrakesh_job_id":"dcafql4aia7s73er9pvg"},"utility_scale_40q":{"qubits":40,"state_space":"2^40 = 1.0995e12","edges":50,"random_expectation":27.295,"classical_ref_best":52.68,"ibm_fez":{"shots":2048,"raw_qpu_mean_cut":32.0707,"gain_over_random_pct":17.5,"raw_qpu_best_cut":46.5,"hybrid_refined_best_cut":52.58,"ratio_vs_classical_ref":0.9981},"ibm_marrakesh":{"shots":2048,"raw_qpu_mean_cut":30.6056,"gain_over_random_pct":12.13,"raw_qpu_best_cut":44.95,"hybrid_refined_best_cut":52.68,"ratio_vs_classical_ref":1}},"utility_scale_60q":{"qubits":60,"state_space":"2^60 = 1.1529e18","edges":75,"random_expectation":42.42,"classical_ref_best":83.07,"ibm_fez":{"shots":2048,"raw_qpu_mean_cut":44.6633,"gain_over_random_pct":5.29,"raw_qpu_best_cut":63.03,"hybrid_refined_best_cut":83.07,"ratio_vs_classical_ref":1},"ibm_marrakesh":{"shots":2048,"raw_qpu_mean_cut":43.7637,"gain_over_random_pct":3.17,"raw_qpu_best_cut":60.13,"hybrid_refined_best_cut":78.62,"ratio_vs_classical_ref":0.9464}},"real_hardware_zne_12q_ibm_fez":{"qubits":12,"edges":15,"random_expectation":7.5,"classical_ref_best":13,"scale_1x":9.7515,"scale_3x":9.3252,"scale_5x":8.4224,"zne_linear_extrapolated_zero_noise":10.1632,"zne_richardson_extrapolated_zero_noise":9.786,"zne_improvement_over_raw_1x":0.4117},"wall_time_sec":27.32}};
 function __require(id) {
   if (__cache[id]) return __cache[id];
   var factory = __factories[id];
@@ -3279,6 +3280,69 @@ __exports.CUTTING_PRESETS = CUTTING_PRESETS;
 __exports.CUTTING_PRESET_ORDER = CUTTING_PRESET_ORDER;
 };
 
+// ---- src/compilers/delivery_windows.mjs
+__factories["src/compilers/delivery_windows.mjs"] = function (__exports, __require) {
+// SPDX-License-Identifier: Apache-2.0
+function clockMinutes(value, fallback = null) {
+  if (value === null || value === undefined || value === '') return fallback;
+  if (typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < 1440) return value;
+  const s = String(value).trim().replace(',', '.');
+  if (s === '0') return 0;
+  if (/^\d{1,2}:\d{2}$/.test(s)) {
+    const [h, m] = s.split(':').map(Number);
+    if (h < 24 && m < 60) return h * 60 + m;
+  }
+  // Excel time cells are serial fractions of one day.
+  if (/^0?\.\d+$/.test(s) && Number(s) < 1) return Math.min(1439, Math.round(Number(s) * 1440));
+  throw new Error(`Teslimat saati geçersiz: ${s}; SS:DD kullanın.`);
+}
+function deliveryFields(c) {
+  const windowStart = clockMinutes(c.windowStart);
+  const windowEnd = clockMinutes(c.windowEnd);
+  const serviceMin = Number(c.serviceMin ?? 0);
+  if (!Number.isFinite(serviceMin) || serviceMin < 0 || serviceMin > 480) throw new Error('Servis süresi 0–480 dk olmalı.');
+  if (windowStart !== null && windowEnd !== null && windowStart > windowEnd) throw new Error('Teslimat penceresi aynı gün içinde olmalı; bitiş başlangıçtan önce olamaz.');
+  return { windowStart, windowEnd, serviceMin };
+}
+function scheduleRoute(inst, route) {
+  let clock = inst.departureMin, previous = 0, waitingMin = 0, serviceMin = 0, lateMin = 0;
+  const stops = [];
+  for (const i of route) {
+    const c = inst.customers[i];
+    clock += inst.duration[previous * inst.m + i + 1];
+    const arrivalMin = clock, waitMin = Math.max(0, (c.windowStart ?? 0) - clock);
+    clock += waitMin;
+    const late = Math.max(0, clock - (c.windowEnd ?? Infinity));
+    stops.push({ index: i, arrivalMin, startMin: clock, waitMin, lateMin: late, serviceMin: c.serviceMin ?? 0 });
+    waitingMin += waitMin; lateMin += late; serviceMin += c.serviceMin ?? 0;
+    clock += c.serviceMin ?? 0;
+    previous = i + 1;
+  }
+  if (route.length) clock += inst.duration[previous * inst.m];
+  return { stops, waitingMin, serviceMin, lateMin, returnMin: clock, elapsedMin: clock - inst.departureMin };
+}
+function improveWindows(inst, route) {
+  const rank = r => { const s = scheduleRoute(inst, r); return s.lateMin * 1e8 + s.elapsedMin; };
+  const early = route.slice().sort((a, b) => (inst.customers[a].windowEnd ?? Infinity) - (inst.customers[b].windowEnd ?? Infinity));
+  let best = rank(early) < rank(route) ? early : route.slice();
+  // Bounded relocation descent; also reduces waiting at early-window customers.
+  for (let pass = 0; pass < 8; pass++) {
+    let changed = false, score = rank(best);
+    for (let a = 0; a < best.length; a++) for (let b = 0; b < best.length; b++) {
+      const r = best.slice(), [item] = r.splice(a, 1); r.splice(b, 0, item);
+      const v = rank(r);
+      if (v + 1e-7 < score) { best = r; score = v; changed = true; }
+    }
+    if (!changed) break;
+  }
+  return best;
+}
+__exports.clockMinutes = clockMinutes;
+__exports.deliveryFields = deliveryFields;
+__exports.scheduleRoute = scheduleRoute;
+__exports.improveWindows = improveWindows;
+};
+
 // ---- src/compilers/cvrp_presets.mjs
 __factories["src/compilers/cvrp_presets.mjs"] = function (__exports, __require) {
 // SPDX-License-Identifier: Apache-2.0
@@ -3286,7 +3350,7 @@ __factories["src/compilers/cvrp_presets.mjs"] = function (__exports, __require) 
 //
 // Coordinates are approximate centroids of the named industrial zones and
 // districts (WGS84, decimal degrees), good enough for routing at city scale; a
-// stop can always be re-geocoded through POST /api/geocode. Demands are pallets.
+// stop can always be re-geocoded through POST /api/geocode. Demands are illustrative kilogram loads, not measured customer orders.
 //
 // roadTable: an embedded road distance (km) and duration (min) matrix for the
 // depot + stops, measured once with OSRM or Google and written into this file by
@@ -3302,7 +3366,7 @@ const CVRP_PRESETS = {
     region: 'marmara',
     vehicles: 4,
     capacity: 60,
-    unit: 'palet',
+    unit: 'kg',
     depot: { label: 'Tuzla OSB Merkez Depo', lat: 40.8846, lng: 29.3726 },
     stops: [
       { label: 'Gebze OSB', lat: 40.818, lng: 29.462, demand: 18 },
@@ -3332,7 +3396,7 @@ const CVRP_PRESETS = {
     region: 'ic-anadolu',
     vehicles: 3,
     capacity: 50,
-    unit: 'palet',
+    unit: 'kg',
     depot: { label: 'OSTİM OSB Depo', lat: 39.97, lng: 32.745 },
     stops: [
       { label: 'İvedik OSB', lat: 39.993, lng: 32.76, demand: 16 },
@@ -3358,7 +3422,7 @@ const CVRP_PRESETS = {
     region: 'ege',
     vehicles: 3,
     capacity: 55,
-    unit: 'palet',
+    unit: 'kg',
     depot: { label: 'Kemalpaşa OSB Depo', lat: 38.452, lng: 27.356 },
     stops: [
       { label: 'Aliağa', lat: 38.8, lng: 26.97, demand: 18 },
@@ -3683,6 +3747,7 @@ __exports.departureTimeFor = departureTimeFor;
 
 // ---- src/compilers/cvrp.mjs
 __factories["src/compilers/cvrp.mjs"] = function (__exports, __require) {
+const { clockMinutes, deliveryFields, scheduleRoute, improveWindows } = __require("src/compilers/delivery_windows.mjs");
 // SPDX-License-Identifier: Apache-2.0
 // Capacitated vehicle routing compiler (cluster-first, route-second).
 //
@@ -3757,6 +3822,14 @@ const TR_ROAD_FACTOR = 1.28;
 
 /** Average speed (km/h) used to estimate durations when no duration matrix is given. */
 const ESTIMATE_SPEED_KMH = 40;
+
+// Frozen opening recipe: coordinate-based distance estimate + documented midday model.
+// Both plans use identical demand, capacities, traffic and monetary assumptions.
+const INDUSTRIAL_ROUTING_DEFAULTS = {
+  preset: 'istanbul_osb', optimizeBy: 'cost', trafficProfile: 'midday', trafficFuel: true,
+  fuelCostPerKm: 6.6, driverCostPerMin: 9, seed: 1,
+  sb: { steps: 400, nTrajectories: 24 },
+};
 
 /** Great-circle distance in km between two { lat, lng } points (haversine formula). */
 function haversineKm(a, b) {
@@ -3834,6 +3907,7 @@ function normaliseInstance(input, options = {}) {
     const out = { id: c && present(c.id) ? c.id : i + 1, ...readPoint(c, `customer ${i + 1}`), demand: Number(c.demand) };
     if (present(c.label)) out.label = String(c.label);
     if (present(c.address)) out.address = String(c.address);
+    Object.assign(out, deliveryFields(c));
     return out;
   });
   const vehicles = Math.floor(Number(input.vehicles));
@@ -3912,11 +3986,16 @@ function normaliseInstance(input, options = {}) {
     trafficSource = 'corridor-model';
   }
 
+  const trafficFuel = Boolean(opt.trafficFuel ?? input.trafficFuel);
+  const fuelKm = Float64Array.from(dist, (km, k) => km * (trafficFuel && freeFlow[k] > 0 ? 1 + Math.max(-.2, Math.min(2, traffic[k] / freeFlow[k] - 1)) * .12 : 1));
+  const departureClock = input.departureClock || TRAFFIC_PROFILES[trafficProfile].clock || '08:00';
+  const departureMin = clockMinutes(departureClock);
+  const hasWindows = customers.some(c => c.windowStart !== null || c.windowEnd !== null || c.serviceMin > 0);
   let weight = dist;
   if (optimizeBy === 'duration') weight = traffic;
   else if (optimizeBy === 'cost') {
     weight = new Float64Array(m * m);
-    for (let k = 0; k < m * m; k++) weight[k] = dist[k] * fuelCostPerKm + traffic[k] * driverCostPerMin;
+    for (let k = 0; k < m * m; k++) weight[k] = fuelKm[k] * fuelCostPerKm + traffic[k] * driverCostPerMin;
   }
   const wSym = weight === dist ? symmetric : isSymmetric(weight, m);
   return {
@@ -3943,6 +4022,7 @@ function normaliseInstance(input, options = {}) {
     driverCostPerMin,
     weight,
     weightSymmetric: wSym,
+    trafficFuel, fuelKm, departureClock, departureMin, hasWindows,
   };
 }
 
@@ -4003,6 +4083,7 @@ function routeLegs(inst, route) {
       const free = inst.freeFlow ? inst.freeFlow[at] : leg.min;
       leg.freeMin = free;
       leg.delayMin = leg.min - free;
+      leg.fuelKm = inst.fuelKm?.[at] ?? leg.km;
       leg.congestion = free > 0 ? congestionLevel(leg.min / free) : 'free';
     }
     legs.push(leg);
@@ -4023,7 +4104,10 @@ function summarise(inst, routes, method, extra = {}) {
       out.durationMin = routeDuration(inst, r);
       out.freeFlowMin = routeFreeFlowDuration(inst, r);
       out.trafficDelayMin = out.durationMin - out.freeFlowMin;
-      out.estimatedCostTl = costOf(inst, out.distance, out.durationMin);
+out.fuelKm = sumOver(inst.fuelKm || inst.dist, inst.m, r);
+      out.schedule = scheduleRoute(inst, r);
+      out.elapsedMin = out.schedule.elapsedMin;
+      out.estimatedCostTl = costOf(inst, out.fuelKm, out.elapsedMin);
     }
     if (inst.geo || inst.duration || inst.metric === 'matrix') out.legs = routeLegs(inst, r);
     return out;
@@ -4040,10 +4124,14 @@ function summarise(inst, routes, method, extra = {}) {
     plan.durationMin = details.reduce((a, r) => a + r.durationMin, 0);
     plan.freeFlowMin = details.reduce((a, r) => a + r.freeFlowMin, 0);
     plan.trafficDelayMin = plan.durationMin - plan.freeFlowMin;
-    plan.estimatedCostTl = costOf(inst, plan.distance, plan.durationMin);
+    plan.fuelKm = details.reduce((a, r) => a + r.fuelKm, 0);
+    plan.elapsedMin = details.reduce((a, r) => a + r.elapsedMin, 0);
+    plan.waitingMin = details.reduce((a, r) => a + r.schedule.waitingMin, 0);
+    plan.lateMin = details.reduce((a, r) => a + r.schedule.lateMin, 0);
+    plan.estimatedCostTl = details.reduce((a, r) => a + r.estimatedCostTl, 0);
     plan.congestedLegs = details.reduce((a, r) => a + r.legs.filter((l) => l.congestion === 'heavy').length, 0);
   }
-  plan.objectiveValue = kept.reduce((a, r) => a + routeCost(inst, r), 0);
+  plan.objectiveValue = inst.optimizeBy === 'cost' ? plan.estimatedCostTl : inst.optimizeBy === 'duration' && inst.hasWindows ? plan.elapsedMin : kept.reduce((a, r) => a + routeCost(inst, r), 0);
   return plan;
 }
 
@@ -4341,7 +4429,8 @@ function validateCvrp(input, solution) {
   const inst = input.dist ? input : normaliseInstance(input);
   const errors = [];
   const visits = new Int32Array(inst.n);
-  let capacityViolations = 0;
+  let capacityViolations = 0, windowViolations = 0;
+  if (solution.routes.length > inst.vehicles) errors.push('Requested fleet size exceeded');
   for (const r of solution.routes) {
     let load = 0;
     for (const i of r.indices) {
@@ -4356,6 +4445,7 @@ function validateCvrp(input, solution) {
       capacityViolations++;
       errors.push(`route load ${load} exceeds capacity ${inst.capacity}`);
     }
+    if (inst.hasWindows && scheduleRoute(inst, r.indices).lateMin > 1e-6) { windowViolations++; errors.push('Teslimat zaman penceresi aşıldı'); }
     if (Math.abs(routeLength(inst, r.indices) - r.distance) > 1e-6) errors.push('route distance mismatch');
   }
   let missing = 0;
@@ -4366,7 +4456,7 @@ function validateCvrp(input, solution) {
   }
   if (missing) errors.push(`${missing} customer(s) not visited`);
   if (repeated) errors.push(`${repeated} customer(s) visited more than once`);
-  return { ok: errors.length === 0, errors: errors.slice(0, 20), missing, repeated, capacityViolations };
+  return { ok: errors.length === 0, errors: errors.slice(0, 20), missing, repeated, capacityViolations, windowViolations };
 }
 
 // ------------------------------------------------------------------- pipeline
@@ -4419,8 +4509,10 @@ function solveCvrp(input, options = {}) {
   }
   let best = null;
   const consider = (routes, decoded, energy, origin) => {
-    const value = routes.reduce((a, r) => a + routeCost(inst, r), 0);
-    const rank = decoded.extraVehicles * 1e9 + value;
+if (inst.hasWindows) routes = routes.map(r => improveWindows(inst, r));
+    const evaluated = summarise(inst, routes, 'candidate');
+    const value = evaluated.objectiveValue;
+    const rank = decoded.extraVehicles * 1e12 + (evaluated.lateMin || 0) * 1e8 + value;
     if (!best || rank < best.rank) best = { rank, routes, decoded, energy, origin };
   };
   for (const spins of candidates) {
@@ -4467,7 +4559,8 @@ function solveCvrp(input, options = {}) {
       optimizeBy: inst.optimizeBy,
       trafficProfile: inst.trafficProfile,
       trafficSource: inst.trafficSource,
-      departureClock: TRAFFIC_PROFILES[inst.trafficProfile].clock,
+      departureClock: input.departureClock || TRAFFIC_PROFILES[inst.trafficProfile].clock,
+      trafficFuel: inst.trafficFuel, hasWindows: inst.hasWindows,
       fuelCostPerKm: inst.fuelCostPerKm,
       driverCostPerMin: inst.driverCostPerMin,
     },
@@ -4515,7 +4608,7 @@ function solveCvrp(input, options = {}) {
  */
 function cvrpSavings(result, { litersPer100Km = 12, fuelPriceTry = 0, workingDaysPerYear = 300, usdTry = 1 } = {}) {
   const kmPerDay = result.baseline.distance - result.optimized.distance;
-  const litersPerDay = (kmPerDay * litersPer100Km) / 100;
+  const litersPerDay = ((result.baseline.fuelKm ?? result.baseline.distance) - (result.optimized.fuelKm ?? result.optimized.distance)) * litersPer100Km / 100;
   const yearlyKm = kmPerDay * workingDaysPerYear;
   const yearlyLiters = litersPerDay * workingDaysPerYear;
   const yearlyTry = yearlyLiters * fuelPriceTry;
@@ -4717,7 +4810,13 @@ function dispatchRows(result, { plan = 'optimized' } = {}) {
         legKm: leg.km ?? null,
         cumKm: legs.length ? cumKm : null,
         legMin: leg.min ?? null,
-        cumMin: leg.min !== undefined ? cumMin : null,
+cumMin: leg.min !== undefined ? cumMin : null,
+        arrivalMin: route.schedule?.stops[k]?.arrivalMin ?? null,
+        startMin: route.schedule?.stops[k]?.startMin ?? null,
+        waitMin: route.schedule?.stops[k]?.waitMin ?? 0,
+        lateMin: route.schedule?.stops[k]?.lateMin ?? 0,
+        serviceMin: c.serviceMin ?? 0,
+        windowStart: c.windowStart, windowEnd: c.windowEnd,
       });
     });
     const back = legs[route.indices.length] || {};
@@ -4733,10 +4832,39 @@ function dispatchRows(result, { plan = 'optimized' } = {}) {
       legKm: back.km ?? null,
       cumKm: legs.length ? cumKm + (back.km ?? 0) : route.distance,
       legMin: back.min ?? null,
-      cumMin: back.min !== undefined ? cumMin + back.min : route.durationMin ?? null,
+      cumMin: route.schedule?.elapsedMin ?? (back.min !== undefined ? cumMin + back.min : route.durationMin ?? null),
+      startMin: route.schedule?.returnMin ?? null,
     });
   });
   return rows;
+}
+
+/** Plain-text sefer order, suitable for sharing without a WhatsApp API or phone number. */
+function formatDriverDispatch(result, vehicleIndex, { vehicleLabel = `Araç ${vehicleIndex + 1}` } = {}) {
+  const route = result.optimized.routes[vehicleIndex], inst = result.instance;
+  if (!Number.isInteger(vehicleIndex) || !route) throw new Error('cvrp: unknown dispatch vehicle');
+  if (result.validation && !result.validation.optimized.ok) throw new Error('cvrp: dispatch needs a feasible plan');
+  const clock = value => {
+    if (value == null || !Number.isFinite(value)) return '—';
+    const min = Math.round(value), day = Math.floor(min / 1440), wrapped = ((min % 1440) + 1440) % 1440;
+    return `${String(Math.floor(wrapped / 60)).padStart(2, '0')}:${String(wrapped % 60).padStart(2, '0')}${day ? ` (+${day} gün)` : ''}`;
+  };
+  const clean = value => String(value).replace(/[\r\n]+/g, ' ');
+  const lines = [`o2io · Sefer emri · ${clean(vehicleLabel)}`, `Depo: ${clean(inst.depot.label || 'Depo')} · Çıkış ${inst.departureClock || clock(inst.departureMin)}`];
+  for (const row of dispatchRows(result).filter(r => r.vehicle === vehicleIndex + 1)) {
+    const arrival = row.arrivalMin ?? row.startMin ?? (row.cumMin == null ? null : (inst.departureMin || 0) + row.cumMin);
+    if (row.stopId === 0) { lines.push(`Depoya dönüş: ${clock(arrival)}`); continue; }
+    lines.push(`${row.seq}. ${clean(row.label)} · ETA ${clock(arrival)} · Pencere ${clock(row.windowStart)}–${clock(row.windowEnd)} · Servis ${row.serviceMin} dk${row.waitMin ? ` · Teslimat ${clock(row.startMin)} (bekleme ${row.waitMin} dk)` : ''}${row.lateMin ? ` · Gecikme ${row.lateMin} dk` : ''}`);
+  }
+  const nf = value => Number.isFinite(value) ? new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(value) : '—';
+  lines.push(`Toplam: ${nf(route.distance)} km / ${nf(route.elapsedMin ?? route.durationMin)} dk`, 'Google Maps navigasyon:');
+  const urls = googleMapsRouteUrls(inst, route);
+  urls.forEach((url, i) => lines.push(urls.length > 1 ? `Bölüm ${i + 1}/${urls.length}: ${url}` : url));
+  return lines.join('\n');
+}
+
+function driverDispatchWhatsAppUrl(result, vehicleIndex, options) {
+  return `https://wa.me/?text=${encodeURIComponent(formatDriverDispatch(result, vehicleIndex, options))}`;
 }
 
 /**
@@ -4749,6 +4877,9 @@ function dispatchCsv(result, { plan = 'optimized', lang = 'tr' } = {}) {
   const head = tr
     ? ['Araç', 'Sıra', 'Durak No', 'Durak', 'Enlem', 'Boylam', 'Talep', 'Kümülatif Yük', 'Bacak km', 'Kümülatif km', 'Bacak dk', 'Kümülatif dk']
     : ['Vehicle', 'Seq', 'Stop No', 'Stop', 'Latitude', 'Longitude', 'Demand', 'Cumulative load', 'Leg km', 'Cumulative km', 'Leg min', 'Cumulative min'];
+  if (result.instance.hasWindows) head.push(...(tr
+    ? ['Varış (gün dk)', 'Servis başlangıcı (gün dk)', 'Bekleme dk', 'Gecikme dk', 'Servis dk', 'Pencere başlangıcı (gün dk)', 'Pencere bitişi (gün dk)']
+    : ['Arrival (day min)', 'Service start (day min)', 'Wait min', 'Late min', 'Service min', 'Window start (day min)', 'Window end (day min)']));
   const numText = (v, digits) => {
     if (v === null || v === undefined || !Number.isFinite(Number(v))) return '';
     const s = Number(v).toFixed(digits);
@@ -4774,6 +4905,7 @@ function dispatchCsv(result, { plan = 'optimized', lang = 'tr' } = {}) {
         numText(r.cumKm, 2),
         numText(r.legMin, 1),
         numText(r.cumMin, 1),
+        ...(result.instance.hasWindows ? [r.arrivalMin, r.startMin, r.waitMin, r.lateMin, r.serviceMin, r.windowStart, r.windowEnd].map(v => numText(v, 1)) : []),
       ].join(sep),
     );
   }
@@ -4800,6 +4932,7 @@ __exports.departureTimeFor = departureTimeFor;
 __exports.EARTH_RADIUS_KM = EARTH_RADIUS_KM;
 __exports.TR_ROAD_FACTOR = TR_ROAD_FACTOR;
 __exports.ESTIMATE_SPEED_KMH = ESTIMATE_SPEED_KMH;
+__exports.INDUSTRIAL_ROUTING_DEFAULTS = INDUSTRIAL_ROUTING_DEFAULTS;
 __exports.haversineKm = haversineKm;
 __exports.normaliseInstance = normaliseInstance;
 __exports.routeLength = routeLength;
@@ -4822,6 +4955,8 @@ __exports.searchGazetteer = searchGazetteer;
 __exports.googleMapsRouteUrls = googleMapsRouteUrls;
 __exports.googleMapsRouteUrl = googleMapsRouteUrl;
 __exports.dispatchRows = dispatchRows;
+__exports.formatDriverDispatch = formatDriverDispatch;
+__exports.driverDispatchWhatsAppUrl = driverDispatchWhatsAppUrl;
 __exports.dispatchCsv = dispatchCsv;
 };
 
@@ -6301,6 +6436,782 @@ __exports.solveEnergy = solveEnergy;
 __exports.ENERGY_PRESETS = ENERGY_PRESETS;
 };
 
+// ---- src/exporters/dxf.mjs
+__factories["src/exporters/dxf.mjs"] = function (__exports, __require) {
+// SPDX-License-Identifier: Apache-2.0
+// ASCII DXF (AutoCAD R12, AC1009) writer for cutting plans.
+//
+// The output is the most conservative DXF dialect: it opens in AutoCAD, LibreCAD,
+// QCAD and the nesting / CAM software used on laser, plasma and waterjet tables
+// (CypCut, Lantek, SigmaNEST, ...). Units are millimetres. Every stock sheet is
+// drawn side by side along +X with a gap, Y points up (sheet origin bottom-left).
+//
+//   Layer SHEET_BORDER  closed outline of every stock sheet        (colour 8)
+//   Layer CUT_PARTS     one closed rectangle per placed part        (colour 7)
+//   Layer LABELS        part code + size in the part, sheet title   (colour 2)
+//
+// Entities: POLYLINE (66=1, 70=1 closed) + VERTEX + SEQEND, and TEXT. No
+// LWPOLYLINE, no handles, no OBJECTS section: all of those are R13+ features.
+
+const DXF_LAYERS = ['SHEET_BORDER', 'CUT_PARTS', 'LABELS'];
+
+const LAYER_COLOURS = { SHEET_BORDER: 8, CUT_PARTS: 7, LABELS: 2 };
+
+/** Number as DXF text: fixed decimals, no exponent, no negative zero. */
+function n(v) {
+  const r = Math.round(Number(v) * 1000) / 1000;
+  return (Object.is(r, -0) ? 0 : r).toFixed(3);
+}
+
+/** DXF R12 text is single-byte; fold Turkish letters and drop anything non-printable. */
+function dxfText(text) {
+  const map = { ç: 'c', Ç: 'C', ğ: 'g', Ğ: 'G', ı: 'i', İ: 'I', ö: 'o', Ö: 'O', ş: 's', Ş: 'S', ü: 'u', Ü: 'U', â: 'a', Â: 'A', î: 'i', û: 'u' };
+  return String(text)
+    .replace(/[çÇğĞıİöÖşŞüÜâÂîû]/g, (c) => map[c])
+    .replace(/[^\x20-\x7e]/g, '')
+    .slice(0, 200);
+}
+
+function pairs(out, list) {
+  for (let k = 0; k < list.length; k += 2) out.push(String(list[k]), String(list[k + 1]));
+}
+
+function rectangle(out, layer, x, y, w, h) {
+  pairs(out, [0, 'POLYLINE', 8, layer, 66, 1, 10, n(0), 20, n(0), 30, n(0), 70, 1]);
+  for (const [vx, vy] of [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]) {
+    pairs(out, [0, 'VERTEX', 8, layer, 10, n(vx), 20, n(vy), 30, n(0)]);
+  }
+  pairs(out, [0, 'SEQEND', 8, layer]);
+}
+
+function text(out, layer, x, y, height, value, centred = true) {
+  if (centred) {
+    // 72 = 1 (centre), 73 = 2 (middle): the alignment point 11/21 is used.
+    pairs(out, [0, 'TEXT', 8, layer, 10, n(x), 20, n(y), 30, n(0), 40, n(height), 1, dxfText(value), 72, 1, 11, n(x), 21, n(y), 31, n(0), 73, 2]);
+  } else {
+    pairs(out, [0, 'TEXT', 8, layer, 10, n(x), 20, n(y), 30, n(0), 40, n(height), 1, dxfText(value)]);
+  }
+}
+
+/**
+ * Convert a cutting plan into DXF text.
+ *   plan     { sheet: { w, h }, sheets: [{ placements: [{ x, y, w, h, id, rotated }], wastePct }] }
+ *            (the `problem.sheet` + `optimized.sheets` of solveCuttingStock work directly)
+ *   options  { gap (mm between sheets), title, labels (default true) }
+ * Returns the DXF document as a string with CRLF line endings.
+ */
+function planToDxf(plan, options = {}) {
+  const sheet = plan && plan.sheet;
+  const sheets = plan && Array.isArray(plan.sheets) ? plan.sheets : null;
+  if (!sheet || !(Number(sheet.w) > 0 && Number(sheet.h) > 0) || !sheets) {
+    throw new Error('dxf: expected { sheet: { w, h }, sheets: [{ placements }] }');
+  }
+  const W = Number(sheet.w);
+  const H = Number(sheet.h);
+  const gap = Number.isFinite(Number(options.gap)) && Number(options.gap) >= 0 ? Number(options.gap) : Math.max(100, Math.round(0.08 * W));
+  const labels = options.labels !== false;
+  const titleHeight = Math.max(12, Math.round(H * 0.03));
+  const totalW = sheets.length ? sheets.length * W + (sheets.length - 1) * gap : W;
+  const layers = sheets.some(s => s.defect) ? [...DXF_LAYERS, 'DEFECT_NO_CUT'] : DXF_LAYERS;
+
+  const out = [];
+  pairs(out, [999, dxfText(`quboforge cutting plan${options.title ? `: ${options.title}` : ''} | units: mm | sheets: ${sheets.length}`)]);
+  // HEADER
+  pairs(out, [0, 'SECTION', 2, 'HEADER']);
+  pairs(out, [9, '$ACADVER', 1, 'AC1009']);
+  pairs(out, [9, '$EXTMIN', 10, n(0), 20, n(-3 * titleHeight), 30, n(0)]);
+  pairs(out, [9, '$EXTMAX', 10, n(totalW), 20, n(H), 30, n(0)]);
+  pairs(out, [9, '$LIMMIN', 10, n(0), 20, n(0)]);
+  pairs(out, [9, '$LIMMAX', 10, n(totalW), 20, n(H)]);
+  pairs(out, [0, 'ENDSEC']);
+  // TABLES: line type + layers
+  pairs(out, [0, 'SECTION', 2, 'TABLES']);
+  pairs(out, [0, 'TABLE', 2, 'LTYPE', 70, 1]);
+  pairs(out, [0, 'LTYPE', 2, 'CONTINUOUS', 70, 0, 3, 'Solid line', 72, 65, 73, 0, 40, n(0)]);
+  pairs(out, [0, 'ENDTAB']);
+  pairs(out, [0, 'TABLE', 2, 'LAYER', 70, layers.length]);
+  for (const layer of layers) pairs(out, [0, 'LAYER', 2, layer, 70, 0, 62, LAYER_COLOURS[layer] || 1, 6, 'CONTINUOUS']);
+  pairs(out, [0, 'ENDTAB']);
+  pairs(out, [0, 'ENDSEC']);
+  // ENTITIES
+  pairs(out, [0, 'SECTION', 2, 'ENTITIES']);
+  let partCount = 0;
+  sheets.forEach((s, si) => {
+    const ox = si * (W + gap);
+    rectangle(out, 'SHEET_BORDER', ox, 0, W, H);
+    if (s.defect) rectangle(out, 'DEFECT_NO_CUT', ox + s.defect.x, H - s.defect.y - s.defect.h, s.defect.w, s.defect.h);
+    if (labels) {
+      const waste = Number.isFinite(Number(s.wastePct)) ? ` | fire/waste ${Number(s.wastePct).toFixed(1)}%` : '';
+      text(out, 'LABELS', ox, -1.6 * titleHeight, titleHeight, `PLAKA/SHEET ${si + 1} | ${W} x ${H} mm${waste}`, false);
+    }
+    for (const p of s.placements || []) {
+      const x = ox + Number(p.x);
+      // Plans use a top-left origin with y pointing down; DXF y points up.
+      const y = H - Number(p.y) - Number(p.h);
+      rectangle(out, 'CUT_PARTS', x, y, Number(p.w), Number(p.h));
+      partCount++;
+      if (labels) {
+        const size = Math.min(Number(p.w), Number(p.h));
+        const h = Math.max(4, Math.min(60, size * 0.16));
+        const code = `${p.id}${p.rotated ? 'R' : ''}`;
+        if (Number(p.w) >= h * (code.length + 1) * 0.9) {
+          text(out, 'LABELS', x + Number(p.w) / 2, y + Number(p.h) / 2 + (size > 6 * h ? 0.7 * h : 0), h, code);
+          if (size > 6 * h) text(out, 'LABELS', x + Number(p.w) / 2, y + Number(p.h) / 2 - 0.9 * h, 0.7 * h, `${Number(p.w)} x ${Number(p.h)}`);
+        }
+      }
+    }
+  });
+  pairs(out, [0, 'ENDSEC']);
+  pairs(out, [999, `parts: ${partCount}`]);
+  pairs(out, [0, 'EOF']);
+  return out.join('\r\n') + '\r\n';
+}
+
+/** Small parser used by the tests and the studio self-check: returns the group-code pairs. */
+function readDxfPairs(dxf) {
+  const lines = String(dxf).split(/\r?\n/);
+  if (lines[lines.length - 1] === '') lines.pop();
+  if (lines.length % 2) throw new Error('dxf: odd number of lines');
+  const out = [];
+  for (let k = 0; k < lines.length; k += 2) {
+    const code = Number(lines[k].trim());
+    if (!Number.isInteger(code)) throw new Error(`dxf: line ${k + 1} is not a group code`);
+    out.push([code, lines[k + 1]]);
+  }
+  return out;
+}
+
+/** Entity summary of a DXF document: counts per entity type and layer. */
+function summariseDxf(dxf) {
+  const pairsList = readDxfPairs(dxf);
+  const entities = [];
+  let section = null;
+  let current = null;
+  for (let k = 0; k < pairsList.length; k++) {
+    const [code, value] = pairsList[k];
+    if (code === 0 && value === 'SECTION') {
+      section = pairsList[k + 1] && pairsList[k + 1][0] === 2 ? pairsList[k + 1][1] : null;
+      continue;
+    }
+    if (code === 0 && value === 'ENDSEC') {
+      section = null;
+      current = null;
+      continue;
+    }
+    if (section !== 'ENTITIES') continue;
+    if (code === 0) {
+      current = { type: value, layer: null, points: [] };
+      entities.push(current);
+    } else if (current && code === 8) current.layer = value;
+    else if (current && code === 1) current.text = value;
+  }
+  const count = (type, layer) => entities.filter((e) => e.type === type && (!layer || e.layer === layer)).length;
+  return {
+    entities,
+    polylines: count('POLYLINE'),
+    vertices: count('VERTEX'),
+    texts: count('TEXT'),
+    parts: count('POLYLINE', 'CUT_PARTS'),
+    sheets: count('POLYLINE', 'SHEET_BORDER'),
+    labels: count('TEXT', 'LABELS'),
+  };
+}
+__exports.DXF_LAYERS = DXF_LAYERS;
+__exports.dxfText = dxfText;
+__exports.planToDxf = planToDxf;
+__exports.readDxfPairs = readDxfPairs;
+__exports.summariseDxf = summariseDxf;
+};
+
+// ---- src/exporters/csv.mjs
+__factories["src/exporters/csv.mjs"] = function (__exports, __require) {
+const { deliveryFields } = __require("src/compilers/delivery_windows.mjs");
+// SPDX-License-Identifier: Apache-2.0
+// Tolerant CSV / Excel clipboard import for the industrial studios.
+//
+// Excel copies cells as tab-separated text; Turkish Excel saves CSV with ";" and
+// decimal commas; other tools write "," and decimal points. The delimiter is
+// detected per document (tab, then ";", then ","), a header row is skipped when
+// its numeric columns are not numbers, and every rejected line is reported with
+// its line number instead of failing the whole import.
+//
+//   parsePartsText   "Parça Adı, En (mm), Boy (mm), Adet, Döndürülebilir (1/0)"
+//   parseStopsText   "Ad, Enlem, Boylam, Talep"  or  "Ad, Adres, Talep"
+
+const PART_COLUMNS_TR = ['Parça Adı', 'En (mm)', 'Boy (mm)', 'Adet', 'Döndürülebilir (1/0)'];
+const PART_COLUMNS_EN = ['Part name', 'Width (mm)', 'Height (mm)', 'Quantity', 'Rotatable (1/0)'];
+
+/** Delimiter of a text block: tab, then ";", then ",". */
+function detectDelimiter(text) {
+  const counts = { '\t': 0, ';': 0, ',': 0 };
+  let quoted = false, lines = 0;
+  const source = String(text);
+  for (let i = 0; i < source.length && lines < 20; i++) {
+    const ch = source[i];
+    if (ch === '"') { if (quoted && source[i + 1] === '"') i++; else quoted = !quoted; }
+    else if (!quoted) { if (ch in counts) counts[ch]++; if (ch === '\n') lines++; }
+  }
+  if (counts['\t']) return '\t';
+  return counts[';'] ? ';' : ',';
+}
+
+/** Split one line, honouring double quotes ("a ""b"" c"). */
+function splitLine(line, delimiter) {
+  const cells = [];
+  let cur = '';
+  let quoted = false;
+  for (let k = 0; k < line.length; k++) {
+    const ch = line[k];
+    if (quoted) {
+      if (ch === '"' && line[k + 1] === '"') {
+        cur += '"';
+        k++;
+      } else if (ch === '"') quoted = false;
+      else cur += ch;
+    } else if (ch === '"' && cur.trim() === '') {
+      quoted = true;
+      cur = '';
+    } else if (ch === delimiter) {
+      cells.push(cur.trim());
+      cur = '';
+    } else cur += ch;
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+/**
+ * Parse a number written with a decimal comma or point ("1.250,5" and "1250.5" both work).
+ * groupDots: also read "1.180" as 1180 (Turkish thousands separator); used for mm sizes,
+ * never for coordinates, when the delimiter is not ",".
+ */
+function parseNumber(raw, delimiter = ';', { groupDots = false } = {}) {
+  let s = String(raw ?? '').trim().replace(/\s|mm$/gi, '');
+  if (!s) return NaN;
+  if (groupDots && delimiter !== ',' && /^\d{1,3}(\.\d{3})+$/.test(s)) return Number(s.replace(/\./g, ''));
+  if (delimiter !== ',' && s.includes(',')) {
+    // Turkish style: "." thousands, "," decimals.
+    s = s.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+  }
+  return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? Number(s) : NaN;
+}
+
+function rowsOf(text) {
+  const source = String(text).replace(/^\uFEFF/, '');
+  const delimiter = detectDelimiter(source), rows = [];
+  let quoted = false, record = '', line = 1, startLine = 1;
+  const push = () => {
+    if (record.trim() && !/^\s*#/.test(record)) rows.push({ line: startLine, cells: splitLine(record, delimiter) });
+    record = '';
+  };
+  for (let i = 0; i < source.length; i++) {
+    const ch = source[i];
+    if (ch === '"') {
+      record += ch;
+      if (quoted && source[i + 1] === '"') record += source[++i];
+      else quoted = !quoted;
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && source[i + 1] === '\n') i++;
+      if (quoted) record += '\n'; else push();
+      line++; if (!quoted) startLine = line;
+    } else record += ch;
+  }
+  push();
+  return { delimiter, rows };
+}
+
+const YES = new Set(['1', 'e', 'evet', 'y', 'yes', 'true', 'x', 'var', 'döner', 'doner']);
+const NO = new Set(['0', 'h', 'hayir', 'hayır', 'n', 'no', 'false', 'yok', '-']);
+
+/**
+ * Parse an order list into cutting-stock parts.
+ * Returns { parts: [{ id, label, w, h, qty, rotate }], errors: [{ line, message }], delimiter }.
+ * Ids are P1, P2, ... in input order (labels keep the original names).
+ */
+function parsePartsText(text, { maxRows = 200 } = {}) {
+  const { delimiter, rows } = rowsOf(text);
+  const parts = [];
+  const errors = [];
+  rows.forEach((row, index) => {
+    const c = row.cells;
+    const w = parseNumber(c[1], delimiter, { groupDots: true });
+    const h = parseNumber(c[2], delimiter, { groupDots: true });
+    if (index === 0 && !Number.isFinite(w) && !Number.isFinite(h)) return; // header
+    if (parts.length >= maxRows) {
+      errors.push({ line: row.line, message: `more than ${maxRows} rows` });
+      return;
+    }
+    const qtyRaw = c[3] === undefined || c[3] === '' ? 1 : parseNumber(c[3], delimiter);
+    const rotRaw = String(c[4] ?? '').trim().toLocaleLowerCase('tr');
+    if (!c[0]) errors.push({ line: row.line, message: 'missing part name' });
+    else if (!(w > 0) || !(h > 0)) errors.push({ line: row.line, message: 'width and height must be positive numbers' });
+    else if (!(Number.isInteger(qtyRaw) && qtyRaw >= 1)) errors.push({ line: row.line, message: 'quantity must be a positive integer' });
+    else if (rotRaw && !YES.has(rotRaw) && !NO.has(rotRaw)) errors.push({ line: row.line, message: 'rotatable must be 1 or 0' });
+    else parts.push({ id: `P${parts.length + 1}`, label: c[0].slice(0, 60), w, h, qty: qtyRaw, rotate: rotRaw ? YES.has(rotRaw) : true });
+  });
+  return { parts, errors, delimiter };
+}
+
+/** Parts as CSV text (";" + decimal comma for Turkish Excel, "," for English). */
+function partsToCsv(parts, { lang = 'tr' } = {}) {
+  const tr = lang === 'tr';
+  const sep = tr ? ';' : ',';
+  const cell = (v) => {
+    const s = String(v ?? '');
+    return /["\n\r;,]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const num = (v) => (tr ? String(v).replace('.', ',') : String(v));
+  const lines = [(tr ? PART_COLUMNS_TR : PART_COLUMNS_EN).map(cell).join(sep)];
+  for (const p of parts) {
+    const name = tr ? p.label : p.labelEn || p.label;
+    lines.push([cell(name), num(p.w), num(p.h), p.qty, p.rotate === false ? 0 : 1].join(sep));
+  }
+  return lines.join('\r\n') + '\r\n';
+}
+
+/**
+ * Parse a stop list. Each row is either
+ *   name, latitude, longitude, demand      (coordinates in decimal degrees)
+ *   name, address, demand                  (address to be geocoded)
+ * Returns { stops: [{ label, lat?, lng?, address?, demand }], errors, delimiter }.
+ */
+function parseStopsText(text, { maxRows = 39, defaultDemand = 5 } = {}) {
+  const { delimiter, rows } = rowsOf(text);
+  const stops = [];
+  const errors = [];
+  rows.forEach((row, index) => {
+    const c = row.cells;
+    if (!c[0]) {
+      errors.push({ line: row.line, message: 'missing stop name' });
+      return;
+    }
+    const lat = parseNumber(c[1], delimiter);
+    const lng = parseNumber(c[2], delimiter);
+    const isCoord = c.length >= 3 && Number.isFinite(lat) && Number.isFinite(lng);
+    if (index === 0 && !isCoord && c.length >= 2 && /^(ad|isim|name|durak|stop|nokta)\b/i.test(c[0])) return; // header
+    if (stops.length >= maxRows) {
+      errors.push({ line: row.line, message: `more than ${maxRows} stops` });
+      return;
+    }
+    if (isCoord) {
+      if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) {
+        errors.push({ line: row.line, message: 'latitude/longitude out of range' });
+        return;
+      }
+      const demand = c[3] === undefined || c[3] === '' ? defaultDemand : parseNumber(c[3], delimiter);
+      if (!(demand >= 0)) {
+        errors.push({ line: row.line, message: 'demand must be a non-negative number' });
+        return;
+      }
+      const fields = { windowStart: c[4] || '', windowEnd: c[5] || '', serviceMin: c[6] ? parseNumber(c[6], delimiter) : 0 };
+      try {
+        const checked = deliveryFields(fields);
+        for (const key of ['windowStart', 'windowEnd']) {
+          const n = checked[key];
+          fields[key] = n === null ? '' : `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+        }
+      } catch (err) { errors.push({ line: row.line, message: err.message }); return; }
+      stops.push({ label: c[0].slice(0, 80), lat, lng, demand, ...(c.slice(4).some(v => v !== '') ? fields : {}) });
+      return;
+    }
+    // name, address..., demand  (an address may itself contain the delimiter)
+    let demand = defaultDemand;
+    let addressCells = c.slice(1);
+    if (addressCells.length >= 2 && Number.isFinite(parseNumber(addressCells[addressCells.length - 1], delimiter))) {
+      demand = parseNumber(addressCells[addressCells.length - 1], delimiter);
+      addressCells = addressCells.slice(0, -1);
+    } else if (addressCells.length === 1 && Number.isFinite(parseNumber(addressCells[0], delimiter))) {
+      demand = parseNumber(addressCells[0], delimiter);
+      addressCells = [];
+    }
+    if (!(demand >= 0)) {
+      errors.push({ line: row.line, message: 'demand must be a non-negative number' });
+      return;
+    }
+    const address = addressCells.join(', ').trim() || c[0];
+    stops.push({ label: c[0].slice(0, 80), address: address.slice(0, 160), demand });
+  });
+  return { stops, errors, delimiter };
+}
+__exports.PART_COLUMNS_TR = PART_COLUMNS_TR;
+__exports.PART_COLUMNS_EN = PART_COLUMNS_EN;
+__exports.detectDelimiter = detectDelimiter;
+__exports.splitLine = splitLine;
+__exports.parseNumber = parseNumber;
+__exports.parsePartsText = parsePartsText;
+__exports.partsToCsv = partsToCsv;
+__exports.parseStopsText = parseStopsText;
+};
+
+// ---- src/exporters/spreadsheet.mjs
+__factories["src/exporters/spreadsheet.mjs"] = function (__exports, __require) {
+// SPDX-License-Identifier: Apache-2.0
+// Bounded, zero-dependency XLSX (ZIP + XML) reader. No macros or formulas execute.
+// Reads the first workbook sheet, resolves relationships, shared/inline strings,
+// sparse cells and cached formula values. Legacy binary .xls is deliberately rejected.
+const MAX = 16 * 1024 * 1024;
+const utf8 = { decode: bytes => new TextDecoder().decode(bytes) };
+function crc32(bytes) {
+  let crc = -1;
+  for (const b of bytes) { crc ^= b; for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1)); }
+  return (crc ^ -1) >>> 0;
+}
+
+// RFC1951 fallback for browsers without DecompressionStream('deflate-raw').
+function inflateRaw(data, size) {
+  const out = new Uint8Array(size);
+  let bit = 0, pos = 0;
+  const read = n => {
+    let v = 0;
+    for (let i = 0; i < n; i++, bit++) {
+      if (bit >= data.length * 8) throw new Error('Eksik DEFLATE verisi.');
+      v |= ((data[bit >> 3] >> (bit & 7)) & 1) << i;
+    }
+    return v;
+  };
+  const tree = lengths => {
+    const counts = Array(16).fill(0), next = Array(16).fill(0), map = new Map();
+    lengths.forEach(n => { if (n) counts[n]++; });
+    let code = 0;
+    for (let n = 1; n <= 15; n++) { code = (code + counts[n - 1]) << 1; next[n] = code; if (code + counts[n] > 2 ** n) throw new Error('Geçersiz Huffman ağacı.'); }
+    lengths.forEach((n, symbol) => {
+      if (!n) return;
+      let c = next[n]++, reversed = 0;
+      for (let i = 0; i < n; i++) { reversed = (reversed << 1) | (c & 1); c >>>= 1; }
+      map.set(`${n}:${reversed}`, symbol);
+    });
+    return map;
+  };
+  const decode = map => {
+    let code = 0;
+    for (let n = 1; n <= 15; n++) { code |= read(1) << (n - 1); const v = map.get(`${n}:${code}`); if (v !== undefined) return v; }
+    throw new Error('Geçersiz Huffman kodu.');
+  };
+  const lb = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+  const le = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  const db = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+  const de = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  let final;
+  do {
+    final = read(1);
+    const type = read(2);
+    if (type === 0) {
+      bit = (bit + 7) & ~7;
+      const n = read(16), inv = read(16);
+      if ((n ^ inv) !== 65535 || pos + n > size) throw new Error('Geçersiz DEFLATE boyutu.');
+      for (let i = 0; i < n; i++) out[pos++] = read(8);
+      continue;
+    }
+    if (type === 3) throw new Error('Geçersiz DEFLATE bloğu.');
+    let lit, dist;
+    if (type === 1) {
+      lit = tree(Array.from({ length: 288 }, (_, i) => i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8));
+      dist = tree(Array(32).fill(5));
+    } else {
+      const nl = read(5) + 257, nd = read(5) + 1, nc = read(4) + 4;
+      const order = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+      const cl = Array(19).fill(0);
+      for (let i = 0; i < nc; i++) cl[order[i]] = read(3);
+      const codes = tree(cl), lens = [];
+      while (lens.length < nl + nd) {
+        const v = decode(codes);
+        if (v < 16) lens.push(v);
+        else {
+          if (v === 16 && !lens.length) throw new Error('Geçersiz tekrar kodu.');
+          const count = v === 16 ? read(2) + 3 : v === 17 ? read(3) + 3 : read(7) + 11;
+          const value = v === 16 ? lens[lens.length - 1] : 0;
+          for (let i = 0; i < count; i++) lens.push(value);
+        }
+        if (lens.length > nl + nd) throw new Error('Huffman uzunluk taşması.');
+      }
+      if (!lens[256]) throw new Error('DEFLATE bitiş kodu yok.');
+      lit = tree(lens.slice(0, nl)); dist = tree(lens.slice(nl));
+    }
+    while (true) {
+      const sym = decode(lit);
+      if (sym === 256) break;
+      if (sym < 256) { if (pos >= size) throw new Error('Açılan dosya çok büyük.'); out[pos++] = sym; }
+      else {
+        if (sym > 285) throw new Error('Geçersiz uzunluk.');
+        const n = lb[sym - 257] + read(le[sym - 257]), ds = decode(dist);
+        if (ds > 29) throw new Error('Geçersiz mesafe.');
+        const d = db[ds] + read(de[ds]);
+        if (d > pos || pos + n > size) throw new Error('DEFLATE sınır ihlali.');
+        for (let i = 0; i < n; i++) { out[pos] = out[pos - d]; pos++; }
+      }
+    }
+  } while (!final);
+  if (pos !== size) throw new Error('Dosya boyutu uyuşmuyor.');
+  return out;
+}
+
+async function unzipXlsx(buffer) {
+  const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+  if (bytes.length > 8 * 1024 * 1024) throw new Error('Dosya en fazla 8 MB olabilir.');
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let end = bytes.length - 22;
+  for (; end >= Math.max(0, bytes.length - 65557); end--) if (view.getUint32(end, true) === 0x06054b50) break;
+  if (end < 0 || end + 22 > bytes.length || view.getUint32(end, true) !== 0x06054b50) throw new Error('Geçerli bir XLSX ZIP dosyası değil.');
+  if (view.getUint16(end + 4, true) || view.getUint16(end + 6, true)) throw new Error('Çok parçalı ZIP desteklenmiyor.');
+  const count = view.getUint16(end + 10, true);
+  let at = view.getUint32(end + 16, true), total = 0;
+  if (count > 2048) throw new Error('Çok fazla ZIP girdisi.');
+  const files = new Map();
+  for (let i = 0; i < count; i++) {
+    if (at + 46 > bytes.length || view.getUint32(at, true) !== 0x02014b50) throw new Error('ZIP dizini bozuk.');
+    const flags = view.getUint16(at + 8, true), method = view.getUint16(at + 10, true);
+    const crc = view.getUint32(at + 16, true), compressed = view.getUint32(at + 20, true), size = view.getUint32(at + 24, true);
+    const nameLen = view.getUint16(at + 28, true), extra = view.getUint16(at + 30, true), comment = view.getUint16(at + 32, true), offset = view.getUint32(at + 42, true);
+    total += size;
+    if (flags & 1 || ![0, 8].includes(method) || total > MAX) throw new Error('Şifreli, desteklenmeyen veya çok büyük XLSX.');
+    const name = utf8.decode(bytes.subarray(at + 46, at + 46 + nameLen));
+    at += 46 + nameLen + extra + comment;
+    if (name.includes('..') || name.startsWith('/') || files.has(name)) throw new Error('Geçersiz ZIP yolu.');
+    if (offset + 30 > bytes.length || view.getUint32(offset, true) !== 0x04034b50) throw new Error('ZIP başlığı bozuk.');
+    const start = offset + 30 + view.getUint16(offset + 26, true) + view.getUint16(offset + 28, true);
+    if (start + compressed > bytes.length) throw new Error('Eksik ZIP verisi.');
+    const packed = bytes.subarray(start, start + compressed);
+    let data;
+    if (method === 0) data = packed;
+    else {
+      // Bounded fallback also provides consistent support on older factory browsers.
+      data = inflateRaw(packed, size);
+    }
+    if (data.length !== size || crc32(data) !== crc) throw new Error('XLSX bütünlük kontrolü başarısız.');
+    files.set(name, utf8.decode(data));
+  }
+  return files;
+}
+const unxml = s => String(s).replace(/&#x([0-9a-f]+);|&#(\d+);|&(amp|lt|gt|quot|apos);/gi, (_, hex, dec, named) => hex || dec ? String.fromCodePoint(parseInt(hex || dec, hex ? 16 : 10)) : ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" })[named.toLowerCase()]);
+const attr = (s, key) => unxml(new RegExp(`\\b${key}=["']([^"']*)["']`).exec(s)?.[1] ?? '');
+const textRuns = s => [...s.matchAll(/<(?:\w+:)?t\b[^>]*>([\s\S]*?)<\/(?:\w+:)?t>/g)].map(m => unxml(m[1])).join('');
+async function xlsxRows(buffer) {
+  const files = await unzipXlsx(buffer);
+  const workbook = files.get('xl/workbook.xml') || '';
+  const sheetTag = /<(?:\w+:)?sheet\b[^>]*\br:id=["'][^"']+["'][^>]*\/?\s*>/.exec(workbook)?.[0];
+  const id = sheetTag && attr(sheetTag, 'r:id');
+  const rels = files.get('xl/_rels/workbook.xml.rels') || '';
+  const relation = [...rels.matchAll(/<(?:\w+:)?Relationship\b[^>]*>/g)].find(m => attr(m[0], 'Id') === id)?.[0];
+  const target = relation && attr(relation, 'Target');
+  if (!target || /TargetMode=["']External/.test(relation)) throw new Error('İlk çalışma sayfası bulunamadı.');
+  const path = target.startsWith('/') ? target.slice(1) : `xl/${target}`;
+  const xml = files.get(path.replace('/./', '/'));
+  if (!xml || /<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error('Çalışma sayfası XML verisi geçersiz.');
+  const shared = [...(files.get('xl/sharedStrings.xml') || '').matchAll(/<(?:\w+:)?si\b[^>]*>([\s\S]*?)<\/(?:\w+:)?si>/g)].map(m => textRuns(m[1]));
+  const rows = [];
+  for (const row of xml.matchAll(/<(?:\w+:)?row\b[^>]*>([\s\S]*?)<\/(?:\w+:)?row>/g)) {
+    if (rows.length >= 1001) throw new Error('En fazla 1000 veri satırı destekleniyor.');
+    const cells = [];
+    for (const cell of row[1].matchAll(/<(?:\w+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g)) {
+      const ref = attr(cell[1], 'r'), type = attr(cell[1], 't');
+      let col = 0;
+      for (const char of /^[A-Z]+/i.exec(ref)?.[0]?.toUpperCase() || '') col = col * 26 + char.charCodeAt(0) - 64;
+      col = col ? col - 1 : cells.length;
+      if (col > 100) throw new Error('Çalışma sayfasında çok fazla sütun var.');
+      const body = cell[2] || '', val = /<(?:\w+:)?v\b[^>]*>([\s\S]*?)<\/(?:\w+:)?v>/.exec(body)?.[1] ?? '';
+      if (type === 'e') throw new Error(`${ref}: Excel hücre hatası.`);
+      if (/<(?:\w+:)?f\b/.test(body) && !val) throw new Error(`${ref}: Formülün kaydedilmiş değeri yok. Excel'de hesaplayıp kaydedin.`);
+      if (type === 's' && shared[Number(val)] === undefined) throw new Error('Paylaşılan metin dizini geçersiz.');
+      cells[col] = type === 's' ? shared[Number(val)] : type === 'inlineStr' ? textRuns(body) : (!type || type === 'n') && val.trim() !== '' && Number.isFinite(Number(val)) ? Number(val) : unxml(val);
+    }
+    if (cells.some(v => String(v).trim())) rows.push(Array.from(cells, v => v ?? ''));
+  }
+  return rows;
+}
+function rowsToTsv(rows) {
+  // Explicit numeric cells must not be mistaken for Turkish grouped thousands:
+  // Excel numeric 1.125 is 1.125, whereas a pasted mm string "1.125" may mean 1125.
+  return rows.map(row => row.map(v => `"${(typeof v === 'number' ? String(v).replace('.', ',') : String(v ?? '')).replace(/\r?\n/g, ' ').replace(/"/g, '""')}"`).join('\t')).join('\n');
+}
+async function readSpreadsheet(file) {
+  if (file.size > 8 * 1024 * 1024) throw new Error('Dosya en fazla 8 MB olabilir.');
+  if (/\.xlsx$/i.test(file.name)) return rowsToTsv(await xlsxRows(await file.arrayBuffer()));
+  if (!/\.(csv|tsv|txt)$/i.test(file.name)) throw new Error('CSV, TSV veya XLSX dosyası seçin.');
+  return file.text();
+}
+__exports.crc32 = crc32;
+__exports.inflateRaw = inflateRaw;
+__exports.unzipXlsx = unzipXlsx;
+__exports.xlsxRows = xlsxRows;
+__exports.rowsToTsv = rowsToTsv;
+__exports.readSpreadsheet = readSpreadsheet;
+};
+
+// ---- src/compilers/marble.mjs
+__factories["src/compilers/marble.mjs"] = function (__exports, __require) {
+// SPDX-License-Identifier: Apache-2.0
+// All geometry is in cm. Blade and trim inputs are in mm. Rectangular pieces
+// on already sawn slabs; block-to-slab sawing and continuous bookmatching are not modelled.
+const { planToDxf } = __require("src/exporters/dxf.mjs");
+
+const MARBLE_PRESETS = {
+  afyon: { label: 'Afyon Beyaz 280×160 cm', w: 280, h: 160, price: 2400 },
+  burdur: { label: 'Burdur Bej 300×180 cm', w: 300, h: 180, price: 1800 },
+  mugla: { label: 'Muğla Leylak 260×150 cm', w: 260, h: 150, price: 2800 },
+  emperador: { label: 'Emperador Dark 290×170 cm', w: 290, h: 170, price: 3200 },
+};
+const MARBLE_SAMPLE = 'Parça;En (cm);Boy (cm);Adet;Damar kilidi (1/0)\r\nBasamak;135;30;5;1\r\nTezgah;95;55;3;1\r\nDenizlik;60;35;5;0\r\nSehpa;70;55;5;0\r\n';
+const finite = (v, lo, hi, name) => {
+  const n = Number(v);
+  if (!Number.isFinite(n) || n < lo || n > hi) throw new Error(`${name}: ${lo}–${hi} aralığında olmalı.`);
+  return n;
+};
+function normaliseMarble(input) {
+  const w = finite(input.w, 1, 2000, 'Plaka eni');
+  const h = finite(input.h, 1, 2000, 'Plaka boyu');
+  const kerf = finite(input.kerfMm ?? 5, 4, 6, 'Bıçak payı') / 10;
+  const trim = finite(input.trimMm ?? 20, 0, 500, 'Kenar payı') / 10;
+  const price = finite(input.price ?? 0, 0, 1e7, 'Birim fiyat');
+  if (w <= 2 * trim || h <= 2 * trim) throw new Error('Kenar payından sonra kullanılabilir plaka kalmadı.');
+  let defect = null;
+  if (input.defect) {
+    defect = Object.fromEntries(['x', 'y', 'w', 'h'].map(k => [k, finite(input.defect[k], 0, 2000, `Kusur ${k}`)]));
+    // Decimal cm input (e.g. 12.1 + 7.2) can exceed its exact edge by an ulp.
+    if (!defect.w || !defect.h || defect.x + defect.w > w + 1e-8 || defect.y + defect.h > h + 1e-8) throw new Error('Kusur dikdörtgeni plakanın içinde olmalı.');
+  }
+  if (!Array.isArray(input.parts) || !input.parts.length) throw new Error('En az bir parça gerekli.');
+  let count = 0;
+  const ids = new Set();
+  const parts = input.parts.map((p, i) => {
+    const id = String(p.id ?? `M${i + 1}`);
+    if (ids.has(id)) throw new Error('Parça kodları benzersiz olmalı.');
+    ids.add(id);
+    const qty = finite(p.qty ?? 1, 1, 500, 'Adet');
+    if (!Number.isInteger(qty)) throw new Error('Adet tam sayı olmalı.');
+    count += qty;
+    return { id, label: String(p.label ?? id), w: finite(p.w, .1, 2000, 'Parça eni'), h: finite(p.h, .1, 2000, 'Parça boyu'), qty, veinLock: Boolean(input.veinLock || p.veinLock || p.rotate === false) };
+  });
+  if (count > 500) throw new Error('Bir sipariş en fazla 500 parça içerebilir.');
+  return { w, h, kerf, trim, price, defect, parts };
+}
+
+// Two full-width cuts isolate the defect band, then two vertical cuts isolate
+// the defect itself. Four disjoint guillotine sub-panels remain. Blade clearance
+// around the defect is reserved too. Both partition directions are evaluated.
+function initialRects(p, vertical) {
+  const a = { x: p.trim, y: p.trim, w: p.w - 2 * p.trim, h: p.h - 2 * p.trim };
+  if (!p.defect) return [a];
+  let d = { x: Math.max(a.x, p.defect.x - p.kerf), y: Math.max(a.y, p.defect.y - p.kerf), right: Math.min(a.x + a.w, p.defect.x + p.defect.w + p.kerf), bottom: Math.min(a.y + a.h, p.defect.y + p.defect.h + p.kerf) };
+  if (d.right <= d.x || d.bottom <= d.y) return [a];
+  const full = vertical ? [
+    { x: a.x, y: a.y, w: d.x - a.x, h: a.h },
+    { x: d.right, y: a.y, w: a.x + a.w - d.right, h: a.h },
+    { x: d.x, y: a.y, w: d.right - d.x, h: d.y - a.y },
+    { x: d.x, y: d.bottom, w: d.right - d.x, h: a.y + a.h - d.bottom },
+  ] : [
+    { x: a.x, y: a.y, w: a.w, h: d.y - a.y },
+    { x: a.x, y: d.bottom, w: a.w, h: a.y + a.h - d.bottom },
+    { x: a.x, y: d.y, w: d.x - a.x, h: d.bottom - d.y },
+    { x: d.right, y: d.y, w: a.x + a.w - d.right, h: d.bottom - d.y },
+  ];
+  return full.filter(r => r.w > 0 && r.h > 0);
+}
+function cleanRemnants(free, placements, kerf) {
+  // Defect isolation creates neighbouring sub-panels. A free sub-panel can
+  // touch a part on the other side of that cut, so reserve its blade clearance
+  // too before calling it reusable stock.
+  return placements.reduce((rectangles, part) => rectangles.flatMap(r => {
+    const left = Math.max(r.x, part.x - kerf), top = Math.max(r.y, part.y - kerf);
+    const right = Math.min(r.x + r.w, part.x + part.w + kerf);
+    const bottom = Math.min(r.y + r.h, part.y + part.h + kerf);
+    if (right <= left + 1e-8 || bottom <= top + 1e-8) return [r];
+    return [
+      { x: r.x, y: r.y, w: r.w, h: top - r.y },
+      { x: r.x, y: bottom, w: r.w, h: r.y + r.h - bottom },
+      { x: r.x, y: top, w: left - r.x, h: bottom - top },
+      { x: right, y: top, w: r.x + r.w - right, h: bottom - top },
+    ].filter(a => a.w > 1e-8 && a.h > 1e-8);
+  }), free);
+}
+function pack(p, items, vertical, splitVertical, naive = false) {
+  const sheets = [];
+  for (const item of items) {
+    const orientations = [[item.w, item.h, false]];
+    if (!item.veinLock && item.w !== item.h) orientations.push([item.h, item.w, true]);
+    let choice;
+    const search = (s, si) => s.free.forEach((r, ri) => orientations.forEach(([w, h, rotated]) => {
+      if (w > r.w + 1e-8 || h > r.h + 1e-8) return;
+      const score = r.w * r.h - w * h;
+      if (!choice || score < choice.score) choice = { si, ri, w, h, rotated, score };
+    }));
+    for (let si = 0; si < sheets.length; si++) {
+      search(sheets[si], si);
+      if (naive && choice) break;
+    }
+    if (!choice) {
+      const s = { free: initialRects(p, vertical), placements: [] };
+      search(s, sheets.length);
+      if (!choice) throw new Error(`${item.label}: damar kilidi, kenar ve kusur paylarıyla plakaya sığmıyor.`);
+      sheets.push(s);
+    }
+    const { si, ri, w, h, rotated } = choice;
+    const s = sheets[si], r = s.free.splice(ri, 1)[0];
+    s.placements.push({ id: item.id, label: item.label, x: r.x, y: r.y, w, h, rotated, veinLock: item.veinLock });
+    const dx = r.w - w - p.kerf, dy = r.h - h - p.kerf;
+    if (dx > 1e-8) s.free.push({ x: r.x + w + p.kerf, y: r.y, w: dx, h: splitVertical ? r.h : h });
+    if (dy > 1e-8) s.free.push({ x: r.x, y: r.y + h + p.kerf, w: splitVertical ? w : r.w, h: dy });
+  }
+  // These disjoint rectangles are actual remaining guillotine panels, after
+  // blade clearance, edge trim and defect isolation. Do not reconstruct a
+  // bounding box across cuts: that could advertise unusable scrap as stock.
+  return sheets.map(({ placements, free }) => {
+    free = cleanRemnants(free, placements, p.kerf);
+    const largestCleanRemnant = free.reduce((best, r) =>
+      !best || r.w * r.h > best.w * best.h ? r : best, null);
+    return { placements, freeRectangles: free, largestCleanRemnant,
+      reusableAreaM2: free.reduce((sum, r) => sum + r.w * r.h, 0) / 10000,
+      usedArea: placements.reduce((s, r) => s + r.w * r.h, 0) };
+  });
+}
+function solveMarble(input) {
+  const problem = normaliseMarble(input);
+  const items = problem.parts.flatMap(p => Array.from({ length: p.qty }, () => p));
+  let best, baseline;
+  for (const vertical of [false, true]) {
+    // Input-order first-fit guillotine: same pieces, blade, trim and defects.
+    try { baseline ||= pack(problem, items, vertical, false, true); } catch { /* other partition may fit */ }
+    for (const split of [false, true]) for (const key of ['area', 'height', 'width', 'input']) {
+      const ordered = items.slice();
+      if (key === 'area') ordered.sort((a, b) => b.w * b.h - a.w * a.h);
+      if (key === 'height') ordered.sort((a, b) => b.h - a.h || b.w - a.w);
+      if (key === 'width') ordered.sort((a, b) => b.w - a.w || b.h - a.h);
+      try {
+        const sheets = pack(problem, ordered, vertical, split);
+        if (!best || sheets.length < best.length) best = sheets;
+      } catch { /* a different guillotine partition can fit */ }
+    }
+  }
+  if (!best || !baseline) throw new Error('Parçalar damar/kusur/kenar sınırlarıyla giyotin kesime sığmıyor.');
+  if (baseline.length < best.length) best = baseline;
+  const area = problem.w * problem.h / 10000;
+  const usedAreaM2 = items.reduce((s, p) => s + p.w * p.h / 10000, 0);
+  const savedAreaM2 = (baseline.length - best.length) * area;
+  best.forEach(s => { s.wastePct = 100 * (1 - s.usedArea / (problem.w * problem.h)); });
+  const finalSlabRemnant = best.at(-1).largestCleanRemnant;
+  const reusableRemnantM2 = finalSlabRemnant ? finalSlabRemnant.w * finalSlabRemnant.h / 10000 : 0;
+  const totalReusableAreaM2 = best.reduce((sum, s) => sum + s.reusableAreaM2, 0);
+  const processLossAreaM2 = Math.max(0, best.length * area - usedAreaM2 - totalReusableAreaM2);
+  return { problem, sheets: best, sheetCount: best.length, baselineSlabs: baseline.length,
+    baselineLabel: 'Sipariş sırasıyla ilk uygun plakaya giyotin kesim; aynı bıçak, kenar ve kusur sınırları',
+    usedAreaM2, savedAreaM2, finalSlabRemnant, reusableRemnantM2, totalReusableAreaM2, processLossAreaM2,
+    netSavingsTl: Math.round(savedAreaM2 * problem.price * 100) / 100,
+    wastePct: 100 * (1 - usedAreaM2 / (best.length * area)),
+    materialCostTl: Math.round(best.length * area * problem.price * 100) / 100,
+    method: 'Giyotin dikdörtgen yerleşimi; 16 deterministik aday' };
+}
+function marbleDxf(result) {
+  // Existing audited R12 writer takes millimetres, not centimetres.
+  const mm = r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, ['x', 'y', 'w', 'h'].includes(k) ? v * 10 : v]));
+  return planToDxf({ sheet: { w: result.problem.w * 10, h: result.problem.h * 10 },
+    sheets: result.sheets.map(s => ({ ...s, defect: result.problem.defect ? mm(result.problem.defect) : null, placements: s.placements.map(mm) })) }, { title: 'o2io Mermer Kesim | finished contours; apply blade compensation in CAM' });
+}
+__exports.MARBLE_PRESETS = MARBLE_PRESETS;
+__exports.MARBLE_SAMPLE = MARBLE_SAMPLE;
+__exports.normaliseMarble = normaliseMarble;
+__exports.solveMarble = solveMarble;
+__exports.marbleDxf = marbleDxf;
+};
+
 // ---- src/compilers/lattice_svp.mjs
 __factories["src/compilers/lattice_svp.mjs"] = function (__exports, __require) {
 // SPDX-License-Identifier: Apache-2.0
@@ -6654,385 +7565,6 @@ __exports.benchmarkLatticeSvp = benchmarkLatticeSvp;
 __exports.latticeScaling = latticeScaling;
 };
 
-// ---- src/exporters/dxf.mjs
-__factories["src/exporters/dxf.mjs"] = function (__exports, __require) {
-// SPDX-License-Identifier: Apache-2.0
-// ASCII DXF (AutoCAD R12, AC1009) writer for cutting plans.
-//
-// The output is the most conservative DXF dialect: it opens in AutoCAD, LibreCAD,
-// QCAD and the nesting / CAM software used on laser, plasma and waterjet tables
-// (CypCut, Lantek, SigmaNEST, ...). Units are millimetres. Every stock sheet is
-// drawn side by side along +X with a gap, Y points up (sheet origin bottom-left).
-//
-//   Layer SHEET_BORDER  closed outline of every stock sheet        (colour 8)
-//   Layer CUT_PARTS     one closed rectangle per placed part        (colour 7)
-//   Layer LABELS        part code + size in the part, sheet title   (colour 2)
-//
-// Entities: POLYLINE (66=1, 70=1 closed) + VERTEX + SEQEND, and TEXT. No
-// LWPOLYLINE, no handles, no OBJECTS section: all of those are R13+ features.
-
-const DXF_LAYERS = ['SHEET_BORDER', 'CUT_PARTS', 'LABELS'];
-
-const LAYER_COLOURS = { SHEET_BORDER: 8, CUT_PARTS: 7, LABELS: 2 };
-
-/** Number as DXF text: fixed decimals, no exponent, no negative zero. */
-function n(v) {
-  const r = Math.round(Number(v) * 1000) / 1000;
-  return (Object.is(r, -0) ? 0 : r).toFixed(3);
-}
-
-/** DXF R12 text is single-byte; fold Turkish letters and drop anything non-printable. */
-function dxfText(text) {
-  const map = { ç: 'c', Ç: 'C', ğ: 'g', Ğ: 'G', ı: 'i', İ: 'I', ö: 'o', Ö: 'O', ş: 's', Ş: 'S', ü: 'u', Ü: 'U', â: 'a', Â: 'A', î: 'i', û: 'u' };
-  return String(text)
-    .replace(/[çÇğĞıİöÖşŞüÜâÂîû]/g, (c) => map[c])
-    .replace(/[^\x20-\x7e]/g, '')
-    .slice(0, 200);
-}
-
-function pairs(out, list) {
-  for (let k = 0; k < list.length; k += 2) out.push(String(list[k]), String(list[k + 1]));
-}
-
-function rectangle(out, layer, x, y, w, h) {
-  pairs(out, [0, 'POLYLINE', 8, layer, 66, 1, 10, n(0), 20, n(0), 30, n(0), 70, 1]);
-  for (const [vx, vy] of [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]) {
-    pairs(out, [0, 'VERTEX', 8, layer, 10, n(vx), 20, n(vy), 30, n(0)]);
-  }
-  pairs(out, [0, 'SEQEND', 8, layer]);
-}
-
-function text(out, layer, x, y, height, value, centred = true) {
-  if (centred) {
-    // 72 = 1 (centre), 73 = 2 (middle): the alignment point 11/21 is used.
-    pairs(out, [0, 'TEXT', 8, layer, 10, n(x), 20, n(y), 30, n(0), 40, n(height), 1, dxfText(value), 72, 1, 11, n(x), 21, n(y), 31, n(0), 73, 2]);
-  } else {
-    pairs(out, [0, 'TEXT', 8, layer, 10, n(x), 20, n(y), 30, n(0), 40, n(height), 1, dxfText(value)]);
-  }
-}
-
-/**
- * Convert a cutting plan into DXF text.
- *   plan     { sheet: { w, h }, sheets: [{ placements: [{ x, y, w, h, id, rotated }], wastePct }] }
- *            (the `problem.sheet` + `optimized.sheets` of solveCuttingStock work directly)
- *   options  { gap (mm between sheets), title, labels (default true) }
- * Returns the DXF document as a string with CRLF line endings.
- */
-function planToDxf(plan, options = {}) {
-  const sheet = plan && plan.sheet;
-  const sheets = plan && Array.isArray(plan.sheets) ? plan.sheets : null;
-  if (!sheet || !(Number(sheet.w) > 0 && Number(sheet.h) > 0) || !sheets) {
-    throw new Error('dxf: expected { sheet: { w, h }, sheets: [{ placements }] }');
-  }
-  const W = Number(sheet.w);
-  const H = Number(sheet.h);
-  const gap = Number.isFinite(Number(options.gap)) && Number(options.gap) >= 0 ? Number(options.gap) : Math.max(100, Math.round(0.08 * W));
-  const labels = options.labels !== false;
-  const titleHeight = Math.max(12, Math.round(H * 0.03));
-  const totalW = sheets.length ? sheets.length * W + (sheets.length - 1) * gap : W;
-
-  const out = [];
-  pairs(out, [999, dxfText(`quboforge cutting plan${options.title ? `: ${options.title}` : ''} | units: mm | sheets: ${sheets.length}`)]);
-  // HEADER
-  pairs(out, [0, 'SECTION', 2, 'HEADER']);
-  pairs(out, [9, '$ACADVER', 1, 'AC1009']);
-  pairs(out, [9, '$EXTMIN', 10, n(0), 20, n(-3 * titleHeight), 30, n(0)]);
-  pairs(out, [9, '$EXTMAX', 10, n(totalW), 20, n(H), 30, n(0)]);
-  pairs(out, [9, '$LIMMIN', 10, n(0), 20, n(0)]);
-  pairs(out, [9, '$LIMMAX', 10, n(totalW), 20, n(H)]);
-  pairs(out, [0, 'ENDSEC']);
-  // TABLES: line type + layers
-  pairs(out, [0, 'SECTION', 2, 'TABLES']);
-  pairs(out, [0, 'TABLE', 2, 'LTYPE', 70, 1]);
-  pairs(out, [0, 'LTYPE', 2, 'CONTINUOUS', 70, 0, 3, 'Solid line', 72, 65, 73, 0, 40, n(0)]);
-  pairs(out, [0, 'ENDTAB']);
-  pairs(out, [0, 'TABLE', 2, 'LAYER', 70, DXF_LAYERS.length]);
-  for (const layer of DXF_LAYERS) pairs(out, [0, 'LAYER', 2, layer, 70, 0, 62, LAYER_COLOURS[layer], 6, 'CONTINUOUS']);
-  pairs(out, [0, 'ENDTAB']);
-  pairs(out, [0, 'ENDSEC']);
-  // ENTITIES
-  pairs(out, [0, 'SECTION', 2, 'ENTITIES']);
-  let partCount = 0;
-  sheets.forEach((s, si) => {
-    const ox = si * (W + gap);
-    rectangle(out, 'SHEET_BORDER', ox, 0, W, H);
-    if (labels) {
-      const waste = Number.isFinite(Number(s.wastePct)) ? ` | fire/waste ${Number(s.wastePct).toFixed(1)}%` : '';
-      text(out, 'LABELS', ox, -1.6 * titleHeight, titleHeight, `PLAKA/SHEET ${si + 1} | ${W} x ${H} mm${waste}`, false);
-    }
-    for (const p of s.placements || []) {
-      const x = ox + Number(p.x);
-      // Plans use a top-left origin with y pointing down; DXF y points up.
-      const y = H - Number(p.y) - Number(p.h);
-      rectangle(out, 'CUT_PARTS', x, y, Number(p.w), Number(p.h));
-      partCount++;
-      if (labels) {
-        const size = Math.min(Number(p.w), Number(p.h));
-        const h = Math.max(4, Math.min(60, size * 0.16));
-        const code = `${p.id}${p.rotated ? 'R' : ''}`;
-        if (Number(p.w) >= h * (code.length + 1) * 0.9) {
-          text(out, 'LABELS', x + Number(p.w) / 2, y + Number(p.h) / 2 + (size > 6 * h ? 0.7 * h : 0), h, code);
-          if (size > 6 * h) text(out, 'LABELS', x + Number(p.w) / 2, y + Number(p.h) / 2 - 0.9 * h, 0.7 * h, `${Number(p.w)} x ${Number(p.h)}`);
-        }
-      }
-    }
-  });
-  pairs(out, [0, 'ENDSEC']);
-  pairs(out, [999, `parts: ${partCount}`]);
-  pairs(out, [0, 'EOF']);
-  return out.join('\r\n') + '\r\n';
-}
-
-/** Small parser used by the tests and the studio self-check: returns the group-code pairs. */
-function readDxfPairs(dxf) {
-  const lines = String(dxf).split(/\r?\n/);
-  if (lines[lines.length - 1] === '') lines.pop();
-  if (lines.length % 2) throw new Error('dxf: odd number of lines');
-  const out = [];
-  for (let k = 0; k < lines.length; k += 2) {
-    const code = Number(lines[k].trim());
-    if (!Number.isInteger(code)) throw new Error(`dxf: line ${k + 1} is not a group code`);
-    out.push([code, lines[k + 1]]);
-  }
-  return out;
-}
-
-/** Entity summary of a DXF document: counts per entity type and layer. */
-function summariseDxf(dxf) {
-  const pairsList = readDxfPairs(dxf);
-  const entities = [];
-  let section = null;
-  let current = null;
-  for (let k = 0; k < pairsList.length; k++) {
-    const [code, value] = pairsList[k];
-    if (code === 0 && value === 'SECTION') {
-      section = pairsList[k + 1] && pairsList[k + 1][0] === 2 ? pairsList[k + 1][1] : null;
-      continue;
-    }
-    if (code === 0 && value === 'ENDSEC') {
-      section = null;
-      current = null;
-      continue;
-    }
-    if (section !== 'ENTITIES') continue;
-    if (code === 0) {
-      current = { type: value, layer: null, points: [] };
-      entities.push(current);
-    } else if (current && code === 8) current.layer = value;
-    else if (current && code === 1) current.text = value;
-  }
-  const count = (type, layer) => entities.filter((e) => e.type === type && (!layer || e.layer === layer)).length;
-  return {
-    entities,
-    polylines: count('POLYLINE'),
-    vertices: count('VERTEX'),
-    texts: count('TEXT'),
-    parts: count('POLYLINE', 'CUT_PARTS'),
-    sheets: count('POLYLINE', 'SHEET_BORDER'),
-    labels: count('TEXT', 'LABELS'),
-  };
-}
-__exports.DXF_LAYERS = DXF_LAYERS;
-__exports.dxfText = dxfText;
-__exports.planToDxf = planToDxf;
-__exports.readDxfPairs = readDxfPairs;
-__exports.summariseDxf = summariseDxf;
-};
-
-// ---- src/exporters/csv.mjs
-__factories["src/exporters/csv.mjs"] = function (__exports, __require) {
-// SPDX-License-Identifier: Apache-2.0
-// Tolerant CSV / Excel clipboard import for the industrial studios.
-//
-// Excel copies cells as tab-separated text; Turkish Excel saves CSV with ";" and
-// decimal commas; other tools write "," and decimal points. The delimiter is
-// detected per document (tab, then ";", then ","), a header row is skipped when
-// its numeric columns are not numbers, and every rejected line is reported with
-// its line number instead of failing the whole import.
-//
-//   parsePartsText   "Parça Adı, En (mm), Boy (mm), Adet, Döndürülebilir (1/0)"
-//   parseStopsText   "Ad, Enlem, Boylam, Talep"  or  "Ad, Adres, Talep"
-
-const PART_COLUMNS_TR = ['Parça Adı', 'En (mm)', 'Boy (mm)', 'Adet', 'Döndürülebilir (1/0)'];
-const PART_COLUMNS_EN = ['Part name', 'Width (mm)', 'Height (mm)', 'Quantity', 'Rotatable (1/0)'];
-
-/** Delimiter of a text block: tab, then ";", then ",". */
-function detectDelimiter(text) {
-  const sample = String(text).split(/\r?\n/).slice(0, 20).join('\n');
-  if (sample.includes('\t')) return '\t';
-  if (sample.includes(';')) return ';';
-  return ',';
-}
-
-/** Split one line, honouring double quotes ("a ""b"" c"). */
-function splitLine(line, delimiter) {
-  const cells = [];
-  let cur = '';
-  let quoted = false;
-  for (let k = 0; k < line.length; k++) {
-    const ch = line[k];
-    if (quoted) {
-      if (ch === '"' && line[k + 1] === '"') {
-        cur += '"';
-        k++;
-      } else if (ch === '"') quoted = false;
-      else cur += ch;
-    } else if (ch === '"' && cur.trim() === '') {
-      quoted = true;
-      cur = '';
-    } else if (ch === delimiter) {
-      cells.push(cur.trim());
-      cur = '';
-    } else cur += ch;
-  }
-  cells.push(cur.trim());
-  return cells;
-}
-
-/**
- * Parse a number written with a decimal comma or point ("1.250,5" and "1250.5" both work).
- * groupDots: also read "1.180" as 1180 (Turkish thousands separator); used for mm sizes,
- * never for coordinates, when the delimiter is not ",".
- */
-function parseNumber(raw, delimiter = ';', { groupDots = false } = {}) {
-  let s = String(raw ?? '').trim().replace(/\s|mm$/gi, '');
-  if (!s) return NaN;
-  if (groupDots && delimiter !== ',' && /^\d{1,3}(\.\d{3})+$/.test(s)) return Number(s.replace(/\./g, ''));
-  if (delimiter !== ',' && s.includes(',')) {
-    // Turkish style: "." thousands, "," decimals.
-    s = s.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
-  }
-  return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? Number(s) : NaN;
-}
-
-function rowsOf(text) {
-  const delimiter = detectDelimiter(text);
-  const rows = [];
-  String(text)
-    .replace(/^﻿/, '')
-    .split(/\r?\n/)
-    .forEach((line, i) => {
-      if (!line.trim() || /^\s*#/.test(line)) return;
-      rows.push({ line: i + 1, cells: splitLine(line, delimiter) });
-    });
-  return { delimiter, rows };
-}
-
-const YES = new Set(['1', 'e', 'evet', 'y', 'yes', 'true', 'x', 'var', 'döner', 'doner']);
-const NO = new Set(['0', 'h', 'hayir', 'hayır', 'n', 'no', 'false', 'yok', '-']);
-
-/**
- * Parse an order list into cutting-stock parts.
- * Returns { parts: [{ id, label, w, h, qty, rotate }], errors: [{ line, message }], delimiter }.
- * Ids are P1, P2, ... in input order (labels keep the original names).
- */
-function parsePartsText(text, { maxRows = 200 } = {}) {
-  const { delimiter, rows } = rowsOf(text);
-  const parts = [];
-  const errors = [];
-  rows.forEach((row, index) => {
-    const c = row.cells;
-    const w = parseNumber(c[1], delimiter, { groupDots: true });
-    const h = parseNumber(c[2], delimiter, { groupDots: true });
-    if (index === 0 && !Number.isFinite(w) && !Number.isFinite(h)) return; // header
-    if (parts.length >= maxRows) {
-      errors.push({ line: row.line, message: `more than ${maxRows} rows` });
-      return;
-    }
-    const qtyRaw = c[3] === undefined || c[3] === '' ? 1 : parseNumber(c[3], delimiter);
-    const rotRaw = String(c[4] ?? '').trim().toLocaleLowerCase('tr');
-    if (!c[0]) errors.push({ line: row.line, message: 'missing part name' });
-    else if (!(w > 0) || !(h > 0)) errors.push({ line: row.line, message: 'width and height must be positive numbers' });
-    else if (!(Number.isInteger(qtyRaw) && qtyRaw >= 1)) errors.push({ line: row.line, message: 'quantity must be a positive integer' });
-    else if (rotRaw && !YES.has(rotRaw) && !NO.has(rotRaw)) errors.push({ line: row.line, message: 'rotatable must be 1 or 0' });
-    else parts.push({ id: `P${parts.length + 1}`, label: c[0].slice(0, 60), w, h, qty: qtyRaw, rotate: rotRaw ? YES.has(rotRaw) : true });
-  });
-  return { parts, errors, delimiter };
-}
-
-/** Parts as CSV text (";" + decimal comma for Turkish Excel, "," for English). */
-function partsToCsv(parts, { lang = 'tr' } = {}) {
-  const tr = lang === 'tr';
-  const sep = tr ? ';' : ',';
-  const cell = (v) => {
-    const s = String(v ?? '');
-    return /["\n\r;,]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
-  const num = (v) => (tr ? String(v).replace('.', ',') : String(v));
-  const lines = [(tr ? PART_COLUMNS_TR : PART_COLUMNS_EN).map(cell).join(sep)];
-  for (const p of parts) {
-    const name = tr ? p.label : p.labelEn || p.label;
-    lines.push([cell(name), num(p.w), num(p.h), p.qty, p.rotate === false ? 0 : 1].join(sep));
-  }
-  return lines.join('\r\n') + '\r\n';
-}
-
-/**
- * Parse a stop list. Each row is either
- *   name, latitude, longitude, demand      (coordinates in decimal degrees)
- *   name, address, demand                  (address to be geocoded)
- * Returns { stops: [{ label, lat?, lng?, address?, demand }], errors, delimiter }.
- */
-function parseStopsText(text, { maxRows = 39, defaultDemand = 5 } = {}) {
-  const { delimiter, rows } = rowsOf(text);
-  const stops = [];
-  const errors = [];
-  rows.forEach((row, index) => {
-    const c = row.cells.filter((v, k) => k === 0 || v !== '' || k < row.cells.length - 1);
-    if (!c[0]) {
-      errors.push({ line: row.line, message: 'missing stop name' });
-      return;
-    }
-    const lat = parseNumber(c[1], delimiter);
-    const lng = parseNumber(c[2], delimiter);
-    const isCoord = c.length >= 3 && Number.isFinite(lat) && Number.isFinite(lng);
-    if (index === 0 && !isCoord && c.length >= 2 && /^(ad|isim|name|durak|stop|nokta)\b/i.test(c[0])) return; // header
-    if (stops.length >= maxRows) {
-      errors.push({ line: row.line, message: `more than ${maxRows} stops` });
-      return;
-    }
-    if (isCoord) {
-      if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) {
-        errors.push({ line: row.line, message: 'latitude/longitude out of range' });
-        return;
-      }
-      const demand = c[3] === undefined || c[3] === '' ? defaultDemand : parseNumber(c[3], delimiter);
-      if (!(demand >= 0)) {
-        errors.push({ line: row.line, message: 'demand must be a non-negative number' });
-        return;
-      }
-      stops.push({ label: c[0].slice(0, 80), lat, lng, demand });
-      return;
-    }
-    // name, address..., demand  (an address may itself contain the delimiter)
-    let demand = defaultDemand;
-    let addressCells = c.slice(1);
-    if (addressCells.length >= 2 && Number.isFinite(parseNumber(addressCells[addressCells.length - 1], delimiter))) {
-      demand = parseNumber(addressCells[addressCells.length - 1], delimiter);
-      addressCells = addressCells.slice(0, -1);
-    } else if (addressCells.length === 1 && Number.isFinite(parseNumber(addressCells[0], delimiter))) {
-      demand = parseNumber(addressCells[0], delimiter);
-      addressCells = [];
-    }
-    if (!(demand >= 0)) {
-      errors.push({ line: row.line, message: 'demand must be a non-negative number' });
-      return;
-    }
-    const address = addressCells.join(', ').trim() || c[0];
-    stops.push({ label: c[0].slice(0, 80), address: address.slice(0, 160), demand });
-  });
-  return { stops, errors, delimiter };
-}
-__exports.PART_COLUMNS_TR = PART_COLUMNS_TR;
-__exports.PART_COLUMNS_EN = PART_COLUMNS_EN;
-__exports.detectDelimiter = detectDelimiter;
-__exports.splitLine = splitLine;
-__exports.parseNumber = parseNumber;
-__exports.parsePartsText = parsePartsText;
-__exports.partsToCsv = partsToCsv;
-__exports.parseStopsText = parseStopsText;
-};
-
 // ---- src/index.mjs
 __factories["src/index.mjs"] = function (__exports, __require) {
 // SPDX-License-Identifier: Apache-2.0
@@ -7058,11 +7590,13 @@ __exports.traffic = __require("src/compilers/traffic.mjs");
 __exports.shiftRostering = __require("src/compilers/shift_rostering.mjs");
 __exports.binPacking3d = __require("src/compilers/bin_packing_3d.mjs");
 __exports.energyArbitrage = __require("src/compilers/energy_arbitrage.mjs");
-__exports.latticeSvp = __require("src/compilers/lattice_svp.mjs");
 __exports.dxf = __require("src/exporters/dxf.mjs");
 __exports.dataImport = __require("src/exporters/csv.mjs");
+__exports.spreadsheet = __require("src/exporters/spreadsheet.mjs");
+__exports.marble = __require("src/compilers/marble.mjs");
+__exports.latticeSvp = __require("src/compilers/lattice_svp.mjs");
 
-const VERSION = '5.0.0';
+const VERSION = '5.1.0';
 
 const SOLVERS = ['dsb', 'bsb', 'sa', 'tabu', 'greedy', 'bruteforce', 'qaoa'];
 
@@ -7224,12 +7758,12 @@ const I18N = {
     skip: 'İçeriğe geç',
     brandTag: 'kuantum-ilhamlı optimizasyon motoru',
     themeLabel: 'Koyu / açık tema',
-    tabLab: 'Kuantum Çözücü Lab',
-    tabCut: 'Plaka ve Kesim Planlama',
-    tabCvrp: 'Filo ve Kurye Rotalama',
-    tabIndustry: 'Vardiya, Yükleme ve Enerji',
-    tabNoise: 'Gürültü ve ZNE',
-    tabGrant: 'Akademik Benchmark',
+    tabLab: "QUBO / Max-Cut Studio",
+    tabCut: "Sac / Mobilya / Cam Kesim",
+    tabCvrp: "Trafik & Filo Rotalama",
+    tabIndustry: "Fabrika Vardiya Planlama",
+    tabNoise: "ZNE / PQC Lattice",
+    tabGrant: "Akademik Benchmark / Unitary Foundation Hibe",
     protoNote: 'http:// ve çift tıklanan file:// ile aynı şekilde çalışır',
 
     labTitle: 'Canlı Çatallanma Faz Uzayı',
@@ -7283,7 +7817,7 @@ const I18N = {
     edges: 'kenar',
 
     cutTitle: 'Plaka Kesim ve Fire Stüdyosu',
-    cutLead: 'Giyotin serbest-dikdörtgen bölme, 2/3 aşamalı giyotin şeritleri ve Maximal-Rectangles ile aday şablonlar üretilir; hangi şablonların kesileceği tam-örtü QUBO olarak kurulur ve dSB ile çözülür. Solda klasik tek geçişli FFD, sağda QuboForge planı.',
+    cutLead: "Sac, mobilya veya cam siparişlerini plakalara yerleştirin. Ölçü, bıçak payı ve döndürme izinleri korunur; plaka ve fire farkını karşılaştırın.",
     preset: 'Hazır reçete',
     presetMetal: 'Metal sac kabin',
     presetMdf: 'Mobilya MDF',
@@ -7312,8 +7846,8 @@ const I18N = {
     optimize: 'Kesim planını hesapla',
     cutHint: 'Fiyat, tekrar ve kur alanları sizin varsayımınızdır; kazanç yalnızca bu girdilerden hesaplanır.',
     classic: 'Klasik',
-    cutClassicTitle: 'Tek geçişli FFD raf yerleşimi',
-    cutForgeTitle: 'Giyotin + Maximal-Rectangles havuzu + tam-örtü QUBO + dSB',
+    cutClassicTitle: 'Klasik sıra ile plaka yerleşimi',
+    cutForgeTitle: "İyileştirilmiş üretim kesim planı",
     sheetsUnit: 'plaka',
     waste: 'fire',
     mSheetsClassic: 'Klasik plaka adedi',
@@ -7382,7 +7916,7 @@ const I18N = {
     kpiKmPlane: 'Toplam Mesafe (düzlem)',
     kpiKmSub: '{v} araç · {s} durak',
     kpiTime: 'Tahmini Sefer Süresi',
-    kpiTimeSub: 'tüm araçların sürüş süresi toplamı · en uzun sefer {m}',
+    kpiTimeSub: "araçların toplam sefer süresi · en uzun {m}",
     kpiGain: 'Klasik Sıralamaya Göre Net Kazanç',
     kpiGainKm: '{k} km',
     kpiGainSub: '{m} · %{p} daha kısa',
@@ -7423,14 +7957,14 @@ const I18N = {
     cvrpNote: 'Kapasite {c}, toplam talep {d}. QUBO: {v} değişken; çözüm sonrası atama düzeltmesi {a}, kapasite onarım hamlesi {m}. Denetim: eksik {mi}, tekrar {re}, kapasite ihlali {cv}.',
     depot: 'Depo',
 
-    indTitle: 'Sanayi Paketleri',
-    indLead: 'Üç yeni QUBO derleyicisi: vardiya çizelgeleme, 3B konteyner ve tır yükleme, GES + 3 zamanlı tarife + batarya + üretim partisi enerji arbitrajı. Her biri klasik bir yöntemle aynı girdide karşılaştırılır ve bağımsız bir denetleyiciden geçer.',
+    indTitle: "Fabrika Vardiya Planlama",
+    indLead: "Çalışan ihtiyacını ve dinlenme süresini girin; eksik vardiyaları, izin çakışmalarını ve iş yükü dağılımını kontrol edin. Yükleme ve enerji araçlarına da buradan ulaşabilirsiniz.",
     indRoster: 'Vardiya',
     indLoad: '3B Yükleme',
     indEnergy: 'Enerji',
     classicVsForge: 'klasik / QuboForge',
     mVars: 'QUBO değişkeni',
-    srcQubo: 'QUBO kodu çözülmüş plan',
+    srcQubo: "İyileştirilmiş yerleşim",
     srcHeur: 'güvenlik kuralı: en iyi sezgisel',
 
     rosterIntro: '14 personel, 7 gün, 3 vardiya (07-15, 15-23, 23-07). Kurallar: günde en fazla bir vardiya, vardiyalar arası en az dinlenme, kişisel üst sınır, izin günleri ve gece tercihi.',
@@ -7447,7 +7981,7 @@ const I18N = {
     rosRest: 'En az dinlenme (saat)',
     rosterRunLabel: 'Çizelgeyi hesapla',
     rosterClassicTitle: 'İlk uygun personel',
-    rosterForgeTitle: 'Vardiya QUBO + dSB + onarım',
+    rosterForgeTitle: "Dengelenmiş vardiya planı",
     dayNames: 'Pzt,Sal,Çar,Per,Cum,Cmt,Paz',
     colEmployee: 'Personel',
     colShifts: 'Vardiya',
@@ -7458,7 +7992,7 @@ const I18N = {
     mRosStd: 'Yük standart sapması',
     mRosAvoid: 'İstenmeyen gece',
     mRosCost: 'Toplam ceza puanı',
-    rosterNote: 'Dinlenme kuralı {r} saat, toplam talep {d} vardiya. Denetim: boş yer {s}, fazla atama {o}, aynı gün çift vardiya {x}, dinlenme ihlali {q}, izin gününe atama {u}. Onarım öncesi QUBO çözümündeki kural ihlali: {raw}.',
+    rosterNote: "Dinlenme kuralı {r} saat, toplam ihtiyaç {d} vardiya. Denetim: açık yer {s}, fazla atama {o}, çift vardiya {x}, dinlenme ihlali {q}, izne atama {u}.",
 
     loadIntro: '20 ft konteyner. Koliler uç noktalara yerleştirilir; havada kalan koli, ağırlık aşımı ve 3B kesişim bağımsız denetleyiciyle kontrol edilir.',
     loadL: 'İç uzunluk (mm)',
@@ -7470,7 +8004,7 @@ const I18N = {
     loadBoxes: 'Koli tipleri ve adetleri',
     loadRunLabel: 'Yükleme planını hesapla',
     loadClassicTitle: 'Hacme göre FFD, döndürme yok',
-    loadForgeTitle: 'Uç nokta havuzu + tam-örtü QUBO + dSB',
+    loadForgeTitle: "İyileştirilmiş yükleme planı",
     containerUnit: 'konteyner',
     fill: 'doluluk',
     minSupportShort: 'asgari',
@@ -7481,7 +8015,7 @@ const I18N = {
     mLoadIntersect: '3B kesişim',
     mLoadSupport: 'Desteksiz koli',
     mLoadWeight: 'En ağır konteyner',
-    loadNote: 'Kaynak: {src}. QUBO: {v} değişken, {s} yük seçildi, onarımla yerleştirilen koli {r}. Denetim: kesişim {i}, sınır aşımı {b}, desteksiz {u}, ağırlık aşımı {w}, eksik {m}, fazla {x}.',
+    loadNote: "Denetim: kesişim {i}, sınır aşımı {b}, desteksiz {u}, ağırlık aşımı {w}, eksik {m}, fazla {x}.",
 
     energyIntro: '24 saat: çatı GES, 3 zamanlı şebeke tarifesi, batarya ve 6 kaydırılabilir üretim partisi. Fiyatlar sizin varsayımınızdır; resmi tarife değildir.',
     enPv: 'GES kurulu gücü (kWp)',
@@ -7500,7 +8034,7 @@ const I18N = {
     mEnYear: 'Yıllık tasarruf',
     mEnPeak: 'Şebeke tepe gücü',
     mEnSelf: 'GES öz tüketim',
-    mEnQubo: 'QUBO çözümü',
+    mEnQubo: "İyileştirilmiş plan",
     beforeLocal: 'yerel arama öncesi',
     legGridBase: 'şebeke, klasik',
     legGridOpt: 'şebeke, QuboForge',
@@ -7510,7 +8044,7 @@ const I18N = {
     colPower: 'Güç',
     colDuration: 'Süre',
     colWindow: 'Zaman penceresi',
-    energyNote: 'Kaynak: {src}. QUBO: {v} değişken, tek-başlangıç düzeltmesi {c}, kesin maliyetle yerel arama hamlesi {m}. Aynı yerel arama klasik plandan başlatıldığında: {ref} TL. Denetim: batarya sınır ihlali {s}, pencere dışı parti {j}.',
+    energyNote: "Denetim: batarya sınırı ihlali {s}, pencere dışı üretim partisi {j}. Klasik planda yerel iyileştirme sonucu: {ref} TL.",
 
     zneTitle: 'Gürültülü QAOA ve Sıfır-Gürültü Ekstrapolasyonu',
     zneLead: 'QAOA devresi tam yoğunluk matrisi üzerinde depolarize kapı gürültüsüyle çalıştırılır, kapı katlama ile gürültü 1, 3 ve 5 katına çıkarılır ve Richardson ekstrapolasyonuyla sıfır gürültü değeri geri kazanılır. Atış gürültüsü yoktur, sonuçlar deterministiktir.',
@@ -7596,7 +8130,7 @@ const I18N = {
     plan5: 'Kıyaslama koşuları ve CI için hesaplama kaynağı',
     plan6: 'Doküman sitesi ve web laboratuvarı için bir yıllık alan adı ve barındırma',
     planTotal: 'Toplam',
-    grantNote: 'QuboForge, Apache-2.0 lisansı ile yayımlanır.',
+    grantNote: 'Başvuru metni: grant/UNITARY_FOUNDATION_APPLICATION.md. Çoklu hibe ve HPC planı: grant/MULTI_GRANT_AND_HPC_PLAYBOOK.md. Video akışı: grant/VIDEO_PITCH_SCRIPT_2MIN.md. Lisans: Apache-2.0.',
     // v0.3.0: cutting import / export
     presetLaser: 'CNC lazer sac siparişi',
     cutImportTitle: 'CSV / Excel yapıştır veya dosya yükle',
@@ -7624,10 +8158,10 @@ const I18N = {
     presetAnkara: 'Ankara OSTİM ve İvedik',
     presetIzmir: 'İzmir Kemalpaşa ve Aliağa',
     presetGrid: 'Akademik grid (24 nokta)',
-    vehicleCap: 'Araç kapasitesi',
+    vehicleCap: "Araç kapasitesi (kg)",
     stopsTitle: 'Depo ve teslimat noktaları',
     stopsCount: '{n} durak, toplam talep {d}',
-    colDemand: 'Talep',
+    colDemand: "Talep (kg)",
     removeStop: 'Durağı kaldır',
     addrPlaceholder: 'örn. İkitelli OSB',
     addrSearchLabel: 'Türkiye adresi ara',
@@ -7680,18 +8214,18 @@ const I18N = {
     objDistanceSub: 'km',
     objDuration: 'Trafikte En Kısa Süre',
     objDurationSub: 'dk',
-    objCost: 'En Düşük Toplam Maliyet',
+    objCost: "En Düşük Toplam Maliyet (TL)",
     objCostSub: 'TL',
     obj_distance: 'En kısa mesafe',
     obj_duration: 'Trafikte en kısa süre',
     obj_cost: 'En düşük maliyet',
-    trafficTitle: 'Çıkış Saati ve Trafik Yoğunluğu',
+    trafficTitle: "Saat Dilimi Trafik Profili",
     trFree: 'Akıcı Trafik',
     trFreeSub: 'serbest akış',
-    trMorning: 'Sabah Zirve',
-    trMidday: 'Öğle Dağıtımı',
-    trEvening: 'Akşam Zirve',
-    trNight: 'Gece Seferi',
+    trMorning: "Sabah 07:30–09:30 Yoğun",
+    trMidday: "Öğle Normal",
+    trEvening: "Akşam 17:00–19:30 Yoğun",
+    trNight: "Gece Akıcı",
     tr_free_flow: 'Akıcı trafik',
     tr_morning_rush: 'Sabah zirve',
     tr_midday: 'Öğle dağıtımı',
@@ -8109,7 +8643,7 @@ const I18N = {
     plan5: 'Compute for benchmark runs and CI',
     plan6: 'One year of domain and hosting for the documentation site and web lab',
     planTotal: 'Total',
-    grantNote: 'QuboForge is released under the Apache-2.0 licence.',
+    grantNote: 'Application text: grant/UNITARY_FOUNDATION_APPLICATION.md. Multi-grant and HPC plan: grant/MULTI_GRANT_AND_HPC_PLAYBOOK.md. Video flow: grant/VIDEO_PITCH_SCRIPT_2MIN.md. Licence: Apache-2.0.',
     // v0.3.0: cutting import / export
     presetLaser: 'CNC laser sheet order',
     cutImportTitle: 'Paste CSV / Excel or upload a file',
@@ -8246,6 +8780,265 @@ const I18N = {
   },
 };
 __exports.I18N = I18N;
+};
+
+// ---- src/defect_geometry.mjs
+__factories["src/defect_geometry.mjs"] = function (__exports, __require) {
+// SPDX-License-Identifier: Apache-2.0
+/** Slab-space centimetres, snapped to the editor's 0.1 cm inputs. */
+function clampDefectRectangle(start, end, slab) {
+  if (![start?.x, start?.y, end?.x, end?.y, slab?.w, slab?.h].every(Number.isFinite) || slab.w < .1 || slab.h < .1) {
+    throw new Error('Kusur çizimi için geçerli plaka koordinatları gerekli.');
+  }
+  // Floor the maximum edge so rounding never sends a rectangle off the slab.
+  const axis = (a, b, size) => {
+    const limit = Math.floor(size * 10) / 10;
+    const snap = v => Math.min(limit, Math.max(0, Math.round(v * 10) / 10));
+    let lo = Math.min(snap(a), snap(b)), hi = Math.max(snap(a), snap(b));
+    if (hi - lo < .1 - 1e-8) { lo = Math.min(lo, limit - .1); hi = lo + .1; }
+    return [Number(lo.toFixed(1)), Number((hi - lo).toFixed(1))];
+  };
+  const [x, w] = axis(start.x, end.x, slab.w), [y, h] = axis(start.y, end.y, slab.h);
+  return { x, y, w, h };
+}
+__exports.clampDefectRectangle = clampDefectRectangle;
+};
+
+// ---- web/industrial.js
+__factories["web/industrial.js"] = function (__exports, __require) {
+// SPDX-License-Identifier: Apache-2.0
+const { MARBLE_PRESETS, MARBLE_SAMPLE, solveMarble, marbleDxf } = __require("src/compilers/marble.mjs");
+const { parsePartsText } = __require("src/exporters/csv.mjs");
+const { readSpreadsheet } = __require("src/exporters/spreadsheet.mjs");
+const { clampDefectRectangle } = __require("src/defect_geometry.mjs");
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+const nf = (n, d = 1) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d }).format(n);
+const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>';
+const kpi = (label, value, sub = '') => `<div class="metric"><span>${esc(label)}</span><b class="num">${esc(value)}</b><small>${esc(sub)}</small></div>`;
+const input = (id, label, value, min, max, step = 1) => `<label class="field"><span>${label}</span><input id="${id}" type="number" value="${value}" min="${min}" max="${max}" step="${step}" required></label>`;
+function download(name, content, type) {
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([content], { type }));
+  a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function bindFileDrop(zone, inputElement, receive, report) {
+  const read = async file => {
+    if (!file) return;
+    try { await receive(await readSpreadsheet(file)); } catch (e) { report(e.message); }
+    inputElement.value = '';
+  };
+  inputElement.addEventListener('change', e => read(e.target.files[0]));
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragging'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('dragging'));
+  zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragging'); read(e.dataTransfer.files[0]); });
+}
+function slabSvg(result, index, interactive = true, photo = '') {
+  const p = result.problem, sheet = result.sheets[index], d = p.defect;
+  const colors = ['#80d7bc','#a5bcf2','#e3c48a','#c3a4e5','#9fcedb'];
+  const localPhoto = /^data:image\/[\w.+-]+;base64,[a-z\d+/=\s]+$/i.test(photo) ? photo : '';
+  return `<svg class="marble-svg${localPhoto ? ' has-photo' : ''}" viewBox="-2 -2 ${p.w + 4} ${p.h + 4}" role="img" aria-label="Plaka ${index + 1}, parça yerleşimleri; ölçüler cm">
+    <rect width="${p.w}" height="${p.h}" fill="#eee8dd" stroke="#6d716a" stroke-width=".6"/>
+    ${localPhoto ? `<image href="${esc(localPhoto)}" x="0" y="0" width="${p.w}" height="${p.h}" preserveAspectRatio="none" opacity=".45" pointer-events="none"/>` : ''}
+    <rect x="${p.trim}" y="${p.trim}" width="${p.w - 2 * p.trim}" height="${p.h - 2 * p.trim}" fill="none" stroke="#687570" stroke-dasharray="2 2" stroke-width=".4"/>
+    ${d ? `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" fill="#efb1a6" stroke="#a13224" stroke-width=".8"/><path d="M${d.x} ${d.y}l${d.w} ${d.h}m0 -${d.h}l-${d.w} ${d.h}" stroke="#a13224" stroke-width=".5"/><text x="${d.x + d.w / 2}" y="${d.y + d.h / 2}" text-anchor="middle" font-size="4" fill="#58190f">KUSUR</text>` : ''}
+    ${sheet.placements.map((r, i) => {
+      const info = `${r.id} · ${r.label} · ${nf(r.w)} × ${nf(r.h)} cm · X ${nf(r.x)} / Y ${nf(r.y)} cm · ${r.veinLock ? 'Damar kilitli' : r.rotated ? '90° döndürüldü' : 'Döndürülmedi'}`;
+      const x = r.x + r.w / 2, y = r.y + r.h / 2, fs = Math.max(1, Math.min(5, r.w / 14, r.h / 5));
+      const arrow = r.rotated ? `M${x} ${y + fs * 1.4}v${fs * 1.4}m-${fs * .5} -${fs * .5}l${fs * .5} ${fs * .5} ${fs * .5} -${fs * .5}` : `M${x - fs} ${y + fs * 2}h${fs * 2}m-${fs * .5} -${fs * .5}l${fs * .5} ${fs * .5}-${fs * .5} ${fs * .5}`;
+      return `<g ${interactive ? `tabindex="0" role="button" data-piece-info="${esc(info)}" aria-label="${esc(info)}"` : ''}><title>${esc(info)}</title><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${colors[i % colors.length]}" stroke="#29483f" stroke-width=".3"/><text x="${x}" y="${y - fs * .3}" text-anchor="middle" font-size="${fs}" fill="#102b24">${esc(r.id)} · ${esc(r.label.slice(0, 24))}</text><text x="${x}" y="${y + fs}" text-anchor="middle" font-size="${fs * .8}" fill="#102b24">${nf(r.w)} × ${nf(r.h)} cm</text><path d="${arrow}" stroke="#29483f" stroke-width=".5" fill="none"/></g>`;
+    }).join('')}</svg>`;
+}
+function marbleSheetHtml(r) {
+  const p = r.problem;
+  return `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o2io · Usta Başı Kesim Föyü</title><style>body{font:14px/1.5 Arial;color:#17201b;margin:24px;font-variant-numeric:tabular-nums}svg{width:100%;max-height:55vh}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:5px;text-align:left}section{break-before:page}tr{break-inside:avoid}@media print{body{margin:10mm}section{page-break-before:always}}</style><h1>o2io · Usta Başı Mermer Kesim Föyü</h1><p>${p.w} × ${p.h} cm · Bıçak ${p.kerf * 10} mm · Kenar ${p.trim * 10} mm · ${nf(p.price)} TL/m² · ${r.sheetCount} plaka · Fire %${nf(r.wastePct)}</p><p>Kusur: ${p.defect ? esc(JSON.stringify(p.defect)) + ' cm; her plakada aynı konum varsayılır.' : 'Yok'}</p><p>Damar oku referansı: plaka üzerinde yatay. Kilit yönü korur; sürekli desen eşleştirmesi ve blok dilimleme bu 2B plana dahil değildir. DXF bitmiş parça konturudur; bıçak telafisi CAM tarafında uygulanır. Tasarruf yalnızca plaka alım maliyetidir; işçilik ve enerji dahil değildir.</p>${r.sheets.map((s, i) => `<section><h2>Plaka ${i + 1} · Fire %${nf(s.wastePct)}</h2>${slabSvg(r, i, false)}<table><thead><tr><th>Parça</th><th>Ölçü cm</th><th>X / Y cm (sol üst)</th><th>Damar</th></tr></thead><tbody>${s.placements.map(p => `<tr><td>${esc(p.id)} · ${esc(p.label)}</td><td>${p.w} × ${p.h}</td><td>${p.x} / ${p.y}</td><td>${p.veinLock ? 'Kilitli' : p.rotated ? '90°' : '0°'}</td></tr>`).join('')}</tbody></table></section>`).join('')}</html>`;
+}
+function initMarble() {
+  let parts = parsePartsText(MARBLE_SAMPLE).parts.map(p => ({ ...p, veinLock: p.rotate }));
+  let result = null, photo = '', photoRead = 0, gesture = null, solveFrame = null;
+  $('p-marble').innerHTML = `<div class="head"><p class="eyebrow">o2io · ÜRETİM PLANLAMA</p><h1>Mermer Plaka &amp; Blok Kesim Optimizasyonu</h1><p>Hazır kesilmiş plakalarda sipariş yerleşimi. Damar yönünü koruyun, çatlak alanı dışarıda bırakın ve ustaya ölçülü kesim föyü verin.</p></div>
+  <div class="split marble-workspace"><form class="controls" id="marbleForm">
+    <label class="field"><span>Türk mermeri hazır ölçüsü</span><select id="marblePreset">${Object.entries(MARBLE_PRESETS).map(([key, p]) => `<option value="${key}">${p.label}</option>`).join('')}</select></label>
+    <div class="grid2">${input('marbleW', 'Plaka eni (cm)', 280, 1, 2000, .1)}${input('marbleH', 'Plaka boyu (cm)', 160, 1, 2000, .1)}${input('marbleKerf', 'Elmas bıçak payı (mm)', 5, 4, 6, .1)}${input('marbleTrim', 'Kenar tıraşı (mm)', 20, 0, 500, .1)}</div>
+    ${input('marblePrice', 'Plaka birim fiyatı (TL/m²)', 2400, 0, 10000000, .01)}
+    <label class="check-row"><input type="checkbox" id="marbleLock"><span>Tüm parçalarda damar yönü kilidi</span></label>
+    <label class="check-row"><input type="checkbox" id="marbleDefect"><span>Çatlak / kusur bölgesini dışla</span></label>
+    <div id="marbleDefectFields" hidden><p class="hint">Her plakada aynı kusur dikdörtgeni; sol üstten cm.</p><div class="grid2">${input('defectX', 'Kusur X (cm)', 120, 0, 2000, .1)}${input('defectY', 'Kusur Y (cm)', 60, 0, 2000, .1)}${input('defectW', 'Kusur eni (cm)', 20, .1, 2000, .1)}${input('defectH', 'Kusur boyu (cm)', 30, .1, 2000, .1)}</div></div>
+    <button class="btn primary" type="submit" id="marbleRun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg>Kesim Planını Hesapla</button>
+    <p class="hint">2B giyotin yerleşimi. Damar kilidi döndürmeyi engeller; fotoğraftan damar eşleştirme veya bloktan plaka dilimleme yapmaz.</p>
+  </form><div class="stage">
+    <div class="metrics" id="marbleMetrics" aria-live="polite"></div>
+    <section class="marble-orders"><div class="drivers-head"><h2>Sipariş parça listesi</h2><button type="button" id="marbleAdd" class="btn small">Parça ekle</button></div><div class="table-wrap"><table class="data"><thead><tr><th>Parça</th><th>En cm</th><th>Boy cm</th><th>Adet</th><th>Damar kilidi</th><th>İşlem</th></tr></thead><tbody id="marbleParts"></tbody></table></div>
+    <details class="drawer" id="marbleImport"><summary>Excel / CSV / TSV parça listesi yükle</summary><div class="drawer-body drop-zone" id="marbleDrop"><label class="field">Dosyayı buraya bırakın veya seçin (.xlsx, .csv, .tsv)<input type="file" id="marbleFile" accept=".xlsx,.csv,.tsv,.txt"></label><p class="hint">Sıra: Parça; En (cm); Boy (cm); Adet; Damar kilidi (1/0). XLSX dosyasının ilk sayfası okunur.</p><textarea id="marbleCsv" rows="4" aria-label="Mermer sipariş verisi"></textarea><div class="btn-row"><button type="button" class="btn small" id="marbleApply">Listeyi uygula</button><button type="button" class="btn small" id="marbleSample">${icon}Örnek şablon indir</button></div></div></details></section>
+    <p class="note" id="marbleError" role="alert" hidden></p>
+    <section class="marble-output"><div class="drivers-head"><label class="field">Yerleşim plakası<select id="marbleSlab" aria-label="Yerleşim plakası"></select></label><div class="btn-row"><button type="button" class="btn small" id="marbleDxf">${icon}CNC DXF (.dxf)</button><button type="button" class="btn small" id="marbleSheet">${icon}Usta Başı Kesim Föyü (.html)</button></div></div>
+    <div class="slab-photo-controls"><label class="field"><span>Mermer Plaka Fotoğrafı Yükle (isteğe bağlı)</span><input type="file" id="marblePhoto" accept="image/*"></label><button type="button" class="btn small" id="marblePhotoClear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Fotoğrafı Kaldır</button></div>
+    <p class="hint" id="marblePhotoStatus" role="status">Fotoğraf yalnızca bu tarayıcıda kalır; sunucuya gönderilmez. Görsel plaka ölçüsüne esnetilir.</p>
+    <p class="hint" id="marbleDrawHint">Çatlak / Kusur Bölgesi çizmek veya değiştirmek için plaka üzerinde sürükleyin. Ölçüler ve kesim planı anında güncellenir. Her plakada aynı kusur varsayılır.</p>
+    <div id="marbleLayout" aria-describedby="marbleDrawHint"></div><p id="marblePieceInfo" class="note" aria-live="polite">Ölçü ve konum için bir parçaya dokunun.</p><p class="hint" id="marbleBaseline"></p><p class="hint">DXF: mm, bitmiş kontur; bıçak telafisini CAM'de uygulayın. TL farkı plaka alım bedelidir; işçilik/enerji dahil değildir. Fiyatlar örnektir, teklifinizle güncelleyin.</p></section>
+  </div></div>`;
+  $('marbleCsv').value = MARBLE_SAMPLE;
+  const report = message => { $('marbleError').hidden = !message; $('marbleError').textContent = message; };
+  const invalidate = () => { result = null; $('marbleDxf').disabled = $('marbleSheet').disabled = true; $('marbleMetrics').innerHTML = ''; draw(); $('marbleBaseline').textContent = ''; $('marblePieceInfo').textContent = 'Girdi değişti. Kesim planını yeniden hesaplayın veya kusur çizin.'; };
+  const renderParts = () => {
+    $('marbleParts').innerHTML = parts.map((p, i) => `<tr data-marble-row="${i}"><td><input aria-label="Parça ${i + 1} adı" data-part="label" value="${esc(p.label)}"></td>${['w', 'h', 'qty'].map(k => `<td><input aria-label="${esc(p.label)} ${k === 'w' ? 'en cm' : k === 'h' ? 'boy cm' : 'adet'}" type="number" min="${k === 'qty' ? 1 : .1}" step="${k === 'qty' ? 1 : .1}" data-part="${k}" value="${p[k]}"></td>`).join('')}<td><input aria-label="${esc(p.label)} damar kilidi" type="checkbox" data-part="veinLock" ${p.veinLock ? 'checked' : ''}></td><td><button class="btn small" type="button" data-marble-delete="${i}">Sil</button></td></tr>`).join('');
+  };
+  const settings = () => ({ preset: $('marblePreset').value, w: Number($('marbleW').value), h: Number($('marbleH').value), kerfMm: Number($('marbleKerf').value), trimMm: Number($('marbleTrim').value), price: Number($('marblePrice').value), veinLock: $('marbleLock').checked,
+    defect: $('marbleDefect').checked ? Object.fromEntries(['x','y','w','h'].map(k => [k, Number($('defect' + k.toUpperCase()).value)])) : null });
+  const draw = () => {
+    if (result) { $('marbleLayout').innerHTML = slabSvg(result, Number($('marbleSlab').value) || 0, true, photo); return; }
+    const p = settings();
+    if (!(p.w >= 1 && p.w <= 2000 && p.h >= 1 && p.h <= 2000)) { $('marbleLayout').innerHTML = '<p class="empty">Plaka ölçülerini kontrol edin.</p>'; return; }
+    p.trim = Math.min(p.trimMm / 10 || 0, p.w / 2, p.h / 2);
+    if (p.defect && !Object.values(p.defect).every(Number.isFinite)) p.defect = null;
+    $('marbleLayout').innerHTML = slabSvg({ problem: p, sheets: [{ placements: [] }] }, 0, true, photo);
+  };
+  const run = () => {
+    report('');
+    try {
+      const selected = Number($('marbleSlab').value) || 0;
+      result = solveMarble({ ...settings(), parts: parts.map(p => ({ ...p, rotate: !p.veinLock })) });
+      const remnant = result.finalSlabRemnant;
+      $('marbleMetrics').innerHTML = kpi('Kullanılan plaka', result.sheetCount, `Sipariş sırası: ${result.baselineSlabs}`)
+        + kpi('Toplam Boşluk / Fire (%)', `%${nf(result.wastePct)}`, `Artan stok dahil boşluk; kesim/kenar/kusur kaybı: ${nf(result.processLossAreaM2, 3)} m²`)
+        + kpi('Kalan Kullanılabilir Artan Alan (m²)', `${nf(result.reusableRemnantM2, 3)} m²`, remnant ? `Son plaka · en büyük temiz dikdörtgen: ${nf(remnant.w, 2)} × ${nf(remnant.h, 2)} cm` : 'Son plakada temiz dikdörtgen artan yok')
+        + kpi('Net plaka tasarrufu', `${nf(result.netSavingsTl, 2)} TL`, `Kazanılan alan: ${nf(result.savedAreaM2, 2)} m²`);
+      $('marbleBaseline').textContent = `Karşılaştırma: ${result.baselineLabel}. ${result.baselineSlabs} → ${result.sheetCount} plaka. Sipariş: ${nf(result.usedAreaM2, 2)} m². Kullanılan plaka bedeli: ${nf(result.materialCostTl, 2)} TL. Küresel optimum garantisi yoktur.`;
+      $('marbleSlab').innerHTML = result.sheets.map((s, i) => `<option value="${i}">Plaka ${i + 1} · ${s.placements.length} parça · Fire %${nf(s.wastePct)}</option>`).join('');
+      $('marbleSlab').value = String(Math.min(selected, result.sheets.length - 1));
+      $('marbleDxf').disabled = $('marbleSheet').disabled = false;
+      $('marblePieceInfo').textContent = 'Ölçü ve konum için bir parçaya dokunun. Damar referansı: yatay ok.';
+      draw();
+    } catch (e) { invalidate(); report(e.message); }
+  };
+  const apply = text => {
+    const parsed = parsePartsText(text);
+    if (parsed.errors.length || !parsed.parts.length) throw new Error(parsed.errors.map(e => `Satır ${e.line}: ${e.message}`).join(' · ') || 'Parça bulunamadı.');
+    parts = parsed.parts.map(p => ({ ...p, veinLock: p.rotate }));
+    $('marbleCsv').value = text; renderParts(); invalidate(); report('Liste alındı. Kesim planını hesaplayın.');
+  };
+  bindFileDrop($('marbleDrop'), $('marbleFile'), apply, report);
+  $('marbleApply').addEventListener('click', () => { try { apply($('marbleCsv').value); } catch (e) { report(e.message); } });
+  $('marbleSample').addEventListener('click', () => download('o2io-mermer-sablon-cm.csv', '\uFEFF' + MARBLE_SAMPLE, 'text/csv;charset=utf-8'));
+  $('marbleForm').addEventListener('submit', e => { e.preventDefault(); run(); });
+  $('marbleForm').addEventListener('input', invalidate);
+  const syncDefect = () => { $('marbleDefectFields').hidden = !$('marbleDefect').checked; for (const el of $('marbleDefectFields').querySelectorAll('input')) el.disabled = !$('marbleDefect').checked; };
+  $('marbleDefect').addEventListener('change', syncDefect);
+  $('marblePreset').addEventListener('change', () => { const p = MARBLE_PRESETS[$('marblePreset').value]; $('marbleW').value = p.w; $('marbleH').value = p.h; $('marblePrice').value = p.price; invalidate(); });
+  $('marbleAdd').addEventListener('click', () => { parts.push({ id: `M${Date.now()}`, label: 'Yeni parça', w: 60, h: 40, qty: 1, veinLock: false }); renderParts(); invalidate(); });
+  $('marbleParts').addEventListener('input', e => { const row = e.target.closest('[data-marble-row]'), k = e.target.dataset.part; if (!row || !k) return; parts[Number(row.dataset.marbleRow)][k] = k === 'veinLock' ? e.target.checked : e.target.value; invalidate(); });
+  $('marbleParts').addEventListener('click', e => { const b = e.target.closest('[data-marble-delete]'); if (b) { parts.splice(Number(b.dataset.marbleDelete), 1); renderParts(); invalidate(); } });
+  $('marbleSlab').addEventListener('change', draw);
+  const layout = $('marbleLayout');
+  const finishFrame = () => { if (solveFrame !== null) { cancelAnimationFrame(solveFrame); solveFrame = null; } };
+  layout.addEventListener('pointerdown', e => {
+    if (gesture || e.isPrimary === false || (e.button != null && e.button !== 0)) return;
+    const svg = e.target.closest('.marble-svg');
+    if (!svg) return;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    const matrix = ctm.inverse(), point = svg.createSVGPoint();
+    const toSlab = event => { point.x = event.clientX; point.y = event.clientY; return point.matrixTransform(matrix); };
+    gesture = { id: e.pointerId, start: toSlab(e), clientX: e.clientX, clientY: e.clientY, toSlab, slab: settings(), moved: false };
+    layout.setPointerCapture(e.pointerId);
+  });
+  const moveDefect = e => {
+    if (!gesture || e.pointerId !== gesture.id) return;
+    if (!gesture.moved && Math.hypot(e.clientX - gesture.clientX, e.clientY - gesture.clientY) < 3) return;
+    gesture.moved = true;
+    e.preventDefault();
+    const d = clampDefectRectangle(gesture.start, gesture.toSlab(e), gesture.slab);
+    $('marbleDefect').checked = true; syncDefect();
+    for (const k of ['x','y','w','h']) $('defect' + k.toUpperCase()).value = d[k];
+    // Invalidate exports immediately, solve at most once per animation frame.
+    $('marbleDxf').disabled = $('marbleSheet').disabled = true;
+    if (solveFrame === null) solveFrame = requestAnimationFrame(() => { solveFrame = null; run(); });
+  };
+  layout.addEventListener('pointermove', moveDefect);
+  const endDefect = e => {
+    if (!gesture || e.pointerId !== gesture.id) return;
+    if (e.type === 'pointerup') moveDefect(e);
+    const { moved } = gesture; gesture = null; finishFrame();
+    if (layout.hasPointerCapture(e.pointerId)) layout.releasePointerCapture(e.pointerId);
+    if (moved) run();
+  };
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) layout.addEventListener(name, endDefect);
+  $('marblePhoto').addEventListener('change', e => {
+    const file = e.target.files[0], seq = ++photoRead;
+    if (!file) return;
+    if (!file.type.startsWith('image/') || file.size > 20 * 1024 * 1024) { $('marblePhotoStatus').textContent = 'En fazla 20 MB boyutunda bir görsel seçin.'; e.target.value = ''; return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (seq !== photoRead) return;
+      photo = String(reader.result); $('marblePhotoClear').disabled = false;
+      $('marblePhotoStatus').textContent = 'Fotoğraf bu tarayıcıda gösteriliyor; profile dahil edilmez ve sunucuya gönderilmez.';
+      draw();
+    };
+    reader.onerror = () => { if (seq === photoRead) $('marblePhotoStatus').textContent = 'Fotoğraf okunamadı. Başka bir görsel seçin.'; };
+    reader.readAsDataURL(file);
+  });
+  const clearPhoto = () => { photoRead++; photo = ''; $('marblePhoto').value = ''; $('marblePhotoClear').disabled = true; $('marblePhotoStatus').textContent = 'Fotoğraf kaldırıldı. Görsel yalnızca tarayıcıda tutulur.'; draw(); };
+  $('marblePhotoClear').addEventListener('click', clearPhoto);
+  const inspect = e => { const p = e.target.closest('[data-piece-info]'); if (p) $('marblePieceInfo').textContent = p.dataset.pieceInfo; };
+  $('marbleLayout').addEventListener('click', inspect);
+  $('marbleLayout').addEventListener('keydown', e => { if (['Enter', ' '].includes(e.key)) { e.preventDefault(); inspect(e); } });
+  $('marbleDxf').addEventListener('click', () => { if (result) download('o2io-mermer-kesim-mm.dxf', marbleDxf(result), 'application/dxf'); });
+  $('marbleSheet').addEventListener('click', () => { if (result) download('o2io-usta-basi-mermer-foyu.html', marbleSheetHtml(result), 'text/html;charset=utf-8'); });
+  for (const el of $('marbleDefectFields').querySelectorAll('input')) el.disabled = true;
+  renderParts(); run();
+  return {
+    snapshot: () => ({ ...settings(), parts: parts.map(p => ({ id: String(p.id), label: p.label, w: Number(p.w), h: Number(p.h), qty: Number(p.qty), veinLock: Boolean(p.veinLock) })) }),
+    restore(m) {
+      gesture = null; finishFrame();
+      for (const [key, id] of Object.entries({ preset: 'marblePreset', w: 'marbleW', h: 'marbleH', kerfMm: 'marbleKerf', trimMm: 'marbleTrim', price: 'marblePrice' })) $(id).value = m[key];
+      $('marbleLock').checked = m.veinLock; $('marbleDefect').checked = !!m.defect;
+      if (m.defect) for (const k of ['x','y','w','h']) $('defect' + k.toUpperCase()).value = m.defect[k];
+      parts = m.parts.map(p => ({ ...p })); syncDefect(); renderParts(); clearPhoto(); run();
+    },
+  };
+}
+function renderHardware(data = globalThis.QUBOFORGE_HERON) {
+  const a = data.problem_A_16q_3regular.qpu_p2, b = data.problem_B_20q_weighted_heavyhex.qpu_p2, bell = data.bell_qrng_16q;
+  const shots = data.circuit_stats.length * data.shots_per_circuit;
+  $('hardwareMetrics').innerHTML = kpi('IBM Heron r2', `${data.backend_qubits} qubit`, data.backend) + kpi('Toplam ölçüm', nf(shots, 0), `${data.circuit_stats.length} devre × ${nf(data.shots_per_circuit, 0)} shot`) + kpi('16q · p=2 ham ortalama kazancı', `+${nf(a.gain_over_random_pct, 2)}%`, `${a.exact_optimum_raw_hits} ham tam optimum isabeti`) + kpi('20q ağırlıklı · p=2 ham kazanç', `+${nf(b.gain_over_random_pct, 2)}%`, `${b.exact_optimum_raw_hits} ham optimum isabeti / 2²⁰ durum`) + kpi('Hibrit en iyi / optimum', `${nf(b.hybrid_refined_ratio * 100, 1)}%`, 'Klasik yerel iyileştirme sonrası') + kpi('8 paralel Bell çifti', `%${nf(bell.mean_bell_fidelity * 100, 2)}`, `En yüksek %${nf(bell.max_bell_fidelity * 100, 2)}`) + kpi('Shannon entropisi / bit', nf(bell.mean_shannon_entropy_per_bit, 5));
+  globalThis.QUBOFORGE_HERON = data;
+  $('hardwareJob').textContent = data.job_id;
+  $('hardwareTimestamp').textContent = new Date(data.timestamp_utc).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }) + ' (Türkiye)';
+  $('hardwareDownload').onclick = () => download('quboforge_ibm_heron_r2_results.json', JSON.stringify(data, null, 2), 'application/json');
+  $('hardwareUtility').innerHTML = hardwareEvidenceHtml(data);
+}
+
+/** Recorded evidence only: no QPU submission, inferred measurements or mixed baselines. */
+function hardwareEvidenceHtml(data) {
+  const u = data.utilityScaleAndZne;
+  if (!u) return '<p class="note">Utility-scale ve ZNE kaynak dosyası bulunamadı.</p>';
+  const row = (backend, problem, r, ref, shots, job, reference) => `<tr><th scope="row">${esc(backend)}</th><td>${esc(problem)}</td><td class="num">${nf(r.raw_qpu_mean_cut, 4)}</td><td class="num">${nf(r.raw_qpu_best_cut, 4)}</td><td class="num">+${nf(r.gain_over_random_pct, 2)}%</td><td class="num">${nf(r.hybrid_refined_best_cut, 4)}</td><td class="num">${nf(ref, 4)}<small>${esc(reference)}</small></td><td class="num">${nf(100 * (r.ratio_vs_classical_ref ?? r.hybrid_refined_ratio), 2)}%</td><td class="num">${nf(shots, 0)}</td><td><code>${esc(job)}</code></td></tr>`;
+  let rows = row(data.backend, '16q · p=2', data.problem_A_16q_3regular.qpu_p2, data.problem_A_16q_3regular.exact_optimum, data.shots_per_circuit, data.job_id, 'Kesin optimum');
+  rows += row(data.backend, '20q · p=2', data.problem_B_20q_weighted_heavyhex.qpu_p2, data.problem_B_20q_weighted_heavyhex.exact_optimum, data.shots_per_circuit, data.job_id, 'Kesin optimum');
+  for (const key of ['utility_scale_40q', 'utility_scale_60q']) {
+    const problem = u[key];
+    for (const backend of ['ibm_fez', 'ibm_marrakesh']) rows += row(backend, `${problem.qubits}q · ${problem.edges} kenar`, problem[backend], problem.classical_ref_best, problem[backend].shots, u.jobs[backend + '_job_id'], 'Klasik en iyi referans');
+  }
+  const z = u.real_hardware_zne_12q_ibm_fez;
+  const scales = [1, 3, 5].map(s => `<tr><th scope="row">${s}x</th><td class="num">${nf(z[`scale_${s}x`], 4)}</td></tr>`).join('');
+  return `<article class="hardware-evidence"><h2>3-QPU karşılaştırması · Utility-Scale 40q / 60q</h2>
+    <p>ibm_kingston: kaydedilmiş 16q/20q referansı. ibm_fez ve ibm_marrakesh: 40q/60q deneyleri. Farklı boyutlardaki problemler cihaz sıralaması değildir.</p>
+    <div class="table-wrap" tabindex="0" aria-label="Üç QPU ölçümleri"><table class="data hardware-comparison"><caption>Ham QPU ve klasik iyileştirme sonrası hibrit sonuçlar</caption><thead><tr><th scope="col">QPU</th><th scope="col">Problem</th><th scope="col">Ham ortalama kesit</th><th scope="col">Ham en iyi</th><th scope="col">Rastgeleye göre kazanç</th><th scope="col">Hibrit en iyi</th><th scope="col">Referans kesit</th><th scope="col">Hibrit / referans</th><th scope="col">Shot</th><th scope="col">Job ID</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>40q durum uzayı: <code>${esc(u.utility_scale_40q.state_space)}</code> · 60q: <code>${esc(u.utility_scale_60q.state_space)}</code>. 40q/60q yüzdeleri, kanıtlanmış optimum yerine dosyada kayıtlı klasik en iyi referansa göredir. Hibrit sonuçlar klasik yerel iyileştirme içerir.</p>
+    <p>Ölçüm zamanı (UTC): <time>${esc(u.timestamp_utc)}</time> · Kaynak: <code>benchmarks/ibm-heron-r2-2026-12-06/quboforge_utility_scale_zne_results.json</code></p></article>
+    <article class="hardware-evidence"><h2>Gerçek donanım ZNE · ibm_fez · ${z.qubits}q</h2>
+    <p>Kapı katlama: <strong>1x → 3x → 5x</strong>. Aynı 12q deneyinin ham ölçümleri ve sıfır gürültü kestirimleri.</p>
+    <div class="table-wrap"><table class="data"><caption>Gürültü ölçeği ve ham ortalama kesit</caption><thead><tr><th scope="col">Ölçek</th><th scope="col">Ortalama kesit</th></tr></thead><tbody>${scales}</tbody></table></div>
+    <div class="metrics">${kpi('Doğrusal ZNE · sıfır gürültü', nf(z.zne_linear_extrapolated_zero_noise, 4))}${kpi('Richardson ZNE · sıfır gürültü', nf(z.zne_richardson_extrapolated_zero_noise, 4))}${kpi('Doğrusal ZNE kazanımı', '+' + z.zne_improvement_over_raw_1x.toFixed(4), '1x ham ortalamaya göre kesit puanı; yüzde değildir')}</div>
+    <p>ZNE değeri ekstrapolasyon kestirimidir. +0.4117 doğrusal kestirimin 1x ham ölçüme göre artışıdır; 40q/60q deneylerine uygulanmış bir kazanç değildir. Job ID: <code>${esc(u.jobs.ibm_fez_job_id)}</code>. Kaynak yenileme yeni QPU işi çalıştırmaz.</p></article>`;
+}
+__exports.bindFileDrop = bindFileDrop;
+__exports.slabSvg = slabSvg;
+__exports.marbleSheetHtml = marbleSheetHtml;
+__exports.initMarble = initMarble;
+__exports.renderHardware = renderHardware;
+__exports.hardwareEvidenceHtml = hardwareEvidenceHtml;
 };
 
 // ---- web/pqc.js
@@ -8422,9 +9215,156 @@ function createPqcPanel({ $, t, nf, esc, metric, withBusy, withBusyAsync, postJs
     }
   }
 
-  return { bind, render() { renderLattice(); renderAudit(); }, open() { if (!lattice && !latticeError) runLattice(); } };
+  return { bind, render() { renderLattice(); renderAudit(); }, open() {
+    if (!lattice && !latticeError) runLattice();
+    else { renderLattice(); renderAudit(); }
+  } };
 }
 __exports.createPqcPanel = createPqcPanel;
+};
+
+// ---- src/factory_profile.mjs
+__factories["src/factory_profile.mjs"] = function (__exports, __require) {
+// SPDX-License-Identifier: Apache-2.0
+const { normaliseMarble, MARBLE_PRESETS } = __require("src/compilers/marble.mjs");
+const { CVRP_PRESETS } = __require("src/compilers/cvrp_presets.mjs");
+const { TRAFFIC_PROFILES } = __require("src/compilers/traffic.mjs");
+const { clockMinutes, deliveryFields } = __require("src/compilers/delivery_windows.mjs");
+
+const FACTORY_PROFILE_KEY = 'quboforge_factory_profile_v1';
+const FACTORY_PROFILE_MAX_BYTES = 1024 * 1024;
+const fail = () => { throw new Error('Fabrika profili geçersiz veya sürümü desteklenmiyor.'); };
+const object = v => { if (!v || typeof v !== 'object' || Array.isArray(v)) fail(); return v; };
+const number = (v, min, max, integer = false) => {
+  if (typeof v !== 'number' || !Number.isFinite(v) || v < min || v > max || (integer && !Number.isInteger(v))) fail();
+  return v;
+};
+const text = (v, max = 200) => { if (typeof v !== 'string' || v.length > max) fail(); return v; };
+const boolean = v => { if (typeof v !== 'boolean') fail(); return v; };
+const choice = (v, values) => { if (!values.includes(v)) fail(); return v; };
+const time = v => { text(v, 5); if (v !== '' && !/^\d{2}:\d{2}$/.test(v)) fail(); clockMinutes(v); return v; };
+const point = v => { object(v); return { label: text(v.label), lat: number(v.lat, -90, 90), lng: number(v.lng, -180, 180) }; };
+
+/** Validate completely before applying; rebuild an allowlisted object, never merge imported keys. */
+function validateFactoryProfile(value) {
+  const p = object(value);
+  if (p.version !== 1) fail();
+  const m = object(p.marble), f = object(p.fleet);
+  if (!Array.isArray(m.parts) || !m.parts.length || m.parts.length > 500) fail();
+  const marble = {
+    preset: choice(m.preset, Object.keys(MARBLE_PRESETS)), w: number(m.w, 1, 2000), h: number(m.h, 1, 2000),
+    kerfMm: number(m.kerfMm, 4, 6), trimMm: number(m.trimMm, 0, 500), price: number(m.price, 0, 1e7), veinLock: boolean(m.veinLock),
+    defect: m.defect === null ? null : Object.fromEntries(['x', 'y', 'w', 'h'].map(k => [k, number(object(m.defect)[k], 0, 2000)])),
+    parts: m.parts.map(v => { const a = object(v); return { id: text(a.id), label: text(a.label), w: number(a.w, .1, 2000), h: number(a.h, .1, 2000), qty: number(a.qty, 1, 500, true), veinLock: boolean(a.veinLock) }; }),
+  };
+  normaliseMarble(marble); // Shared trim, defect bounds, unique ids and total-piece limits.
+  const fleet = {
+    preset: choice(f.preset, Object.keys(CVRP_PRESETS)), kind: choice(f.kind, ['geo', 'grid']),
+    vehicles: number(f.vehicles, 1, 5, true), capacity: number(f.capacity, 1, 1e6),
+    customers: number(f.customers, 8, 40, true), seed: number(f.seed, 1, 999999, true),
+    objective: choice(f.objective, ['distance', 'duration', 'cost']), traffic: choice(f.traffic, Object.keys(TRAFFIC_PROFILES)),
+    departureClock: time(f.departureClock), fuel: number(f.fuel, 0, 1000), fuelPrice: number(f.fuelPrice, 0, 1e6),
+    driverCost: number(f.driverCost, 0, 1e6), days: number(f.days, 1, 366, true), fx: number(f.fx, 1, 1e6),
+    depot: null, stops: [],
+  };
+  if (!fleet.departureClock || CVRP_PRESETS[fleet.preset].kind !== fleet.kind) fail();
+  if (fleet.kind === 'geo') {
+    fleet.depot = point(f.depot);
+    if (!Array.isArray(f.stops) || f.stops.length < 2 || f.stops.length > 39) fail();
+    fleet.stops = f.stops.map(v => {
+      const s = { ...point(v), demand: number(v.demand, 0, 100000), windowStart: time(v.windowStart), windowEnd: time(v.windowEnd), serviceMin: number(v.serviceMin, 0, 480) };
+      deliveryFields(s);
+      return s;
+    });
+  }
+  return { version: 1, marble, fleet };
+}
+
+function serializeFactoryProfile(profile) {
+  return JSON.stringify(validateFactoryProfile(profile), null, 2);
+}
+function parseFactoryProfile(json) {
+  if (typeof json !== 'string' || json.length > FACTORY_PROFILE_MAX_BYTES) fail();
+  return validateFactoryProfile(JSON.parse(json));
+}
+
+/** Session fallback also works when accessing localStorage itself throws. */
+function createFactoryProfileStore(getStorage = () => globalThis.localStorage) {
+  let session = null;
+  return {
+    save(profile) {
+      const json = serializeFactoryProfile(profile);
+      session = json;
+      try { getStorage().setItem(FACTORY_PROFILE_KEY, json); return { persisted: true }; }
+      catch { return { persisted: false }; }
+    },
+    load() {
+      let json;
+      // The latest session save must win over an older value after quota failure.
+      try { json = session ?? getStorage().getItem(FACTORY_PROFILE_KEY); } catch { json = session; }
+      return json ? parseFactoryProfile(json) : null;
+    },
+  };
+}
+__exports.FACTORY_PROFILE_KEY = FACTORY_PROFILE_KEY;
+__exports.FACTORY_PROFILE_MAX_BYTES = FACTORY_PROFILE_MAX_BYTES;
+__exports.validateFactoryProfile = validateFactoryProfile;
+__exports.serializeFactoryProfile = serializeFactoryProfile;
+__exports.parseFactoryProfile = parseFactoryProfile;
+__exports.createFactoryProfileStore = createFactoryProfileStore;
+};
+
+// ---- web/factory-profile.js
+__factories["web/factory-profile.js"] = function (__exports, __require) {
+// SPDX-License-Identifier: Apache-2.0
+const { createFactoryProfileStore, parseFactoryProfile, serializeFactoryProfile, FACTORY_PROFILE_MAX_BYTES } = __require("src/factory_profile.mjs");
+
+function initFactoryProfile({ marble, snapshotFleet, restoreFleet, download }) {
+  const $ = id => document.getElementById(id);
+  if (!$('factoryProfileSave')) return;
+  const store = createFactoryProfileStore();
+  const report = message => { $('factoryProfileStatus').textContent = message; };
+  const snapshot = () => ({ version: 1, marble: marble.snapshot(), fleet: snapshotFleet() });
+  const save = () => {
+    try {
+      const { persisted } = store.save(snapshot());
+      report(persisted ? 'Fabrika profili bu tarayıcıya kaydedildi.' : 'Tarayıcı depolaması kullanılamıyor. Profil bu oturumda tutuluyor; kalıcı kopya için JSON Dışa Aktar kullanın.');
+      return true;
+    } catch (e) { report(`Profil kaydedilemedi: ${e.message}`); return false; }
+  };
+  const restore = profile => {
+    // parse/validate has already completed for both modules before any edits.
+    marble.restore(profile.marble); restoreFleet(profile.fleet);
+  };
+  $('factoryProfileSave').addEventListener('click', save);
+  $('factoryProfileLoad').addEventListener('click', () => {
+    try {
+      const profile = store.load();
+      if (!profile) { report('Kayıtlı profil yok. Önce kaydedin veya bir JSON dosyası içe aktarın.'); return; }
+      restore(profile); report('Fabrika profili yüklendi; kesim ve filo planları yeniden hesaplandı.');
+    } catch (e) { report(`Profil yüklenemedi: ${e.message}`); }
+  });
+  $('factoryProfileExport').addEventListener('click', () => {
+    try {
+      // Export current inputs directly, including when localStorage is blocked.
+      download('o2io-fabrika-profili-v1.json', serializeFactoryProfile(snapshot()), 'application/json;charset=utf-8');
+      report('Fabrika profili JSON olarak dışa aktarıldı.');
+    } catch (e) { report(`Profil dışa aktarılamadı: ${e.message}`); }
+  });
+  $('factoryProfileImport').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > FACTORY_PROFILE_MAX_BYTES) throw new Error('Profil dosyası en fazla 1 MB olabilir.');
+      const profile = parseFactoryProfile(await file.text());
+      restore(profile);
+      const { persisted } = store.save(profile);
+      report(persisted ? 'JSON profili içe aktarıldı ve bu tarayıcıya kaydedildi.' : 'JSON profili içe aktarıldı. Depolama kapalı; profil bu oturumda tutuluyor.');
+    } catch (e) { report(`JSON profili içe aktarılamadı: ${e.message}`); }
+    finally { e.target.value = ''; }
+  });
+}
+__exports.initFactoryProfile = initFactoryProfile;
 };
 
 // ---- web/app.js
@@ -8437,7 +9377,9 @@ __factories["web/app.js"] = function (__exports, __require) {
 
 const qf = __require("src/index.mjs");
 const { I18N } = __require("web/i18n.js");
+const { initMarble, bindFileDrop, renderHardware } = __require("web/industrial.js");
 const { createPqcPanel } = __require("web/pqc.js");
+const { initFactoryProfile } = __require("web/factory-profile.js");
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -8456,10 +9398,13 @@ const state = {
   cut: null,
   cutError: null,
   cvrp: null,
-  cvrpPreset: 'istanbul_osb',
+  cvrpDirty: false,
+  cvrpPreset: qf.cvrp.INDUSTRIAL_ROUTING_DEFAULTS.preset,
   cvrpLayer: 'forge',
-  cvrpObjective: 'distance',
-  cvrpTraffic: 'free_flow',
+  cvrpObjective: qf.cvrp.INDUSTRIAL_ROUTING_DEFAULTS.optimizeBy,
+  cvrpTraffic: qf.cvrp.INDUSTRIAL_ROUTING_DEFAULTS.trafficProfile,
+  workspace: 'business',
+  opening: true,
   cvrpFit: true,
   fleet: null,
   addr: null,
@@ -8506,6 +9451,7 @@ const num = (value, fallback = 0) => {
 const r2 = (v) => Math.round(v * 100) / 100;
 
 function metric(label, value, sub = '', cls = '') {
+  if (state.workspace === 'business' && /QUBO|dSB|qubit|spin/i.test(label + ' ' + sub)) return '';
   return `<div class="metric ${cls}"><span>${esc(label)}</span><b>${esc(value)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
 }
 
@@ -8594,15 +9540,14 @@ async function postJson(url, body) {
   } catch {
     data = null;
   }
-  if (!response.ok) {
-    throw Object.assign(new Error((data && data.error) || `HTTP ${response.status}`), { code: data?.code, status: response.status });
-  }
+  if (!response.ok) throw Object.assign(new Error((data && data.error) || `HTTP ${response.status}`), { status: response.status, code: data?.code });
   return data;
 }
 
+const pqc = createPqcPanel({ $, t, nf, esc, metric, withBusy, withBusyAsync, postJson, downloadText, isFile });
+
 const fileStamp = () => new Date().toISOString().slice(0, 10);
 const slugify = (s) => qf.cvrp.foldTr(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'plan';
-const pqc = createPqcPanel({ $, t, nf, esc, metric, withBusy, withBusyAsync, postJson, downloadText, isFile });
 
 // --------------------------------------------------------------- i18n/theme
 
@@ -8630,8 +9575,8 @@ function applyI18n() {
   renderLoad();
   renderEnergy();
   renderZne();
-  renderBench();
   pqc.render();
+  renderBench();
 }
 
 function setTheme(theme) {
@@ -8648,6 +9593,8 @@ const tabs = [...document.querySelectorAll('.tab')];
 
 function selectTab(name, focus = false) {
   if (!tabs.some((tab) => tab.dataset.tab === name)) name = 'cvrp';
+  const workspace = ['lab', 'noise', 'pqc', 'hardware', 'grant'].includes(name) ? 'research' : 'business';
+  setWorkspace(workspace);
   state.tab = name;
   for (const tab of tabs) {
     const on = tab.dataset.tab === name;
@@ -8667,7 +9614,11 @@ function selectTab(name, focus = false) {
     if (!state.cvrp) {
       // quick first view, then the real road network (server mode, real-map recipes)
       runCvrp();
-      if (roadsWanted()) realRoads(false);
+      if (!state.opening) {
+        if (roadsWanted()) realRoads(false);
+      }
+      if (state.opening) { state.road = { phase: 'snapshot', provider: state.fleet?.road?.provider || 'estimate' }; renderRoadBar(); }
+      state.opening = false;
     } else if (fleetMap) fleetMap.draw();
   }
   if (name === 'industry' && !state.industryRan) {
@@ -8678,7 +9629,15 @@ function selectTab(name, focus = false) {
   }
   if (name === 'noise' && !state.zne && !state.errors.zne) runZne();
   if (name === 'pqc') pqc.open();
+  if (name === 'hardware') renderHardware();
   if (name === 'grant' && !state.benchRequested) loadBench();
+}
+
+function setWorkspace(workspace) {
+  state.workspace = workspace;
+  document.body.dataset.workspace = workspace;
+  for (const button of document.querySelectorAll('[data-workspace-mode]')) button.setAttribute('aria-pressed', String(button.dataset.workspaceMode === workspace));
+  for (const tab of tabs) tab.hidden = ['lab', 'noise', 'pqc', 'hardware', 'grant'].includes(tab.dataset.tab) !== (workspace === 'research');
 }
 
 function setIndustryView(view) {
@@ -9356,6 +10315,7 @@ function renderStops() {
         <span class="stop-id">${i + 1}</span>
         <span class="stop-name">${esc(s.label)}<small class="num">${coords(s)}</small></span>
         <label class="stop-demand"><span>${esc(t('colDemand'))}</span><input type="number" min="0" max="100000" step="1" inputmode="numeric" data-demand="${i}" value="${esc(s.demand)}" aria-label="${esc(t('colDemand'))} ${esc(s.label)}"></label>
+        <div class="stop-windows"><label>Başlangıç<input type="time" data-window-field="windowStart" aria-label="${esc(s.label)} teslimat başlangıcı" value="${esc(s.windowStart || '')}"></label><label>Bitiş<input type="time" data-window-field="windowEnd" aria-label="${esc(s.label)} teslimat bitişi" value="${esc(s.windowEnd || '')}"></label><label>Servis dk<input type="number" min="0" max="480" data-window-field="serviceMin" aria-label="${esc(s.label)} servis dk" value="${num(s.serviceMin)}"></label></div>
         <button type="button" class="row-del" data-stop-del="${i}" aria-label="${esc(t('removeStop'))} ${esc(s.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
       </div>`,
     )
@@ -9363,6 +10323,31 @@ function renderStops() {
   box.innerHTML = html;
   const total = f.stops.reduce((a, s) => a + Math.max(0, num(s.demand)), 0);
   $('cvrpStopCount').textContent = t('stopsCount', { n: f.stops.length, d: nf(total) });
+}
+
+const FACTORY_FLEET_INPUTS = {
+  vehicles: 'cvrpK', capacity: 'cvrpCap', customers: 'cvrpN', seed: 'cvrpSeed',
+  fuel: 'cvrpFuel', fuelPrice: 'cvrpPrice', driverCost: 'fleetDriverCost', days: 'cvrpDays', fx: 'cvrpFx',
+};
+function snapshotFactoryFleet() {
+  const f = state.fleet;
+  return {
+    ...Object.fromEntries(Object.entries(FACTORY_FLEET_INPUTS).map(([k, id]) => [k, Number($(id).value)])),
+    preset: state.cvrpPreset, kind: f.kind, objective: state.cvrpObjective, traffic: state.cvrpTraffic,
+    departureClock: $('fleetDeparture').value,
+    depot: f.kind === 'geo' ? { ...f.depot } : null,
+    stops: f.kind === 'geo' ? f.stops.map(s => ({ ...s, demand: Number(s.demand), windowStart: s.windowStart || '', windowEnd: s.windowEnd || '', serviceMin: Number(s.serviceMin || 0) })) : [],
+  };
+}
+function restoreFactoryFleet(f) {
+  loadCvrpPreset(f.preset); // Cancels old requests and restores mode-specific controls.
+  state.fleet = f.kind === 'geo' ? { kind: 'geo', depot: { ...f.depot }, stops: f.stops.map(s => ({ ...s })), road: null, geometries: null, geomCache: {} } : { kind: 'grid' };
+  for (const [k, id] of Object.entries(FACTORY_FLEET_INPUTS)) $(id).value = f[k];
+  $('cvrpKOut').textContent = String(f.vehicles); $('cvrpNOut').textContent = String(f.customers);
+  state.cvrpObjective = f.objective; state.cvrpTraffic = f.traffic;
+  $('fleetDeparture').value = f.departureClock;
+  state.cvrpDirty = false; state.cvrpFit = true;
+  syncTrafficControls(); renderStops(); renderRoadBar(); runCvrp();
 }
 
 function renderProvider() {
@@ -9401,7 +10386,7 @@ function fleetChanged(keepView = false) {
 }
 
 function fleetInstance() {
-  const vehicles = clampInt($('cvrpK').value, 2, 6, 4);
+  const vehicles = clampInt($('cvrpK').value, 1, 5, 4);
   const f = state.fleet;
   if (!f || f.kind === 'grid') {
     const customers = clampInt($('cvrpN').value, 8, 40, 24);
@@ -9413,10 +10398,10 @@ function fleetInstance() {
   if (f.stops.length < 2) throw new Error(t('errFewStops'));
   const capacity = Math.max(1, num($('cvrpCap').value, 60));
   const depot = { ...f.depot };
-  const customers = f.stops.map((s, i) => ({ id: i + 1, label: s.label, lat: Number(s.lat), lng: Number(s.lng), demand: Math.max(0, num(s.demand)) }));
+  const customers = f.stops.map((s, i) => ({ id: i + 1, label: s.label, lat: Number(s.lat), lng: Number(s.lng), demand: Math.max(0, num(s.demand)), windowStart: s.windowStart || '', windowEnd: s.windowEnd || '', serviceMin: num(s.serviceMin) }));
   const big = customers.find((c) => c.demand > capacity);
   if (big) throw new Error(t('errDemandCap', { s: big.label, d: nf(big.demand), c: nf(capacity) }));
-  const instance = { depot, customers, vehicles, capacity };
+  const instance = { depot, customers, vehicles, capacity, departureClock: $('fleetDeparture').value || '13:00' };
   if (f.road && Array.isArray(f.road.km) && f.road.km.length === customers.length + 1) {
     instance.distanceMatrix = f.road.km;
     // Free-flow minutes go in; the compiler applies the corridor model of the chosen
@@ -9447,12 +10432,16 @@ function runCvrp(keepView = false) {
       sb: { steps: 400, nTrajectories: 24 },
       optimizeBy: state.cvrpObjective,
       trafficProfile: state.cvrpTraffic,
+      trafficFuel: true,
+      fuelCostPerKm: Math.max(0, num($('cvrpFuel').value, 12)) * Math.max(0, num($('cvrpPrice').value, 55)) / 100,
+      driverCostPerMin: Math.max(0, num($('fleetDriverCost').value, 9)),
     });
     const f = state.fleet;
     const key = routesKey(result);
     let geometries = f && f.geometries && f.geometries.forKey === key ? f.geometries : null;
     if (!geometries && f && f.geomCache && f.geomCache[key]) geometries = f.geomCache[key];
     state.cvrp = { result, geometries };
+    state.cvrpDirty = false;
     if (!keepView) state.cvrpFit = true;
   } catch (err) {
     state.cvrp = null;
@@ -9510,6 +10499,7 @@ function solveCvrp(forceMatrix = false, keepView = false) {
   withBusy($('cvrpRun'), () => runCvrp(keepView), () => {
     if (roadsWanted()) realRoads(forceMatrix);
   });
+  if (state.cvrp) invalidateFleetPlan();
 }
 
 /** Real road matrix, solve on it, then the road geometry of both plans. */
@@ -9606,10 +10596,12 @@ function renderRoadBar() {
     badgeState = 'google';
     badgeText = t(keyOn ? 'roadBadgeGoogle' : 'roadBadgeGoogleServer');
   }
+  if (road.phase === 'snapshot') { badgeState = 'embedded'; badgeText = road.provider === 'estimate' ? (state.lang === 'tr' ? 'Açılış: mesafe ve süre tahmini' : 'Opening: estimated distance and time') : (state.lang === 'tr' ? 'Açılış: kayıtlı yol tablosu' : 'Opening: recorded road table'); }
   badge.dataset.state = badgeState;
   $('cvrpRoadBadgeText').textContent = badgeText;
   let status = '';
-  if (isFile) status = t('roadFileNote');
+  if (road.phase === 'snapshot') status = state.lang === 'tr' ? 'İstanbul OSB örnek senaryosu: koordinatlardan mesafe tahmini (Haversine ×1,28), 40 km/sa serbest hız ve öğle trafik modeli. Canlı veri değildir; gerçek yol için yeniden hesaplayın.' : 'Istanbul OSB example: coordinate-based distance estimate (Haversine ×1.28), 40 km/h free-flow speed and midday traffic model. Recompute to fetch real roads.';
+  else if (isFile) status = t('roadFileNote');
   else if (road.phase === 'loading') status = t(road.google ? 'roadLoadingGoogle' : 'roadLoading');
   else if (road.phase === 'done' || road.phase === 'fallback') status = t('roadDone', { p: providerName(road.provider || 'estimate'), g: providerName(road.geometryProvider || 'straight') });
   else if (road.phase === 'failed') status = t('roadFailed', { m: road.message || '-' });
@@ -9796,7 +10788,7 @@ async function importStops(replace) {
   for (const row of parsed.stops) {
     k++;
     if (Number.isFinite(row.lat) && Number.isFinite(row.lng)) {
-      added.push({ label: row.label, lat: row.lat, lng: row.lng, demand: row.demand });
+      added.push({ ...row });
       continue;
     }
     setStopsMessage(t('geocodeProgress', { k, n: parsed.stops.length }));
@@ -9829,11 +10821,9 @@ async function importStops(replace) {
 
 function stopsSampleCsv() {
   const f = state.fleet && state.fleet.kind === 'geo' ? state.fleet : null;
-  const head = state.lang === 'tr' ? 'Ad;Enlem;Boylam;Talep' : 'Name;Latitude;Longitude;Demand';
+  const head = state.lang === 'tr' ? 'Ad;Enlem;Boylam;Talep kg;Başlangıç;Bitiş;Servis dk' : 'Name;Latitude;Longitude;Demand kg;Window start;Window end;Service min';
   const dec = (v) => (state.lang === 'tr' ? String(v).replace('.', ',') : String(v));
-  const rows = (f ? f.stops.slice(0, 4) : []).map((s) => `${s.label};${dec(s.lat)};${dec(s.lng)};${s.demand}`);
-  rows.push(state.lang === 'tr' ? 'Gebze Plastikçiler OSB;Gebze Plastikçiler OSB, Kocaeli;12' : 'Gebze Plastikciler OIZ;Gebze Plastikçiler OSB, Kocaeli;12');
-  rows.push(state.lang === 'tr' ? 'Bursa Nilüfer OSB;Nilüfer OSB, Bursa;9' : 'Bursa Nilufer OIZ;Nilüfer OSB, Bursa;9');
+  const rows = (f ? f.stops.slice(0, 4) : []).map((s) => `${s.label};${dec(s.lat)};${dec(s.lng)};${s.demand};13:00;22:00;5`);
   return `﻿${head}\r\n${rows.join('\r\n')}\r\n`;
 }
 
@@ -9846,10 +10836,10 @@ function driverSheetHtml() {
     const links = inst.geo ? qf.cvrp.googleMapsRouteUrls(inst, route) : [];
     const dur = route.durationMin !== undefined ? ` &middot; ${esc(fmtDuration(route.durationMin))}` : '';
     body += `<h2>${esc(t('vehicleN', { k: v + 1 }))} &middot; ${route.stops.length} ${esc(t('stopsUnit'))} &middot; ${nf(route.distance, 1)} km${dur} &middot; ${nf(route.load)} / ${nf(inst.capacity)}</h2>`;
-    body += `<table><thead><tr><th class="r">${esc(t('colSeq'))}</th><th>${esc(t('colStop'))}</th><th>${esc(t('colLatLng'))}</th><th class="r">${esc(t('colDemand'))}</th><th class="r">${esc(t('colCumLoad'))}</th><th class="r">${esc(t('colLegKm'))}</th><th class="r">${esc(t('colLegMin'))}</th><th>${esc(t('signature'))}</th></tr></thead><tbody>`;
+    body += `<table><thead><tr><th class="r">${esc(t('colSeq'))}</th><th>${esc(t('colStop'))}</th><th>${esc(t('colLatLng'))}</th><th class="r">${esc(t('colDemand'))}</th><th class="r">${esc(t('colCumLoad'))}</th><th class="r">${esc(t('colLegKm'))}</th><th class="r">${esc(t('colLegMin'))}</th><th>Servis başlangıcı</th><th>Bekleme / gecikme dk</th><th>Pencere / servis dk</th><th>${esc(t('signature'))}</th></tr></thead><tbody>`;
     for (const r of rows.filter((x) => x.vehicle === v + 1)) {
       const ll = r.lat === null ? '-' : `${r.lat.toFixed(5)}, ${r.lng.toFixed(5)}`;
-      body += `<tr><td class="num r">${r.seq}</td><td>${esc(r.stopId === 0 ? `${t('depot')}: ${r.label}` : r.label)}</td><td class="num">${ll}</td><td class="num r">${nf(r.demand)}</td><td class="num r">${nf(r.load)}</td><td class="num r">${r.legKm === null ? '-' : nf(r.legKm, 1)}</td><td class="num r">${r.legMin === null ? '-' : nf(r.legMin)}</td><td></td></tr>`;
+      body += `<tr><td class="num r">${r.seq}</td><td>${esc(r.stopId === 0 ? `${t('depot')}: ${r.label}` : r.label)}</td><td class="num">${ll}</td><td class="num r">${nf(r.demand)}</td><td class="num r">${nf(r.load)}</td><td class="num r">${r.legKm === null ? '-' : nf(r.legKm, 1)}</td><td class="num r">${r.legMin === null ? '-' : nf(r.legMin)}</td><td>${r.startMin != null ? esc(clockPlus('00:00', r.startMin)) : '-'}</td><td>${nf(r.waitMin || 0)} / ${nf(r.lateMin || 0)}</td><td>${r.windowStart != null ? esc(clockPlus('00:00', r.windowStart)) : '—'} – ${r.windowEnd != null ? esc(clockPlus('00:00', r.windowEnd)) : '—'} / ${nf(r.serviceMin || 0)}</td><td></td></tr>`;
     }
     body += '</tbody></table>';
     links.forEach((u, j) => {
@@ -9956,19 +10946,23 @@ function renderDrivers(result) {
             (u, j) => `<a class="btn gmaps gmaps-nav" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${pinIcon}<span>${esc(urls.length > 1 ? t('gmapsNavPart', { k: j + 1, n: urls.length }) : t('gmapsNav'))}</span></a>`,
           )
           .join('');
+        if (!state.cvrpDirty && result.validation.optimized.ok) {
+          const shareIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9 9 9.5 9.5 0 0 1-4-.9L3 21l1.4-5a9 9 0 1 1 16.6-4.5zM8 8c0 4 4 8 8 8l1-3-3-1-1 1-2-2 1-1-1-3z"/></svg>';
+          links += `<a class="btn whatsapp-dispatch" href="${esc(qf.cvrp.driverDispatchWhatsAppUrl(result, k, { vehicleLabel: t('vehicleN', { k: k + 1 }) }))}" target="_blank" rel="noopener noreferrer">${shareIcon}<span>WhatsApp'tan Şoföre Gönder</span></a>`;
+        }
       }
       const depotName = esc(inst.depot.label || t('depot'));
       const leg = (row) => (row.legKm === null ? '' : `<small class="num">${esc(t('tripLeg', { k: nf(row.legKm, 1), m: row.legMin === null ? '-' : fmtDuration(row.legMin) }))}</small>`);
       let steps = `<li><span class="seq depot">D</span><span class="what">${esc(t('tripDepart'))}<small>${depotName}</small></span><span class="eta">${clock ? esc(clock) : ''}</span></li>`;
       for (const row of rows.filter((x) => x.vehicle === k + 1)) {
         if (row.stopId === 0) {
-          steps += `<li><span class="seq depot">D</span><span class="what">${esc(t('tripReturn'))}<small>${depotName}</small>${leg(row)}</span><span class="eta">${esc(eta(row.cumMin))}</span></li>`;
+          steps += `<li><span class="seq depot">D</span><span class="what">${esc(t('tripReturn'))}<small>${depotName}</small>${leg(row)}${row.stopId !== 0 && inst.hasWindows ? `<small>${row.waitMin ? 'Bekleme ' + nf(row.waitMin) + ' dk · ' : ''}Servis ${nf(row.serviceMin || 0)} dk${row.lateMin ? ' · GECİKME ' + nf(row.lateMin) + ' dk' : ''}</small>` : ''}</span><span class="eta">${esc(row.startMin != null ? clockPlus('00:00', row.startMin) : eta(row.cumMin))}</span></li>`;
         } else {
           // the circle carries the stop number of the map pin; the list order is the visit order
-          steps += `<li><span class="seq b${k % 10}">${esc(row.stopId)}</span><span class="what">${esc(row.label)}<small>${esc(t('tipLoad', { d: nf(row.demand) }))}</small>${leg(row)}</span><span class="eta">${esc(eta(row.cumMin))}</span></li>`;
+          steps += `<li><span class="seq b${k % 10}">${esc(row.stopId)}</span><span class="what">${esc(row.label)}<small>${esc(t('tipLoad', { d: nf(row.demand) }))}</small>${leg(row)}${row.stopId !== 0 && inst.hasWindows ? `<small>${row.waitMin ? 'Bekleme ' + nf(row.waitMin) + ' dk · ' : ''}Servis ${nf(row.serviceMin || 0)} dk${row.lateMin ? ' · GECİKME ' + nf(row.lateMin) + ' dk' : ''}</small>` : ''}</span><span class="eta">${esc(row.startMin != null ? clockPlus('00:00', row.startMin) : eta(row.cumMin))}</span></li>`;
         }
       }
-      const dur = Number.isFinite(r.durationMin) ? fmtDuration(r.durationMin) : '-';
+      const dur = Number.isFinite(r.durationMin) ? fmtDuration(r.elapsedMin ?? r.durationMin) : '-';
       const sum = t('tripSum', { s: r.stops.length, k: nf(r.distance, 1), m: dur, l: nf(r.load), c: nf(inst.capacity) });
       return `<article class="driver"><header><i class="b${k % 10}"></i><b>${esc(t('vehicleN', { k: k + 1 }))}</b></header>
         <p class="trip-sum">${esc(sum)}</p>
@@ -9985,16 +10979,16 @@ function renderKpis(result) {
   const real = instance.geo && ['osrm', 'google', 'google-routes'].includes(instance.source);
   const kmLabel = !instance.geo ? t('kpiKmPlane') : real ? t('kpiKm') : t('kpiKmEst');
   const hasMin = Number.isFinite(optimized.durationMin) && Number.isFinite(baseline.durationMin);
-  const longest = hasMin ? Math.max(0, ...optimized.routes.map((r) => num(r.durationMin))) : NaN;
+  const longest = hasMin ? Math.max(0, ...optimized.routes.map((r) => num(r.elapsedMin ?? r.durationMin))) : NaN;
   const kmSaved = baseline.distance - optimized.distance;
-  const minSaved = hasMin ? baseline.durationMin - optimized.durationMin : NaN;
+  const minSaved = hasMin ? (baseline.elapsedMin ?? baseline.durationMin) - (optimized.elapsedMin ?? optimized.durationMin) : NaN;
   const pct = num(result.improvementPct);
   const minText = hasMin ? `${minSaved >= 0 ? '-' : '+'}${fmtDuration(Math.abs(minSaved))}` : '-';
   const fuelPerKm = (Math.max(0, num($('cvrpFuel').value, 12)) * Math.max(0, num($('cvrpPrice').value))) / 100;
   const driverPerMin = Math.max(0, num(instance.driverCostPerMin, qf.cvrp.DEFAULT_DRIVER_COST_PER_MIN ?? 9));
   const costOf = (plan) => {
-    const fuel = plan.distance * fuelPerKm;
-    const driver = Number.isFinite(plan.durationMin) ? plan.durationMin * driverPerMin : 0;
+    const fuel = (plan.fuelKm ?? plan.distance) * fuelPerKm;
+    const driver = Number.isFinite(plan.durationMin) ? (plan.elapsedMin ?? plan.durationMin) * driverPerMin : 0;
     return { fuel, driver, total: fuel + driver };
   };
   const optCost = costOf(optimized);
@@ -10002,7 +10996,7 @@ function renderKpis(result) {
   const kpi = (label, value, sub, cls = '') => `<div class="kpi ${cls}"><span>${esc(label)}</span><b>${esc(value)}</b><small>${esc(sub)}</small></div>`;
   let html = '';
   html += kpi(kmLabel, `${nf(optimized.distance, 1)} km`, t('kpiKmSub', { v: vehicleCount, s: instance.customers.length }));
-  html += kpi(t('kpiTime'), hasMin ? fmtDuration(optimized.durationMin) : '-', hasMin ? t('kpiTimeSub', { m: fmtDuration(longest) }) : '');
+  html += kpi(t('kpiTime'), hasMin ? fmtDuration(optimized.elapsedMin ?? optimized.durationMin) : '-', hasMin ? t('kpiTimeSub', { m: fmtDuration(longest) }) : '');
   html += kpi(
     t('kpiGain'),
     `${kmSaved >= 0 ? '' : '+'}${nf(kmSaved >= 0 ? kmSaved : -kmSaved, 1)} km`,
@@ -10033,14 +11027,15 @@ function renderTrafficLegend(result) {
     `<span>${esc(srcText)}</span>`;
 }
 
-function syncTrafficControls() {
+function syncTrafficControls(setDeparture = false) {
+  if (setDeparture) $('fleetDeparture').value = qf.traffic.TRAFFIC_PROFILES[state.cvrpTraffic].clock || '08:00';
   for (const btn of document.querySelectorAll('[data-cvrp-obj]')) btn.setAttribute('aria-pressed', String(btn.dataset.cvrpObj === state.cvrpObjective));
   for (const btn of document.querySelectorAll('[data-cvrp-traffic]')) btn.setAttribute('aria-pressed', String(btn.dataset.cvrpTraffic === state.cvrpTraffic));
 }
 
 function renderCvrp() {
   syncTrafficControls();
-  for (const id of ['cvrpCsvDl', 'cvrpSheet']) $(id).disabled = !state.cvrp;
+  for (const id of ['cvrpCsvDl', 'cvrpSheet']) $(id).disabled = !state.cvrp || state.cvrpDirty || !state.cvrp.result.validation.optimized.ok;
   for (const btn of document.querySelectorAll('[data-cvrp-layer]')) btn.setAttribute('aria-pressed', String(btn.dataset.cvrpLayer === state.cvrpLayer));
   if (!state.cvrp) {
     for (const id of ['cvrpKpis', 'cvrpMetrics', 'cvrpBase', 'cvrpOpt', 'cvrpRoutes', 'cvrpDrivers']) $(id).innerHTML = '';
@@ -10078,6 +11073,7 @@ function renderCvrp() {
   html += metric(t('mYearUsd'), `${nf(money.yearlyUsd)} USD`);
   $('cvrpMetrics').innerHTML = html;
   renderKpis(result);
+  if (!result.validation.optimized.ok) showError('cvrp', 'Plan uygulanabilir değil: ' + result.validation.optimized.errors.join(' · ') + '. Araç, kapasite veya zaman pencerelerini düzenleyin.');
   $('cvrpBase').innerHTML = mapSvg(instance, baseline, t('cvrpClassicTitle'));
   $('cvrpOpt').innerHTML = mapSvg(instance, optimized, t('cvrpForgeTitle'));
   $('cvrpBaseSum').textContent = `${nf(baseline.distance, 1)} km`;
@@ -10716,19 +11712,47 @@ function bindNumberRerender(ids, fn) {
   for (const id of ids) $(id).addEventListener('input', fn);
 }
 
+function invalidateFleetPlan() {
+  state.cvrpDirty = true;
+  $('cvrpCsvDl').disabled = $('cvrpSheet').disabled = true;
+  $('cvrpRoadText').textContent = state.lang === 'tr' ? 'Girdi değişti. Sefer föyünü indirmeden önce rotayı yeniden hesaplayın.' : 'Inputs changed. Recompute before exporting dispatch sheets.';
+  if (state.cvrp) renderDrivers(state.cvrp.result);
+}
+function invalidateCutPlan() {
+  state.cut = null;
+  renderCut();
+}
+
 function bind() {
+  pqc.bind();
+  $('openPqc').addEventListener('click', event => { event.preventDefault(); selectTab('pqc', true); });
+  for (const button of document.querySelectorAll('[data-workspace-mode]')) button.addEventListener('click', () => {
+    selectTab(button.dataset.workspaceMode === 'business' ? 'marble' : 'hardware');
+  });
+  window.addEventListener('hashchange', () => selectTab(location.hash.slice(1)));
+  $('hardwareRefresh').addEventListener('click', async () => {
+    try {
+      if (isFile) { renderHardware(); $('hardwareStatus').textContent = 'Paket içindeki kaynak dosya görüntüleniyor.'; return; }
+      const response = await fetch('/api/hardware-validation');
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json(); renderHardware(data);
+      $('hardwareStatus').textContent = 'Sunucudaki sonuç dosyası yeniden okundu. Yeni QPU işi gönderilmedi.';
+    } catch (err) { $('hardwareStatus').textContent = 'Kaynak yenilenemedi: ' + err.message; }
+  });
+
   for (const tab of tabs) {
     tab.addEventListener('click', () => selectTab(tab.dataset.tab));
     tab.addEventListener('keydown', (event) => {
-      const i = tabs.indexOf(tab);
+      const visibleTabs = tabs.filter(t => !t.hidden);
+      const i = visibleTabs.indexOf(tab);
       let j = -1;
-      if (event.key === 'ArrowRight') j = (i + 1) % tabs.length;
-      if (event.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      if (event.key === 'ArrowRight') j = (i + 1) % visibleTabs.length;
+      if (event.key === 'ArrowLeft') j = (i - 1 + visibleTabs.length) % visibleTabs.length;
       if (event.key === 'Home') j = 0;
-      if (event.key === 'End') j = tabs.length - 1;
+      if (event.key === 'End') j = visibleTabs.length - 1;
       if (j >= 0) {
         event.preventDefault();
-        selectTab(tabs[j].dataset.tab, true);
+        selectTab(visibleTabs[j].dataset.tab, true);
       }
     });
   }
@@ -10783,7 +11807,8 @@ function bind() {
       withBusy($('cutRun'), runCut);
     });
   }
-  for (const btn of document.querySelectorAll('[data-cutmode]')) btn.addEventListener('click', () => setCutMode(btn.dataset.cutmode));
+  for (const btn of document.querySelectorAll('[data-cutmode]')) btn.addEventListener('click', () => { setCutMode(btn.dataset.cutmode); invalidateCutPlan(); });
+  for (const id of ['cutW', 'cutH', 'cutKerf']) $(id).addEventListener('input', invalidateCutPlan);
   const list = $('cutParts');
   list.addEventListener('input', (event) => {
     const field = event.target.dataset.f;
@@ -10797,14 +11822,17 @@ function bind() {
       part.labelEn = event.target.value;
     } else part[field] = event.target.value;
     $('cutCount').textContent = partsCountText();
+    invalidateCutPlan();
   });
   list.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-del]');
     if (!btn) return;
     state.parts.splice(Number(btn.dataset.del), 1);
+    invalidateCutPlan();
     renderParts();
   });
   $('cutAdd').addEventListener('click', () => {
+    invalidateCutPlan();
     state.parts.push({ id: nextPartId(), label: I18N.tr.newPart, labelEn: I18N.en.newPart, w: 400, h: 300, qty: 2, rotate: true });
     renderParts();
   });
@@ -10814,19 +11842,8 @@ function bind() {
   });
   bindNumberRerender(['cutPrice', 'cutJobs', 'cutFx'], renderCut);
   $('cutCsvApply').addEventListener('click', () => importParts($('cutCsv').value));
-  $('cutCsvFile').addEventListener('change', async (event) => {
-    const file = event.target.files && event.target.files[0];
-    event.target.value = '';
-    if (!file) return;
-    if (file.size > 512 * 1024) {
-      setCutMessage(t('fileTooBig'), true);
-      return;
-    }
-    const text = await file.text();
-    $('cutCsv').value = text;
-    $('cutImport').open = true;
-    importParts(text);
-  });
+  bindFileDrop($('cutImport'), $('cutCsvFile'), text => { $('cutCsv').value = text; $('cutImport').open = true; importParts(text); }, msg => setCutMessage(msg, true));
+  bindFileDrop($('cvrpDrop'), $('cvrpCsvFile'), async text => { $('cvrpCsv').value = text; await importStops(true); }, msg => setStopsMessage(msg, true));
   $('cutCsvSample').addEventListener('click', () => downloadText(`quboforge-parca-listesi-${fileStamp()}.csv`, cutSampleCsv(), 'text/csv;charset=utf-8'));
   $('cutDxf').addEventListener('click', downloadCutDxf);
   $('cutJson').addEventListener('click', downloadCutJson);
@@ -10845,12 +11862,14 @@ function bind() {
   });
   $('cvrpK').addEventListener('input', () => {
     $('cvrpKOut').textContent = $('cvrpK').value;
+    invalidateFleetPlan();
   });
   $('cvrpForm').addEventListener('submit', (event) => {
     event.preventDefault();
     solveCvrp(false);
   });
-  bindNumberRerender(['cvrpFuel', 'cvrpPrice', 'cvrpDays', 'cvrpFx'], renderCvrp);
+  bindNumberRerender(['cvrpDays', 'cvrpFx'], renderCvrp);
+  for (const id of ['cvrpFuel', 'cvrpPrice', 'fleetDriverCost', 'fleetDeparture', 'cvrpCap']) $(id).addEventListener('change', () => solveCvrp(false, true));
   $('cvrpLive').addEventListener('click', () => {
     if (isFile) {
       $('cvrpProvider').textContent = t('liveNeedsServer');
@@ -10890,9 +11909,12 @@ function bind() {
     else if (depot) useAddress(Number(depot.dataset.addrDepot), true);
   });
   $('cvrpStops').addEventListener('input', (event) => {
+const wf = event.target.dataset.windowField;
+    if (wf) { const row = event.target.closest('[data-stop]'); state.fleet.stops[Number(row.dataset.stop)][wf] = event.target.value; invalidateFleetPlan(); return; }
     const i = event.target.dataset.demand;
     if (i === undefined || !state.fleet || !state.fleet.stops[Number(i)]) return;
     state.fleet.stops[Number(i)].demand = Math.max(0, num(event.target.value));
+    invalidateFleetPlan();
     const total = state.fleet.stops.reduce((a, s) => a + Math.max(0, num(s.demand)), 0);
     $('cvrpStopCount').textContent = t('stopsCount', { n: state.fleet.stops.length, d: nf(total) });
   });
@@ -10910,12 +11932,12 @@ function bind() {
   $('cvrpCsvReplace').addEventListener('click', () => withBusyAsync($('cvrpCsvReplace'), () => importStops(true), 'cvrp'));
   $('cvrpCsvSample').addEventListener('click', () => downloadText(`quboforge-duraklar-${fileStamp()}.csv`, stopsSampleCsv(), 'text/csv;charset=utf-8'));
   $('cvrpCsvDl').addEventListener('click', () => {
-    if (!state.cvrp) return;
+    if (!state.cvrp || state.cvrpDirty || !state.cvrp.result.validation.optimized.ok) return;
     const csv = '﻿' + qf.cvrp.dispatchCsv(state.cvrp.result, { lang: state.lang });
     downloadText(`quboforge-sefer-emri-${state.cvrpPreset}-${fileStamp()}.csv`, csv, 'text/csv;charset=utf-8');
   });
   $('cvrpSheet').addEventListener('click', () => {
-    if (state.cvrp) downloadText(`quboforge-sofor-foyu-${state.cvrpPreset}-${fileStamp()}.html`, driverSheetHtml(), 'text/html;charset=utf-8');
+    if (state.cvrp && !state.cvrpDirty && state.cvrp.result.validation.optimized.ok) downloadText(`quboforge-sofor-foyu-${state.cvrpPreset}-${fileStamp()}.html`, driverSheetHtml(), 'text/html;charset=utf-8');
   });
   for (const btn of document.querySelectorAll('[data-cvrp-obj]')) {
     btn.addEventListener('click', () => {
@@ -10926,6 +11948,7 @@ function bind() {
   }
   for (const btn of document.querySelectorAll('[data-cvrp-traffic]')) {
     btn.addEventListener('click', () => {
+      $('fleetDeparture').value = qf.traffic.TRAFFIC_PROFILES[btn.dataset.cvrpTraffic].clock || '08:00';
       state.cvrpTraffic = btn.dataset.cvrpTraffic;
       syncTrafficControls();
       solveCvrp(false, true);
@@ -10984,8 +12007,10 @@ function init() {
   document.body.dataset.protocol = isFile ? 'file' : 'http';
   const basemap = recall('basemap');
   if (basemap === 'dark' || basemap === 'light') state.basemap = basemap;
+  const marble = initMarble();
+  renderHardware();
   bind();
-  pqc.bind();
+  syncTrafficControls(true);
   if (window.QuboFleetMap) {
     fleetMap = window.QuboFleetMap.create($('cvrpMap'), {
       tiles: !isFile,
@@ -10998,6 +12023,7 @@ function init() {
   if (!isFile) restoreKey();
   loadPreset(state.preset);
   loadCvrpPreset(state.cvrpPreset);
+  initFactoryProfile({ marble, snapshotFleet: snapshotFactoryFleet, restoreFleet: restoreFactoryFleet, download: downloadText });
   loadMapConfig();
   setMode('dsb');
   setIndustryView('roster');

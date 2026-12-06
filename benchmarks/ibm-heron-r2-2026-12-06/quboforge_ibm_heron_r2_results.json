@@ -1,0 +1,204 @@
+{
+  "timestamp_utc": "2026-12-06T02:18:56.535512+00:00",
+  "backend": "ibm_kingston",
+  "backend_qubits": 156,
+  "instance_name": "o2io-quboforge",
+  "job_id": "dcacc306hquc73a7a3ag",
+  "shots_per_circuit": 4096,
+  "quantum_seconds_used": null,
+  "circuit_stats": [
+    {
+      "name": "qf_16q_3reg_qaoa_p1",
+      "logical_qubits": 16,
+      "isa_depth": 221,
+      "two_qubit_cz_gates": 100,
+      "total_ops": {
+        "sx": 202,
+        "rz": 131,
+        "cz": 100,
+        "measure": 16,
+        "x": 1,
+        "barrier": 1
+      }
+    },
+    {
+      "name": "qf_16q_3reg_qaoa_p2",
+      "logical_qubits": 16,
+      "isa_depth": 406,
+      "two_qubit_cz_gates": 199,
+      "total_ops": {
+        "sx": 396,
+        "rz": 249,
+        "cz": 199,
+        "measure": 16,
+        "x": 4,
+        "barrier": 1
+      }
+    },
+    {
+      "name": "qf_20q_weighted_qaoa_p1",
+      "logical_qubits": 20,
+      "isa_depth": 289,
+      "two_qubit_cz_gates": 122,
+      "total_ops": {
+        "sx": 249,
+        "rz": 134,
+        "cz": 122,
+        "measure": 20,
+        "x": 6,
+        "barrier": 1
+      }
+    },
+    {
+      "name": "qf_20q_weighted_qaoa_p2",
+      "logical_qubits": 20,
+      "isa_depth": 477,
+      "two_qubit_cz_gates": 206,
+      "total_ops": {
+        "sx": 429,
+        "rz": 278,
+        "cz": 206,
+        "measure": 20,
+        "x": 7,
+        "barrier": 1
+      }
+    },
+    {
+      "name": "quboforge_bell_qrng_16q",
+      "logical_qubits": 16,
+      "isa_depth": 7,
+      "two_qubit_cz_gates": 8,
+      "total_ops": {
+        "rz": 40,
+        "sx": 24,
+        "measure": 16,
+        "cz": 8,
+        "barrier": 1
+      }
+    }
+  ],
+  "problem_A_16q_3regular": {
+    "exact_optimum": 22.0,
+    "random_expectation": 12.0,
+    "ideal_sim_p1": 16.581304,
+    "ideal_sim_p2": 18.686669,
+    "angles_p1": {
+      "gammas": [
+        0.65
+      ],
+      "betas": [
+        0.4167
+      ]
+    },
+    "angles_p2": {
+      "gammas": [
+        0.4225,
+        0.7475
+      ],
+      "betas": [
+        0.5209,
+        0.2709
+      ]
+    },
+    "qpu_p1": {
+      "shots": 4096,
+      "unique_bitstrings": 3285,
+      "raw_qpu_mean_cut": 15.7456,
+      "raw_qpu_approx_ratio": 0.7157,
+      "gain_over_random_pct": 31.21,
+      "raw_qpu_best_cut": 22.0,
+      "raw_qpu_best_ratio": 1.0,
+      "raw_qpu_best_bitstring": "0101001010101101",
+      "exact_optimum_raw_hits": 134,
+      "hybrid_refined_best_cut": 22.0,
+      "hybrid_refined_ratio": 1.0,
+      "hybrid_refined_bitstring": "1010101101010100",
+      "hybrid_top10_exact_hits": 10
+    },
+    "qpu_p2": {
+      "shots": 4096,
+      "unique_bitstrings": 3048,
+      "raw_qpu_mean_cut": 15.9575,
+      "raw_qpu_approx_ratio": 0.7253,
+      "gain_over_random_pct": 32.98,
+      "raw_qpu_best_cut": 22.0,
+      "raw_qpu_best_ratio": 1.0,
+      "raw_qpu_best_bitstring": "0101101010100101",
+      "exact_optimum_raw_hits": 148,
+      "hybrid_refined_best_cut": 22.0,
+      "hybrid_refined_ratio": 1.0,
+      "hybrid_refined_bitstring": "0101101010100101",
+      "hybrid_top10_exact_hits": 10
+    }
+  },
+  "problem_B_20q_weighted_heavyhex": {
+    "exact_optimum": 26.3,
+    "random_expectation": 13.15,
+    "angles_p1": {
+      "gammas": [
+        0.5422
+      ],
+      "betas": [
+        0.39
+      ]
+    },
+    "angles_p2": {
+      "gammas": [
+        0.3673,
+        0.6821
+      ],
+      "betas": [
+        0.48,
+        0.25
+      ]
+    },
+    "qpu_p1": {
+      "shots": 4096,
+      "unique_bitstrings": 3986,
+      "raw_qpu_mean_cut": 17.2417,
+      "raw_qpu_approx_ratio": 0.6556,
+      "gain_over_random_pct": 31.12,
+      "raw_qpu_best_cut": 26.3,
+      "raw_qpu_best_ratio": 1.0,
+      "raw_qpu_best_bitstring": "01010101010101010101",
+      "exact_optimum_raw_hits": 3,
+      "hybrid_refined_best_cut": 26.3,
+      "hybrid_refined_ratio": 1.0,
+      "hybrid_refined_bitstring": "01010101010101010101",
+      "hybrid_top10_exact_hits": 4
+    },
+    "qpu_p2": {
+      "shots": 4096,
+      "unique_bitstrings": 3921,
+      "raw_qpu_mean_cut": 17.5709,
+      "raw_qpu_approx_ratio": 0.6681,
+      "gain_over_random_pct": 33.62,
+      "raw_qpu_best_cut": 26.3,
+      "raw_qpu_best_ratio": 1.0,
+      "raw_qpu_best_bitstring": "01010101010101010101",
+      "exact_optimum_raw_hits": 6,
+      "hybrid_refined_best_cut": 26.3,
+      "hybrid_refined_ratio": 1.0,
+      "hybrid_refined_bitstring": "01010101010101010101",
+      "hybrid_top10_exact_hits": 3
+    }
+  },
+  "bell_qrng_16q": {
+    "shots": 4096,
+    "bell_pair_fidelities_8pairs": [
+      0.9836,
+      0.9644,
+      0.9785,
+      0.9873,
+      0.9602,
+      0.9753,
+      0.9888,
+      0.9795
+    ],
+    "mean_bell_fidelity": 0.9772,
+    "max_bell_fidelity": 0.9888,
+    "mean_shannon_entropy_per_bit": 0.99923,
+    "min_shannon_entropy_per_bit": 0.99752
+  },
+  "wall_time_sec": 26.32
+}

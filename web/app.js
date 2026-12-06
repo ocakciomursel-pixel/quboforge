@@ -6,7 +6,9 @@
 
 import * as qf from '../src/index.mjs';
 import { I18N } from './i18n.js';
+import { initMarble, bindFileDrop, renderHardware } from './industrial.js';
 import { createPqcPanel } from './pqc.js';
+import { initFactoryProfile } from './factory-profile.js';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -25,10 +27,13 @@ const state = {
   cut: null,
   cutError: null,
   cvrp: null,
-  cvrpPreset: 'istanbul_osb',
+  cvrpDirty: false,
+  cvrpPreset: qf.cvrp.INDUSTRIAL_ROUTING_DEFAULTS.preset,
   cvrpLayer: 'forge',
-  cvrpObjective: 'distance',
-  cvrpTraffic: 'free_flow',
+  cvrpObjective: qf.cvrp.INDUSTRIAL_ROUTING_DEFAULTS.optimizeBy,
+  cvrpTraffic: qf.cvrp.INDUSTRIAL_ROUTING_DEFAULTS.trafficProfile,
+  workspace: 'business',
+  opening: true,
   cvrpFit: true,
   fleet: null,
   addr: null,
@@ -75,6 +80,7 @@ const num = (value, fallback = 0) => {
 const r2 = (v) => Math.round(v * 100) / 100;
 
 function metric(label, value, sub = '', cls = '') {
+  if (state.workspace === 'business' && /QUBO|dSB|qubit|spin/i.test(label + ' ' + sub)) return '';
   return `<div class="metric ${cls}"><span>${esc(label)}</span><b>${esc(value)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
 }
 
@@ -163,15 +169,14 @@ async function postJson(url, body) {
   } catch {
     data = null;
   }
-  if (!response.ok) {
-    throw Object.assign(new Error((data && data.error) || `HTTP ${response.status}`), { code: data?.code, status: response.status });
-  }
+  if (!response.ok) throw Object.assign(new Error((data && data.error) || `HTTP ${response.status}`), { status: response.status, code: data?.code });
   return data;
 }
 
+const pqc = createPqcPanel({ $, t, nf, esc, metric, withBusy, withBusyAsync, postJson, downloadText, isFile });
+
 const fileStamp = () => new Date().toISOString().slice(0, 10);
 const slugify = (s) => qf.cvrp.foldTr(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'plan';
-const pqc = createPqcPanel({ $, t, nf, esc, metric, withBusy, withBusyAsync, postJson, downloadText, isFile });
 
 // --------------------------------------------------------------- i18n/theme
 
@@ -199,8 +204,8 @@ function applyI18n() {
   renderLoad();
   renderEnergy();
   renderZne();
-  renderBench();
   pqc.render();
+  renderBench();
 }
 
 function setTheme(theme) {
@@ -217,6 +222,8 @@ const tabs = [...document.querySelectorAll('.tab')];
 
 function selectTab(name, focus = false) {
   if (!tabs.some((tab) => tab.dataset.tab === name)) name = 'cvrp';
+  const workspace = ['lab', 'noise', 'pqc', 'hardware', 'grant'].includes(name) ? 'research' : 'business';
+  setWorkspace(workspace);
   state.tab = name;
   for (const tab of tabs) {
     const on = tab.dataset.tab === name;
@@ -236,7 +243,11 @@ function selectTab(name, focus = false) {
     if (!state.cvrp) {
       // quick first view, then the real road network (server mode, real-map recipes)
       runCvrp();
-      if (roadsWanted()) realRoads(false);
+      if (!state.opening) {
+        if (roadsWanted()) realRoads(false);
+      }
+      if (state.opening) { state.road = { phase: 'snapshot', provider: state.fleet?.road?.provider || 'estimate' }; renderRoadBar(); }
+      state.opening = false;
     } else if (fleetMap) fleetMap.draw();
   }
   if (name === 'industry' && !state.industryRan) {
@@ -247,7 +258,15 @@ function selectTab(name, focus = false) {
   }
   if (name === 'noise' && !state.zne && !state.errors.zne) runZne();
   if (name === 'pqc') pqc.open();
+  if (name === 'hardware') renderHardware();
   if (name === 'grant' && !state.benchRequested) loadBench();
+}
+
+function setWorkspace(workspace) {
+  state.workspace = workspace;
+  document.body.dataset.workspace = workspace;
+  for (const button of document.querySelectorAll('[data-workspace-mode]')) button.setAttribute('aria-pressed', String(button.dataset.workspaceMode === workspace));
+  for (const tab of tabs) tab.hidden = ['lab', 'noise', 'pqc', 'hardware', 'grant'].includes(tab.dataset.tab) !== (workspace === 'research');
 }
 
 function setIndustryView(view) {
@@ -925,6 +944,7 @@ function renderStops() {
         <span class="stop-id">${i + 1}</span>
         <span class="stop-name">${esc(s.label)}<small class="num">${coords(s)}</small></span>
         <label class="stop-demand"><span>${esc(t('colDemand'))}</span><input type="number" min="0" max="100000" step="1" inputmode="numeric" data-demand="${i}" value="${esc(s.demand)}" aria-label="${esc(t('colDemand'))} ${esc(s.label)}"></label>
+        <div class="stop-windows"><label>Başlangıç<input type="time" data-window-field="windowStart" aria-label="${esc(s.label)} teslimat başlangıcı" value="${esc(s.windowStart || '')}"></label><label>Bitiş<input type="time" data-window-field="windowEnd" aria-label="${esc(s.label)} teslimat bitişi" value="${esc(s.windowEnd || '')}"></label><label>Servis dk<input type="number" min="0" max="480" data-window-field="serviceMin" aria-label="${esc(s.label)} servis dk" value="${num(s.serviceMin)}"></label></div>
         <button type="button" class="row-del" data-stop-del="${i}" aria-label="${esc(t('removeStop'))} ${esc(s.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
       </div>`,
     )
@@ -932,6 +952,31 @@ function renderStops() {
   box.innerHTML = html;
   const total = f.stops.reduce((a, s) => a + Math.max(0, num(s.demand)), 0);
   $('cvrpStopCount').textContent = t('stopsCount', { n: f.stops.length, d: nf(total) });
+}
+
+const FACTORY_FLEET_INPUTS = {
+  vehicles: 'cvrpK', capacity: 'cvrpCap', customers: 'cvrpN', seed: 'cvrpSeed',
+  fuel: 'cvrpFuel', fuelPrice: 'cvrpPrice', driverCost: 'fleetDriverCost', days: 'cvrpDays', fx: 'cvrpFx',
+};
+function snapshotFactoryFleet() {
+  const f = state.fleet;
+  return {
+    ...Object.fromEntries(Object.entries(FACTORY_FLEET_INPUTS).map(([k, id]) => [k, Number($(id).value)])),
+    preset: state.cvrpPreset, kind: f.kind, objective: state.cvrpObjective, traffic: state.cvrpTraffic,
+    departureClock: $('fleetDeparture').value,
+    depot: f.kind === 'geo' ? { ...f.depot } : null,
+    stops: f.kind === 'geo' ? f.stops.map(s => ({ ...s, demand: Number(s.demand), windowStart: s.windowStart || '', windowEnd: s.windowEnd || '', serviceMin: Number(s.serviceMin || 0) })) : [],
+  };
+}
+function restoreFactoryFleet(f) {
+  loadCvrpPreset(f.preset); // Cancels old requests and restores mode-specific controls.
+  state.fleet = f.kind === 'geo' ? { kind: 'geo', depot: { ...f.depot }, stops: f.stops.map(s => ({ ...s })), road: null, geometries: null, geomCache: {} } : { kind: 'grid' };
+  for (const [k, id] of Object.entries(FACTORY_FLEET_INPUTS)) $(id).value = f[k];
+  $('cvrpKOut').textContent = String(f.vehicles); $('cvrpNOut').textContent = String(f.customers);
+  state.cvrpObjective = f.objective; state.cvrpTraffic = f.traffic;
+  $('fleetDeparture').value = f.departureClock;
+  state.cvrpDirty = false; state.cvrpFit = true;
+  syncTrafficControls(); renderStops(); renderRoadBar(); runCvrp();
 }
 
 function renderProvider() {
@@ -970,7 +1015,7 @@ function fleetChanged(keepView = false) {
 }
 
 function fleetInstance() {
-  const vehicles = clampInt($('cvrpK').value, 2, 6, 4);
+  const vehicles = clampInt($('cvrpK').value, 1, 5, 4);
   const f = state.fleet;
   if (!f || f.kind === 'grid') {
     const customers = clampInt($('cvrpN').value, 8, 40, 24);
@@ -982,10 +1027,10 @@ function fleetInstance() {
   if (f.stops.length < 2) throw new Error(t('errFewStops'));
   const capacity = Math.max(1, num($('cvrpCap').value, 60));
   const depot = { ...f.depot };
-  const customers = f.stops.map((s, i) => ({ id: i + 1, label: s.label, lat: Number(s.lat), lng: Number(s.lng), demand: Math.max(0, num(s.demand)) }));
+  const customers = f.stops.map((s, i) => ({ id: i + 1, label: s.label, lat: Number(s.lat), lng: Number(s.lng), demand: Math.max(0, num(s.demand)), windowStart: s.windowStart || '', windowEnd: s.windowEnd || '', serviceMin: num(s.serviceMin) }));
   const big = customers.find((c) => c.demand > capacity);
   if (big) throw new Error(t('errDemandCap', { s: big.label, d: nf(big.demand), c: nf(capacity) }));
-  const instance = { depot, customers, vehicles, capacity };
+  const instance = { depot, customers, vehicles, capacity, departureClock: $('fleetDeparture').value || '13:00' };
   if (f.road && Array.isArray(f.road.km) && f.road.km.length === customers.length + 1) {
     instance.distanceMatrix = f.road.km;
     // Free-flow minutes go in; the compiler applies the corridor model of the chosen
@@ -1016,12 +1061,16 @@ function runCvrp(keepView = false) {
       sb: { steps: 400, nTrajectories: 24 },
       optimizeBy: state.cvrpObjective,
       trafficProfile: state.cvrpTraffic,
+      trafficFuel: true,
+      fuelCostPerKm: Math.max(0, num($('cvrpFuel').value, 12)) * Math.max(0, num($('cvrpPrice').value, 55)) / 100,
+      driverCostPerMin: Math.max(0, num($('fleetDriverCost').value, 9)),
     });
     const f = state.fleet;
     const key = routesKey(result);
     let geometries = f && f.geometries && f.geometries.forKey === key ? f.geometries : null;
     if (!geometries && f && f.geomCache && f.geomCache[key]) geometries = f.geomCache[key];
     state.cvrp = { result, geometries };
+    state.cvrpDirty = false;
     if (!keepView) state.cvrpFit = true;
   } catch (err) {
     state.cvrp = null;
@@ -1079,6 +1128,7 @@ function solveCvrp(forceMatrix = false, keepView = false) {
   withBusy($('cvrpRun'), () => runCvrp(keepView), () => {
     if (roadsWanted()) realRoads(forceMatrix);
   });
+  if (state.cvrp) invalidateFleetPlan();
 }
 
 /** Real road matrix, solve on it, then the road geometry of both plans. */
@@ -1175,10 +1225,12 @@ function renderRoadBar() {
     badgeState = 'google';
     badgeText = t(keyOn ? 'roadBadgeGoogle' : 'roadBadgeGoogleServer');
   }
+  if (road.phase === 'snapshot') { badgeState = 'embedded'; badgeText = road.provider === 'estimate' ? (state.lang === 'tr' ? 'Açılış: mesafe ve süre tahmini' : 'Opening: estimated distance and time') : (state.lang === 'tr' ? 'Açılış: kayıtlı yol tablosu' : 'Opening: recorded road table'); }
   badge.dataset.state = badgeState;
   $('cvrpRoadBadgeText').textContent = badgeText;
   let status = '';
-  if (isFile) status = t('roadFileNote');
+  if (road.phase === 'snapshot') status = state.lang === 'tr' ? 'İstanbul OSB örnek senaryosu: koordinatlardan mesafe tahmini (Haversine ×1,28), 40 km/sa serbest hız ve öğle trafik modeli. Canlı veri değildir; gerçek yol için yeniden hesaplayın.' : 'Istanbul OSB example: coordinate-based distance estimate (Haversine ×1.28), 40 km/h free-flow speed and midday traffic model. Recompute to fetch real roads.';
+  else if (isFile) status = t('roadFileNote');
   else if (road.phase === 'loading') status = t(road.google ? 'roadLoadingGoogle' : 'roadLoading');
   else if (road.phase === 'done' || road.phase === 'fallback') status = t('roadDone', { p: providerName(road.provider || 'estimate'), g: providerName(road.geometryProvider || 'straight') });
   else if (road.phase === 'failed') status = t('roadFailed', { m: road.message || '-' });
@@ -1365,7 +1417,7 @@ async function importStops(replace) {
   for (const row of parsed.stops) {
     k++;
     if (Number.isFinite(row.lat) && Number.isFinite(row.lng)) {
-      added.push({ label: row.label, lat: row.lat, lng: row.lng, demand: row.demand });
+      added.push({ ...row });
       continue;
     }
     setStopsMessage(t('geocodeProgress', { k, n: parsed.stops.length }));
@@ -1398,11 +1450,9 @@ async function importStops(replace) {
 
 function stopsSampleCsv() {
   const f = state.fleet && state.fleet.kind === 'geo' ? state.fleet : null;
-  const head = state.lang === 'tr' ? 'Ad;Enlem;Boylam;Talep' : 'Name;Latitude;Longitude;Demand';
+  const head = state.lang === 'tr' ? 'Ad;Enlem;Boylam;Talep kg;Başlangıç;Bitiş;Servis dk' : 'Name;Latitude;Longitude;Demand kg;Window start;Window end;Service min';
   const dec = (v) => (state.lang === 'tr' ? String(v).replace('.', ',') : String(v));
-  const rows = (f ? f.stops.slice(0, 4) : []).map((s) => `${s.label};${dec(s.lat)};${dec(s.lng)};${s.demand}`);
-  rows.push(state.lang === 'tr' ? 'Gebze Plastikçiler OSB;Gebze Plastikçiler OSB, Kocaeli;12' : 'Gebze Plastikciler OIZ;Gebze Plastikçiler OSB, Kocaeli;12');
-  rows.push(state.lang === 'tr' ? 'Bursa Nilüfer OSB;Nilüfer OSB, Bursa;9' : 'Bursa Nilufer OIZ;Nilüfer OSB, Bursa;9');
+  const rows = (f ? f.stops.slice(0, 4) : []).map((s) => `${s.label};${dec(s.lat)};${dec(s.lng)};${s.demand};13:00;22:00;5`);
   return `﻿${head}\r\n${rows.join('\r\n')}\r\n`;
 }
 
@@ -1415,10 +1465,10 @@ function driverSheetHtml() {
     const links = inst.geo ? qf.cvrp.googleMapsRouteUrls(inst, route) : [];
     const dur = route.durationMin !== undefined ? ` &middot; ${esc(fmtDuration(route.durationMin))}` : '';
     body += `<h2>${esc(t('vehicleN', { k: v + 1 }))} &middot; ${route.stops.length} ${esc(t('stopsUnit'))} &middot; ${nf(route.distance, 1)} km${dur} &middot; ${nf(route.load)} / ${nf(inst.capacity)}</h2>`;
-    body += `<table><thead><tr><th class="r">${esc(t('colSeq'))}</th><th>${esc(t('colStop'))}</th><th>${esc(t('colLatLng'))}</th><th class="r">${esc(t('colDemand'))}</th><th class="r">${esc(t('colCumLoad'))}</th><th class="r">${esc(t('colLegKm'))}</th><th class="r">${esc(t('colLegMin'))}</th><th>${esc(t('signature'))}</th></tr></thead><tbody>`;
+    body += `<table><thead><tr><th class="r">${esc(t('colSeq'))}</th><th>${esc(t('colStop'))}</th><th>${esc(t('colLatLng'))}</th><th class="r">${esc(t('colDemand'))}</th><th class="r">${esc(t('colCumLoad'))}</th><th class="r">${esc(t('colLegKm'))}</th><th class="r">${esc(t('colLegMin'))}</th><th>Servis başlangıcı</th><th>Bekleme / gecikme dk</th><th>Pencere / servis dk</th><th>${esc(t('signature'))}</th></tr></thead><tbody>`;
     for (const r of rows.filter((x) => x.vehicle === v + 1)) {
       const ll = r.lat === null ? '-' : `${r.lat.toFixed(5)}, ${r.lng.toFixed(5)}`;
-      body += `<tr><td class="num r">${r.seq}</td><td>${esc(r.stopId === 0 ? `${t('depot')}: ${r.label}` : r.label)}</td><td class="num">${ll}</td><td class="num r">${nf(r.demand)}</td><td class="num r">${nf(r.load)}</td><td class="num r">${r.legKm === null ? '-' : nf(r.legKm, 1)}</td><td class="num r">${r.legMin === null ? '-' : nf(r.legMin)}</td><td></td></tr>`;
+      body += `<tr><td class="num r">${r.seq}</td><td>${esc(r.stopId === 0 ? `${t('depot')}: ${r.label}` : r.label)}</td><td class="num">${ll}</td><td class="num r">${nf(r.demand)}</td><td class="num r">${nf(r.load)}</td><td class="num r">${r.legKm === null ? '-' : nf(r.legKm, 1)}</td><td class="num r">${r.legMin === null ? '-' : nf(r.legMin)}</td><td>${r.startMin != null ? esc(clockPlus('00:00', r.startMin)) : '-'}</td><td>${nf(r.waitMin || 0)} / ${nf(r.lateMin || 0)}</td><td>${r.windowStart != null ? esc(clockPlus('00:00', r.windowStart)) : '—'} – ${r.windowEnd != null ? esc(clockPlus('00:00', r.windowEnd)) : '—'} / ${nf(r.serviceMin || 0)}</td><td></td></tr>`;
     }
     body += '</tbody></table>';
     links.forEach((u, j) => {
@@ -1525,19 +1575,23 @@ function renderDrivers(result) {
             (u, j) => `<a class="btn gmaps gmaps-nav" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${pinIcon}<span>${esc(urls.length > 1 ? t('gmapsNavPart', { k: j + 1, n: urls.length }) : t('gmapsNav'))}</span></a>`,
           )
           .join('');
+        if (!state.cvrpDirty && result.validation.optimized.ok) {
+          const shareIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9 9 9.5 9.5 0 0 1-4-.9L3 21l1.4-5a9 9 0 1 1 16.6-4.5zM8 8c0 4 4 8 8 8l1-3-3-1-1 1-2-2 1-1-1-3z"/></svg>';
+          links += `<a class="btn whatsapp-dispatch" href="${esc(qf.cvrp.driverDispatchWhatsAppUrl(result, k, { vehicleLabel: t('vehicleN', { k: k + 1 }) }))}" target="_blank" rel="noopener noreferrer">${shareIcon}<span>WhatsApp'tan Şoföre Gönder</span></a>`;
+        }
       }
       const depotName = esc(inst.depot.label || t('depot'));
       const leg = (row) => (row.legKm === null ? '' : `<small class="num">${esc(t('tripLeg', { k: nf(row.legKm, 1), m: row.legMin === null ? '-' : fmtDuration(row.legMin) }))}</small>`);
       let steps = `<li><span class="seq depot">D</span><span class="what">${esc(t('tripDepart'))}<small>${depotName}</small></span><span class="eta">${clock ? esc(clock) : ''}</span></li>`;
       for (const row of rows.filter((x) => x.vehicle === k + 1)) {
         if (row.stopId === 0) {
-          steps += `<li><span class="seq depot">D</span><span class="what">${esc(t('tripReturn'))}<small>${depotName}</small>${leg(row)}</span><span class="eta">${esc(eta(row.cumMin))}</span></li>`;
+          steps += `<li><span class="seq depot">D</span><span class="what">${esc(t('tripReturn'))}<small>${depotName}</small>${leg(row)}${row.stopId !== 0 && inst.hasWindows ? `<small>${row.waitMin ? 'Bekleme ' + nf(row.waitMin) + ' dk · ' : ''}Servis ${nf(row.serviceMin || 0)} dk${row.lateMin ? ' · GECİKME ' + nf(row.lateMin) + ' dk' : ''}</small>` : ''}</span><span class="eta">${esc(row.startMin != null ? clockPlus('00:00', row.startMin) : eta(row.cumMin))}</span></li>`;
         } else {
           // the circle carries the stop number of the map pin; the list order is the visit order
-          steps += `<li><span class="seq b${k % 10}">${esc(row.stopId)}</span><span class="what">${esc(row.label)}<small>${esc(t('tipLoad', { d: nf(row.demand) }))}</small>${leg(row)}</span><span class="eta">${esc(eta(row.cumMin))}</span></li>`;
+          steps += `<li><span class="seq b${k % 10}">${esc(row.stopId)}</span><span class="what">${esc(row.label)}<small>${esc(t('tipLoad', { d: nf(row.demand) }))}</small>${leg(row)}${row.stopId !== 0 && inst.hasWindows ? `<small>${row.waitMin ? 'Bekleme ' + nf(row.waitMin) + ' dk · ' : ''}Servis ${nf(row.serviceMin || 0)} dk${row.lateMin ? ' · GECİKME ' + nf(row.lateMin) + ' dk' : ''}</small>` : ''}</span><span class="eta">${esc(row.startMin != null ? clockPlus('00:00', row.startMin) : eta(row.cumMin))}</span></li>`;
         }
       }
-      const dur = Number.isFinite(r.durationMin) ? fmtDuration(r.durationMin) : '-';
+      const dur = Number.isFinite(r.durationMin) ? fmtDuration(r.elapsedMin ?? r.durationMin) : '-';
       const sum = t('tripSum', { s: r.stops.length, k: nf(r.distance, 1), m: dur, l: nf(r.load), c: nf(inst.capacity) });
       return `<article class="driver"><header><i class="b${k % 10}"></i><b>${esc(t('vehicleN', { k: k + 1 }))}</b></header>
         <p class="trip-sum">${esc(sum)}</p>
@@ -1554,16 +1608,16 @@ function renderKpis(result) {
   const real = instance.geo && ['osrm', 'google', 'google-routes'].includes(instance.source);
   const kmLabel = !instance.geo ? t('kpiKmPlane') : real ? t('kpiKm') : t('kpiKmEst');
   const hasMin = Number.isFinite(optimized.durationMin) && Number.isFinite(baseline.durationMin);
-  const longest = hasMin ? Math.max(0, ...optimized.routes.map((r) => num(r.durationMin))) : NaN;
+  const longest = hasMin ? Math.max(0, ...optimized.routes.map((r) => num(r.elapsedMin ?? r.durationMin))) : NaN;
   const kmSaved = baseline.distance - optimized.distance;
-  const minSaved = hasMin ? baseline.durationMin - optimized.durationMin : NaN;
+  const minSaved = hasMin ? (baseline.elapsedMin ?? baseline.durationMin) - (optimized.elapsedMin ?? optimized.durationMin) : NaN;
   const pct = num(result.improvementPct);
   const minText = hasMin ? `${minSaved >= 0 ? '-' : '+'}${fmtDuration(Math.abs(minSaved))}` : '-';
   const fuelPerKm = (Math.max(0, num($('cvrpFuel').value, 12)) * Math.max(0, num($('cvrpPrice').value))) / 100;
   const driverPerMin = Math.max(0, num(instance.driverCostPerMin, qf.cvrp.DEFAULT_DRIVER_COST_PER_MIN ?? 9));
   const costOf = (plan) => {
-    const fuel = plan.distance * fuelPerKm;
-    const driver = Number.isFinite(plan.durationMin) ? plan.durationMin * driverPerMin : 0;
+    const fuel = (plan.fuelKm ?? plan.distance) * fuelPerKm;
+    const driver = Number.isFinite(plan.durationMin) ? (plan.elapsedMin ?? plan.durationMin) * driverPerMin : 0;
     return { fuel, driver, total: fuel + driver };
   };
   const optCost = costOf(optimized);
@@ -1571,7 +1625,7 @@ function renderKpis(result) {
   const kpi = (label, value, sub, cls = '') => `<div class="kpi ${cls}"><span>${esc(label)}</span><b>${esc(value)}</b><small>${esc(sub)}</small></div>`;
   let html = '';
   html += kpi(kmLabel, `${nf(optimized.distance, 1)} km`, t('kpiKmSub', { v: vehicleCount, s: instance.customers.length }));
-  html += kpi(t('kpiTime'), hasMin ? fmtDuration(optimized.durationMin) : '-', hasMin ? t('kpiTimeSub', { m: fmtDuration(longest) }) : '');
+  html += kpi(t('kpiTime'), hasMin ? fmtDuration(optimized.elapsedMin ?? optimized.durationMin) : '-', hasMin ? t('kpiTimeSub', { m: fmtDuration(longest) }) : '');
   html += kpi(
     t('kpiGain'),
     `${kmSaved >= 0 ? '' : '+'}${nf(kmSaved >= 0 ? kmSaved : -kmSaved, 1)} km`,
@@ -1602,14 +1656,15 @@ function renderTrafficLegend(result) {
     `<span>${esc(srcText)}</span>`;
 }
 
-function syncTrafficControls() {
+function syncTrafficControls(setDeparture = false) {
+  if (setDeparture) $('fleetDeparture').value = qf.traffic.TRAFFIC_PROFILES[state.cvrpTraffic].clock || '08:00';
   for (const btn of document.querySelectorAll('[data-cvrp-obj]')) btn.setAttribute('aria-pressed', String(btn.dataset.cvrpObj === state.cvrpObjective));
   for (const btn of document.querySelectorAll('[data-cvrp-traffic]')) btn.setAttribute('aria-pressed', String(btn.dataset.cvrpTraffic === state.cvrpTraffic));
 }
 
 function renderCvrp() {
   syncTrafficControls();
-  for (const id of ['cvrpCsvDl', 'cvrpSheet']) $(id).disabled = !state.cvrp;
+  for (const id of ['cvrpCsvDl', 'cvrpSheet']) $(id).disabled = !state.cvrp || state.cvrpDirty || !state.cvrp.result.validation.optimized.ok;
   for (const btn of document.querySelectorAll('[data-cvrp-layer]')) btn.setAttribute('aria-pressed', String(btn.dataset.cvrpLayer === state.cvrpLayer));
   if (!state.cvrp) {
     for (const id of ['cvrpKpis', 'cvrpMetrics', 'cvrpBase', 'cvrpOpt', 'cvrpRoutes', 'cvrpDrivers']) $(id).innerHTML = '';
@@ -1647,6 +1702,7 @@ function renderCvrp() {
   html += metric(t('mYearUsd'), `${nf(money.yearlyUsd)} USD`);
   $('cvrpMetrics').innerHTML = html;
   renderKpis(result);
+  if (!result.validation.optimized.ok) showError('cvrp', 'Plan uygulanabilir değil: ' + result.validation.optimized.errors.join(' · ') + '. Araç, kapasite veya zaman pencerelerini düzenleyin.');
   $('cvrpBase').innerHTML = mapSvg(instance, baseline, t('cvrpClassicTitle'));
   $('cvrpOpt').innerHTML = mapSvg(instance, optimized, t('cvrpForgeTitle'));
   $('cvrpBaseSum').textContent = `${nf(baseline.distance, 1)} km`;
@@ -2285,19 +2341,47 @@ function bindNumberRerender(ids, fn) {
   for (const id of ids) $(id).addEventListener('input', fn);
 }
 
+function invalidateFleetPlan() {
+  state.cvrpDirty = true;
+  $('cvrpCsvDl').disabled = $('cvrpSheet').disabled = true;
+  $('cvrpRoadText').textContent = state.lang === 'tr' ? 'Girdi değişti. Sefer föyünü indirmeden önce rotayı yeniden hesaplayın.' : 'Inputs changed. Recompute before exporting dispatch sheets.';
+  if (state.cvrp) renderDrivers(state.cvrp.result);
+}
+function invalidateCutPlan() {
+  state.cut = null;
+  renderCut();
+}
+
 function bind() {
+  pqc.bind();
+  $('openPqc').addEventListener('click', event => { event.preventDefault(); selectTab('pqc', true); });
+  for (const button of document.querySelectorAll('[data-workspace-mode]')) button.addEventListener('click', () => {
+    selectTab(button.dataset.workspaceMode === 'business' ? 'marble' : 'hardware');
+  });
+  window.addEventListener('hashchange', () => selectTab(location.hash.slice(1)));
+  $('hardwareRefresh').addEventListener('click', async () => {
+    try {
+      if (isFile) { renderHardware(); $('hardwareStatus').textContent = 'Paket içindeki kaynak dosya görüntüleniyor.'; return; }
+      const response = await fetch('/api/hardware-validation');
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json(); renderHardware(data);
+      $('hardwareStatus').textContent = 'Sunucudaki sonuç dosyası yeniden okundu. Yeni QPU işi gönderilmedi.';
+    } catch (err) { $('hardwareStatus').textContent = 'Kaynak yenilenemedi: ' + err.message; }
+  });
+
   for (const tab of tabs) {
     tab.addEventListener('click', () => selectTab(tab.dataset.tab));
     tab.addEventListener('keydown', (event) => {
-      const i = tabs.indexOf(tab);
+      const visibleTabs = tabs.filter(t => !t.hidden);
+      const i = visibleTabs.indexOf(tab);
       let j = -1;
-      if (event.key === 'ArrowRight') j = (i + 1) % tabs.length;
-      if (event.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      if (event.key === 'ArrowRight') j = (i + 1) % visibleTabs.length;
+      if (event.key === 'ArrowLeft') j = (i - 1 + visibleTabs.length) % visibleTabs.length;
       if (event.key === 'Home') j = 0;
-      if (event.key === 'End') j = tabs.length - 1;
+      if (event.key === 'End') j = visibleTabs.length - 1;
       if (j >= 0) {
         event.preventDefault();
-        selectTab(tabs[j].dataset.tab, true);
+        selectTab(visibleTabs[j].dataset.tab, true);
       }
     });
   }
@@ -2352,7 +2436,8 @@ function bind() {
       withBusy($('cutRun'), runCut);
     });
   }
-  for (const btn of document.querySelectorAll('[data-cutmode]')) btn.addEventListener('click', () => setCutMode(btn.dataset.cutmode));
+  for (const btn of document.querySelectorAll('[data-cutmode]')) btn.addEventListener('click', () => { setCutMode(btn.dataset.cutmode); invalidateCutPlan(); });
+  for (const id of ['cutW', 'cutH', 'cutKerf']) $(id).addEventListener('input', invalidateCutPlan);
   const list = $('cutParts');
   list.addEventListener('input', (event) => {
     const field = event.target.dataset.f;
@@ -2366,14 +2451,17 @@ function bind() {
       part.labelEn = event.target.value;
     } else part[field] = event.target.value;
     $('cutCount').textContent = partsCountText();
+    invalidateCutPlan();
   });
   list.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-del]');
     if (!btn) return;
     state.parts.splice(Number(btn.dataset.del), 1);
+    invalidateCutPlan();
     renderParts();
   });
   $('cutAdd').addEventListener('click', () => {
+    invalidateCutPlan();
     state.parts.push({ id: nextPartId(), label: I18N.tr.newPart, labelEn: I18N.en.newPart, w: 400, h: 300, qty: 2, rotate: true });
     renderParts();
   });
@@ -2383,19 +2471,8 @@ function bind() {
   });
   bindNumberRerender(['cutPrice', 'cutJobs', 'cutFx'], renderCut);
   $('cutCsvApply').addEventListener('click', () => importParts($('cutCsv').value));
-  $('cutCsvFile').addEventListener('change', async (event) => {
-    const file = event.target.files && event.target.files[0];
-    event.target.value = '';
-    if (!file) return;
-    if (file.size > 512 * 1024) {
-      setCutMessage(t('fileTooBig'), true);
-      return;
-    }
-    const text = await file.text();
-    $('cutCsv').value = text;
-    $('cutImport').open = true;
-    importParts(text);
-  });
+  bindFileDrop($('cutImport'), $('cutCsvFile'), text => { $('cutCsv').value = text; $('cutImport').open = true; importParts(text); }, msg => setCutMessage(msg, true));
+  bindFileDrop($('cvrpDrop'), $('cvrpCsvFile'), async text => { $('cvrpCsv').value = text; await importStops(true); }, msg => setStopsMessage(msg, true));
   $('cutCsvSample').addEventListener('click', () => downloadText(`quboforge-parca-listesi-${fileStamp()}.csv`, cutSampleCsv(), 'text/csv;charset=utf-8'));
   $('cutDxf').addEventListener('click', downloadCutDxf);
   $('cutJson').addEventListener('click', downloadCutJson);
@@ -2414,12 +2491,14 @@ function bind() {
   });
   $('cvrpK').addEventListener('input', () => {
     $('cvrpKOut').textContent = $('cvrpK').value;
+    invalidateFleetPlan();
   });
   $('cvrpForm').addEventListener('submit', (event) => {
     event.preventDefault();
     solveCvrp(false);
   });
-  bindNumberRerender(['cvrpFuel', 'cvrpPrice', 'cvrpDays', 'cvrpFx'], renderCvrp);
+  bindNumberRerender(['cvrpDays', 'cvrpFx'], renderCvrp);
+  for (const id of ['cvrpFuel', 'cvrpPrice', 'fleetDriverCost', 'fleetDeparture', 'cvrpCap']) $(id).addEventListener('change', () => solveCvrp(false, true));
   $('cvrpLive').addEventListener('click', () => {
     if (isFile) {
       $('cvrpProvider').textContent = t('liveNeedsServer');
@@ -2459,9 +2538,12 @@ function bind() {
     else if (depot) useAddress(Number(depot.dataset.addrDepot), true);
   });
   $('cvrpStops').addEventListener('input', (event) => {
+const wf = event.target.dataset.windowField;
+    if (wf) { const row = event.target.closest('[data-stop]'); state.fleet.stops[Number(row.dataset.stop)][wf] = event.target.value; invalidateFleetPlan(); return; }
     const i = event.target.dataset.demand;
     if (i === undefined || !state.fleet || !state.fleet.stops[Number(i)]) return;
     state.fleet.stops[Number(i)].demand = Math.max(0, num(event.target.value));
+    invalidateFleetPlan();
     const total = state.fleet.stops.reduce((a, s) => a + Math.max(0, num(s.demand)), 0);
     $('cvrpStopCount').textContent = t('stopsCount', { n: state.fleet.stops.length, d: nf(total) });
   });
@@ -2479,12 +2561,12 @@ function bind() {
   $('cvrpCsvReplace').addEventListener('click', () => withBusyAsync($('cvrpCsvReplace'), () => importStops(true), 'cvrp'));
   $('cvrpCsvSample').addEventListener('click', () => downloadText(`quboforge-duraklar-${fileStamp()}.csv`, stopsSampleCsv(), 'text/csv;charset=utf-8'));
   $('cvrpCsvDl').addEventListener('click', () => {
-    if (!state.cvrp) return;
+    if (!state.cvrp || state.cvrpDirty || !state.cvrp.result.validation.optimized.ok) return;
     const csv = '﻿' + qf.cvrp.dispatchCsv(state.cvrp.result, { lang: state.lang });
     downloadText(`quboforge-sefer-emri-${state.cvrpPreset}-${fileStamp()}.csv`, csv, 'text/csv;charset=utf-8');
   });
   $('cvrpSheet').addEventListener('click', () => {
-    if (state.cvrp) downloadText(`quboforge-sofor-foyu-${state.cvrpPreset}-${fileStamp()}.html`, driverSheetHtml(), 'text/html;charset=utf-8');
+    if (state.cvrp && !state.cvrpDirty && state.cvrp.result.validation.optimized.ok) downloadText(`quboforge-sofor-foyu-${state.cvrpPreset}-${fileStamp()}.html`, driverSheetHtml(), 'text/html;charset=utf-8');
   });
   for (const btn of document.querySelectorAll('[data-cvrp-obj]')) {
     btn.addEventListener('click', () => {
@@ -2495,6 +2577,7 @@ function bind() {
   }
   for (const btn of document.querySelectorAll('[data-cvrp-traffic]')) {
     btn.addEventListener('click', () => {
+      $('fleetDeparture').value = qf.traffic.TRAFFIC_PROFILES[btn.dataset.cvrpTraffic].clock || '08:00';
       state.cvrpTraffic = btn.dataset.cvrpTraffic;
       syncTrafficControls();
       solveCvrp(false, true);
@@ -2553,8 +2636,10 @@ function init() {
   document.body.dataset.protocol = isFile ? 'file' : 'http';
   const basemap = recall('basemap');
   if (basemap === 'dark' || basemap === 'light') state.basemap = basemap;
+  const marble = initMarble();
+  renderHardware();
   bind();
-  pqc.bind();
+  syncTrafficControls(true);
   if (window.QuboFleetMap) {
     fleetMap = window.QuboFleetMap.create($('cvrpMap'), {
       tiles: !isFile,
@@ -2567,6 +2652,7 @@ function init() {
   if (!isFile) restoreKey();
   loadPreset(state.preset);
   loadCvrpPreset(state.cvrpPreset);
+  initFactoryProfile({ marble, snapshotFleet: snapshotFactoryFleet, restoreFleet: restoreFactoryFleet, download: downloadText });
   loadMapConfig();
   setMode('dsb');
   setIndustryView('roster');

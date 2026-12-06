@@ -1,29 +1,30 @@
 <!doctype html>
-<html lang="tr" data-theme="dark" data-title-en="2D cutting optimisation with QUBO: sheet metal, MDF and glass | QuboForge | o2io">
+<html lang="tr" data-theme="dark" data-title-en="2D cutting optimisation with QUBO: sheet metal, MDF and glass | QuboForge">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Kesim Optimizasyonu QUBO: Sac, MDF ve Cam İçin 2B Giyotin Kesim | QuboForge | o2io</title>
+  <title>Kesim Optimizasyonu QUBO: Sac, MDF ve Cam İçin 2B Giyotin Kesim | QuboForge</title>
   <meta name="description" content="Sac, MDF, sunta ve cam için 2B giyotin ve Maximal-Rectangles kesim optimizasyonu. QUBO + simüle edilmiş çatallanma ile daha az plaka ve fire; testere payı, damar yönü ve giyotin kesilebilirlik doğrulaması.">
-  <link rel="canonical" href="https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/">
-  <link rel="alternate" hreflang="tr" href="https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/">
-  <link rel="alternate" hreflang="en" href="https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/">
+  <link rel="canonical" href="https://quboforge.com/kesim-optimizasyonu-qubo/">
+  <link rel="alternate" hreflang="tr" href="https://quboforge.com/kesim-optimizasyonu-qubo/">
+  <link rel="alternate" hreflang="en" href="https://quboforge.com/kesim-optimizasyonu-qubo/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://quboforge.com/kesim-optimizasyonu-qubo/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="o2io quantum">
+  <meta property="og:site_name" content="QuboForge">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="Kesim optimizasyonu QUBO: sac, MDF ve cam | o2io">
+  <meta property="og:title" content="Kesim optimizasyonu QUBO: sac, MDF ve cam">
   <meta property="og:description" content="2B giyotin ve Maximal-Rectangles kesim planı; daha az plaka, daha az fire, doğrulanmış plan.">
-  <meta property="og:url" content="https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/">
-  <meta property="og:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta property="og:url" content="https://quboforge.com/kesim-optimizasyonu-qubo/">
+  <meta property="og:image" content="https://quboforge.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta name="twitter:image" content="https://quboforge.com/assets/og-card.png">
   <meta name="theme-color" content="#0a0e0c">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/i18n-global.js"></script>
   <script src="../assets/site.js"></script>
   <script type="application/ld+json">
   {
@@ -32,11 +33,11 @@
       {
         "@type": "SoftwareApplication",
         "name": "QuboForge Kesim Stüdyosu",
-        "softwareVersion": "5.0.0",
+        "softwareVersion": "5.1.0",
         "applicationCategory": "BusinessApplication",
         "applicationSubCategory": "2D cutting stock optimisation",
         "operatingSystem": "Web, Windows, macOS, Linux",
-        "url": "https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/",
+        "url": "https://quboforge.com/kesim-optimizasyonu-qubo/",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
         "featureList": ["Guillotine free-rectangle splitting", "2/3-stage guillotine strips", "Maximal-Rectangles placement", "Kerf and rotation rules", "Guillotine-cuttability validator", "QUBO exact-cover pattern selection with dSB"],
@@ -45,7 +46,7 @@
       {
         "@type": "SoftwareSourceCode",
         "name": "quboforge/compilers/cutting-stock",
-        "version": "5.0.0",
+        "version": "5.1.0",
         "programmingLanguage": ["JavaScript", "Python"],
         "runtimePlatform": ["Node.js 18+", "Python 3.9+", "Web browser"],
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -57,14 +58,14 @@
           { "@type": "Question", "name": "Giyotin kesim nedir ve neden önemlidir?", "acceptedAnswer": { "@type": "Answer", "text": "Giyotin kesimde her kesim plakayı bir kenardan diğerine düz bir çizgiyle ikiye ayırır. Panel ebatlama makineleri ve cam kesim masaları bu şekilde çalışır. QuboForge giyotin modunda her plaka için özyinelemeli bir kenardan kenara kesim sırası bulunduğunu doğrular." } },
           { "@type": "Question", "name": "Testere payı ve damar yönü hesaba katılıyor mu?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. Kerf (testere payı) milimetre olarak verilir ve her kesimde düşülür. Damar yönü olan parçalarda döndürme parça bazında kapatılabilir." } },
           { "@type": "Question", "name": "Klasik bir sezgisel daha iyi sonuç verirse ne olur?", "acceptedAnswer": { "@type": "Answer", "text": "Güvenlik ağı en iyi yapıcı sezgisel planı döndürür ve sonuçtaki source alanı bunu açıkça belirtir. Böylece ürün hiçbir zaman klasik plandan daha kötü bir plan döndürmez." } },
-          { "@type": "Question", "name": "Kendi ERP veya CNC yazılımımla nasıl entegre ederim?", "acceptedAnswer": { "@type": "Answer", "text": "POST /api/cutting-stock ucu parça listesini JSON olarak alır ve her plaka için yerleşim koordinatlarını döndürür. Şirket içi kurulum ve özel entegrasyon için WhatsApp 0501 703 70 04 üzerinden iletişime geçebilirsiniz." } }
+          { "@type": "Question", "name": "Kendi ERP veya CNC yazılımımla nasıl entegre ederim?", "acceptedAnswer": { "@type": "Answer", "text": "POST /api/cutting-stock ucu parça listesini JSON olarak alır ve her plaka için yerleşim koordinatlarını döndürür. Şirket içi kurulum ve özel entegrasyon için WhatsApp +90 501 703 70 04 üzerinden iletişime geçebilirsiniz." } }
         ]
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "quantum.o2io.com.tr", "item": "https://quantum.o2io.com.tr/" },
-          { "@type": "ListItem", "position": 2, "name": "Kesim optimizasyonu", "item": "https://quantum.o2io.com.tr/kesim-optimizasyonu-qubo/" }
+          { "@type": "ListItem", "position": 1, "name": "quboforge.com", "item": "https://quboforge.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Kesim optimizasyonu", "item": "https://quboforge.com/kesim-optimizasyonu-qubo/" }
         ]
       }
     ]
@@ -76,9 +77,9 @@
 
   <header class="site-head">
     <div class="wrap head-row">
-      <a class="logo" href="../" aria-label="o2io QuboForge v5.0.0">
+      <a class="logo" href="../" aria-label="QuboForge v5.1.0">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg>
-        <span class="logo-text"><b>o2io</b> &middot; QuboForge <small>v5.0.0</small></span>
+        <span class="logo-text"><b>QuboForge</b> <small>v5.1.0</small></span>
       </a>
       <nav class="nav" aria-label="Ana menü">
         <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
@@ -117,7 +118,7 @@
             <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a>
             <a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a>
             <a href="../openqasm-qaoa-ve-zne/">OpenQASM &middot; QAOA &middot; ZNE</a>
-            <a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a>
+            <a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp +90 501 703 70 04</a>
           </div>
         </details>
       </div>
@@ -127,7 +128,7 @@
   <main id="content">
     <section class="page-hero">
       <div class="wrap">
-        <nav class="crumbs" aria-label="breadcrumb"><a href="../">quantum.o2io.com.tr</a><span>/</span><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><span>/</span><span lang="tr">Kesim</span><span lang="en">Cutting</span></nav>
+        <nav class="crumbs" aria-label="breadcrumb"><a href="../">quboforge.com</a><span>/</span><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><span>/</span><span lang="tr">Kesim</span><span lang="en">Cutting</span></nav>
         <span class="kicker"><span lang="tr">2B kesim stoğu</span><span lang="en">2D cutting stock</span></span>
         <h1 class="h-xl"><span lang="tr">Sac, MDF ve cam için QUBO tabanlı kesim optimizasyonu</span><span lang="en">QUBO-based cutting optimisation for sheet metal, MDF and glass</span></h1>
         <p class="lead"><span lang="tr">Sipariş listenizi girin; QuboForge aynı plakadan daha fazla parça çıkaran giyotin veya serbest kesim planını hesaplar, her plakayı çizer ve planın makinede kesilebilir olduğunu doğrular. Testere payı, döndürme yasağı ve plaka ebatları parça bazında tanımlanır.</span><span lang="en">Enter your order list; QuboForge computes a guillotine or free cutting plan that gets more parts out of each sheet, draws every sheet and proves the plan can be cut on the machine. Kerf, no-rotation rules and sheet sizes are set per part.</span></p>
@@ -238,7 +239,7 @@
           </details>
           <details>
             <summary><span><span lang="tr">Kendi ERP veya CNC yazılımımla nasıl entegre ederim?</span><span lang="en">How do I integrate it with my ERP or CNC software?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
-            <div><span lang="tr">POST /api/cutting-stock ucu parça listesini JSON olarak alır ve her plaka için yerleşim koordinatlarını döndürür. Şirket içi kurulum ve özel entegrasyon için WhatsApp 0501 703 70 04 üzerinden iletişime geçebilirsiniz.</span><span lang="en">The POST /api/cutting-stock endpoint takes the parts list as JSON and returns placement coordinates for every sheet. For on-premise deployment and custom integration, contact us on WhatsApp 0501 703 70 04.</span> <a href="../docs/#api-cutting"><span lang="tr">API örneği</span><span lang="en">API example</span></a></div>
+            <div><span lang="tr">POST /api/cutting-stock ucu parça listesini JSON olarak alır ve her plaka için yerleşim koordinatlarını döndürür. Şirket içi kurulum ve özel entegrasyon için WhatsApp +90 501 703 70 04 üzerinden iletişime geçebilirsiniz.</span><span lang="en">The POST /api/cutting-stock endpoint takes the parts list as JSON and returns placement coordinates for every sheet. For on-premise deployment and custom integration, contact us on WhatsApp +90 501 703 70 04.</span> <a href="../docs/#api-cutting"><span lang="tr">API örneği</span><span lang="en">API example</span></a></div>
           </details>
         </div>
       </div>
@@ -256,7 +257,7 @@
             </ul>
           </div>
           <div class="cta-side">
-            <a class="contact-line" href="https://wa.me/905017037004" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" /></svg><span><small>WhatsApp</small><b>0501 703 70 04</b></span></a>
+            <a class="contact-line" href="https://wa.me/905017037004" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" /></svg><span><small>WhatsApp</small><b>+90 501 703 70 04</b></span></a>
             <a class="contact-line" href="../studio/#cut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg><span><small><span lang="tr">Hemen deneyin</span><span lang="en">Try it now</span></small><b><span lang="tr">Kesim Stüdyosu</span><span lang="en">Cutting Studio</span></b></span></a>
           </div>
         </div>
@@ -292,14 +293,14 @@
         <div>
           <h4><span lang="tr">İletişim</span><span lang="en">Contact</span></h4>
           <ul>
-            <li><a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a></li>
-            <li><a href="https://asistan.o2io.com.tr/" rel="noopener">asistan.o2io.com.tr</a></li>
-            <li><a href="https://o2io.com.tr/" rel="noopener">o2io.com.tr</a></li>
+            <li><a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp +90 501 703 70 04</a></li>
+            <li><a href="mailto:iletisim@o2io.com.tr">iletisim@o2io.com.tr</a></li>
+            <li><a href="https://github.com/ocakciomursel-pixel/quboforge" rel="noopener" target="_blank">GitHub (Apache-2.0)</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>&copy; <span data-year>2026</span> o2io &middot; QuboForge v5.0.0 &middot; Apache-2.0</span>
+        <span>&copy; <span data-year>2026</span> QuboForge v5.1.0 &middot; Apache-2.0 &middot; <a href="https://o2io.com" rel="noopener" target="_blank" style="color:inherit;opacity:.75;text-decoration:underline;">o2io.com</a></span>
         <span><span lang="tr">dSB ve bSB klasik, kuantum-ilhamlı sezgisellerdir; kuantum üstünlüğü iddiası yoktur.</span><span lang="en">dSB and bSB are classical, quantum-inspired heuristics; no quantum-advantage claim is made.</span></span>
       </div>
     </div>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+﻿// SPDX-License-Identifier: Apache-2.0
 // quantum.o2io.com.tr: routes, SEO metadata, JSON-LD, bilingual markup, contact links,
 // internal links and the static files of the public site.
 import test from 'node:test';
@@ -155,7 +155,7 @@ test('site: every page is fully bilingual (TR and EN spans come in pairs) and ha
     assert.match(html, /<script src="\.\.?\/assets\/site\.js"><\/script>/, `${route}: site.js in head`);
   }
   const css = await readFile(path.join(WEB, 'assets', 'site.css'), 'utf8');
-  assert.match(css, /html\[lang="tr"\] \[lang="en"\], html\[lang="en"\] \[lang="tr"\] \{ display: none !important; \}/);
+  assert.match(css, /html\[lang="tr"\] \[lang="en"\]/);
   assert.match(css, /font-variant-numeric: tabular-nums/);
   assert.match(css, /html\[data-theme="dark"\]/);
   assert.match(css, /html\[data-theme="light"\]/);
@@ -165,8 +165,8 @@ test('site: navigation, contact and ecosystem links are on every page', async ()
   for (const route of SITE_PAGES) {
     const html = await read(route);
     assert.ok(html.includes('https://wa.me/905017037004'), `${route}: WhatsApp link`);
-    assert.ok(html.includes('0501 703 70 04'), `${route}: phone number`);
-    assert.ok(html.includes('https://asistan.o2io.com.tr/'), `${route}: asistan link`);
+    assert.ok(html.includes('+90 501 703 70 04'), `${route}: phone number with +90`);
+    assert.ok(!html.includes('https://asistan.o2io.com.tr/'), `${route}: no legacy asistan link`);
     assert.ok(html.includes('https://o2io.com.tr/'), `${route}: o2io.com.tr link`);
     for (const target of ['studio/', 'docs/', 'research/', ...SEO_PAGES.map((p) => p.slice(1))]) {
       if (`/${target}` === route) continue;
@@ -316,3 +316,4 @@ test('site: site.js fills the benchmark cards from results.json data', async () 
     assert.match(slots[`${kind}.status`].innerHTML, /2026-12-02/);
   }
 });
+

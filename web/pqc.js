@@ -170,5 +170,8 @@ export function createPqcPanel({ $, t, nf, esc, metric, withBusy, withBusyAsync,
     }
   }
 
-  return { bind, render() { renderLattice(); renderAudit(); }, open() { if (!lattice && !latticeError) runLattice(); } };
+  return { bind, render() { renderLattice(); renderAudit(); }, open() {
+    if (!lattice && !latticeError) runLattice();
+    else { renderLattice(); renderAudit(); }
+  } };
 }

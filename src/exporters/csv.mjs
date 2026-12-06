@@ -1,3 +1,4 @@
+import { deliveryFields } from '../compilers/delivery_windows.mjs';
 // SPDX-License-Identifier: Apache-2.0
 // Tolerant CSV / Excel clipboard import for the industrial studios.
 //
@@ -15,10 +16,16 @@ export const PART_COLUMNS_EN = ['Part name', 'Width (mm)', 'Height (mm)', 'Quant
 
 /** Delimiter of a text block: tab, then ";", then ",". */
 export function detectDelimiter(text) {
-  const sample = String(text).split(/\r?\n/).slice(0, 20).join('\n');
-  if (sample.includes('\t')) return '\t';
-  if (sample.includes(';')) return ';';
-  return ',';
+  const counts = { '\t': 0, ';': 0, ',': 0 };
+  let quoted = false, lines = 0;
+  const source = String(text);
+  for (let i = 0; i < source.length && lines < 20; i++) {
+    const ch = source[i];
+    if (ch === '"') { if (quoted && source[i + 1] === '"') i++; else quoted = !quoted; }
+    else if (!quoted) { if (ch in counts) counts[ch]++; if (ch === '\n') lines++; }
+  }
+  if (counts['\t']) return '\t';
+  return counts[';'] ? ';' : ',';
 }
 
 /** Split one line, honouring double quotes ("a ""b"" c"). */
@@ -63,15 +70,26 @@ export function parseNumber(raw, delimiter = ';', { groupDots = false } = {}) {
 }
 
 function rowsOf(text) {
-  const delimiter = detectDelimiter(text);
-  const rows = [];
-  String(text)
-    .replace(/^﻿/, '')
-    .split(/\r?\n/)
-    .forEach((line, i) => {
-      if (!line.trim() || /^\s*#/.test(line)) return;
-      rows.push({ line: i + 1, cells: splitLine(line, delimiter) });
-    });
+  const source = String(text).replace(/^\uFEFF/, '');
+  const delimiter = detectDelimiter(source), rows = [];
+  let quoted = false, record = '', line = 1, startLine = 1;
+  const push = () => {
+    if (record.trim() && !/^\s*#/.test(record)) rows.push({ line: startLine, cells: splitLine(record, delimiter) });
+    record = '';
+  };
+  for (let i = 0; i < source.length; i++) {
+    const ch = source[i];
+    if (ch === '"') {
+      record += ch;
+      if (quoted && source[i + 1] === '"') record += source[++i];
+      else quoted = !quoted;
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && source[i + 1] === '\n') i++;
+      if (quoted) record += '\n'; else push();
+      line++; if (!quoted) startLine = line;
+    } else record += ch;
+  }
+  push();
   return { delimiter, rows };
 }
 
@@ -135,7 +153,7 @@ export function parseStopsText(text, { maxRows = 39, defaultDemand = 5 } = {}) {
   const stops = [];
   const errors = [];
   rows.forEach((row, index) => {
-    const c = row.cells.filter((v, k) => k === 0 || v !== '' || k < row.cells.length - 1);
+    const c = row.cells;
     if (!c[0]) {
       errors.push({ line: row.line, message: 'missing stop name' });
       return;
@@ -158,7 +176,15 @@ export function parseStopsText(text, { maxRows = 39, defaultDemand = 5 } = {}) {
         errors.push({ line: row.line, message: 'demand must be a non-negative number' });
         return;
       }
-      stops.push({ label: c[0].slice(0, 80), lat, lng, demand });
+      const fields = { windowStart: c[4] || '', windowEnd: c[5] || '', serviceMin: c[6] ? parseNumber(c[6], delimiter) : 0 };
+      try {
+        const checked = deliveryFields(fields);
+        for (const key of ['windowStart', 'windowEnd']) {
+          const n = checked[key];
+          fields[key] = n === null ? '' : `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+        }
+      } catch (err) { errors.push({ line: row.line, message: err.message }); return; }
+      stops.push({ label: c[0].slice(0, 80), lat, lng, demand, ...(c.slice(4).some(v => v !== '') ? fields : {}) });
       return;
     }
     // name, address..., demand  (an address may itself contain the delimiter)

@@ -1,0 +1,94 @@
+{
+  "timestamp_utc": "2026-12-06T06:23:13.341994+00:00",
+  "backend": "ibm_kingston",
+  "backend_qubits": 156,
+  "instance_name": "o2io-quboforge",
+  "job_id": "dcafuakaia7s73er9v4g",
+  "shots_per_circuit": 4096,
+  "experiments": [
+    {
+      "family": "goldstein-mayer",
+      "label": "Goldstein-Mayer (d=4, q=31)",
+      "d": 4,
+      "q": 31,
+      "logical_qubits": 11,
+      "shots": 4096,
+      "valid_nonzero_shots": 1726,
+      "valid_rate_pct": 42.14,
+      "exact_box_ref_norm2": 2,
+      "lll_norm2": 2,
+      "qpu_best_norm2": 2,
+      "qpu_best_hermite_factor": 0.5993,
+      "qpu_best_z": [
+        0,
+        -1,
+        0,
+        -1
+      ],
+      "qpu_best_vector": [
+        0,
+        -1,
+        0,
+        -1
+      ],
+      "exact_shortest_vector_raw_hits": 78,
+      "matched_exact_box_optimum": true
+    },
+    {
+      "family": "ajtai",
+      "label": "Ajtai SIS (d=4, q=31)",
+      "d": 4,
+      "q": 31,
+      "logical_qubits": 11,
+      "shots": 4096,
+      "valid_nonzero_shots": 1981,
+      "valid_rate_pct": 48.36,
+      "exact_box_ref_norm2": 84,
+      "lll_norm2": 6,
+      "qpu_best_norm2": 84,
+      "qpu_best_hermite_factor": 1.6461,
+      "qpu_best_z": [
+        0,
+        0,
+        -1,
+        1
+      ],
+      "qpu_best_vector": [
+        1,
+        -9,
+        -1,
+        1
+      ],
+      "exact_shortest_vector_raw_hits": 174,
+      "matched_exact_box_optimum": true
+    },
+    {
+      "family": "lwe-primal",
+      "label": "Primal q-ary LWE (d=4, q=31)",
+      "d": 4,
+      "q": 31,
+      "logical_qubits": 11,
+      "shots": 4096,
+      "valid_nonzero_shots": 2026,
+      "valid_rate_pct": 49.46,
+      "exact_box_ref_norm2": 84,
+      "lll_norm2": 6,
+      "qpu_best_norm2": 84,
+      "qpu_best_hermite_factor": 1.6461,
+      "qpu_best_z": [
+        -1,
+        1,
+        0,
+        0
+      ],
+      "qpu_best_vector": [
+        -1,
+        1,
+        1,
+        -9
+      ],
+      "exact_shortest_vector_raw_hits": 164,
+      "matched_exact_box_optimum": true
+    }
+  ]
+}

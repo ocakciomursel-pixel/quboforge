@@ -1,8 +1,8 @@
 {
-  "title": "QuboForge 5.0.0: QUBO/Ising optimisation, OpenQASM 3.0 QAOA, lattice-SVP and post-quantum TLS readiness",
+  "title": "QuboForge 5.1.0: quantum-inspired QUBO/Ising optimisation with an OpenQASM 3.0 QAOA bridge, zero-noise extrapolation and five industrial compilers",
   "upload_type": "software",
-  "version": "5.0.0",
-  "publication_date": "2026-12-04",
+  "version": "5.1.0",
+  "publication_date": "2026-12-06",
   "license": "Apache-2.0",
   "access_right": "open",
   "creators": [

@@ -12,7 +12,7 @@ Requirements:
 There are no runtime dependencies in either language. Clone the repository and you are ready to work; no install step is required for the JavaScript core.
 
 ```
-git clone https://github.com/ocakciomursel-pixel/quboforge.git
+git clone [REPOSITORY_URL]
 cd quboforge
 ```
 
@@ -40,6 +40,7 @@ python/quboforge/        pure-Python package mirroring the core
 benchmarks/              benchmark runner and generated reports
 test/                    node:test suites
 web/, server.mjs         interactive web lab
+grant/                   grant application material
 ```
 
 ## Coding conventions

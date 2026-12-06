@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* quantum.o2io.com.tr site script. Classic script, no dependencies, works from http:// and file://.
+/* quboforge.com site script. Classic script, no dependencies, works from http:// and file://.
    - site pages load it synchronously in <head> so language and theme are set before first paint;
    - the studio loads it deferred and only gets the site-bar helpers (the studio bundle owns language/theme).
    Preferences share the studio keys: localStorage quboforge.lang / quboforge.theme. */
@@ -30,17 +30,23 @@
 
   // ------------------------------------------------------------------ boot (before paint)
   var trTitle = document.title;
+  var SUPPORTED_25_GLOBAL = ['en','tr','fr','de','es','ar','pt','it','nl','ru','zh','ja','ko','hi','id','pl','uk','sv','no','da','fi','el','cs','ro','he'];
   function currentLang() {
-    return root.lang === 'en' ? 'en' : 'tr';
+    var c = String(root.lang || 'en').toLowerCase().slice(0, 2);
+    return SUPPORTED_25_GLOBAL.indexOf(c) !== -1 ? c : 'en';
   }
   function applyLang(lang) {
     root.lang = lang;
+    root.dir = (lang === 'ar' || lang === 'he') ? 'rtl' : 'ltr';
     var en = root.getAttribute('data-title-en');
-    if (en) document.title = lang === 'en' ? en : trTitle;
+    if (en) document.title = lang === 'tr' ? trTitle : en;
     var buttons = document.querySelectorAll('[data-setlang]');
     for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-setlang') === lang));
+    var sels = document.querySelectorAll('.lang-select');
+    for (var s = 0; s < sels.length; s++) sels[s].value = lang;
+    if (window.QuboGlobalI18n) window.QuboGlobalI18n.applyGlobalPhrases(lang);
     var themeBtn = document.getElementById('siteTheme');
-    if (themeBtn) themeBtn.setAttribute('aria-label', lang === 'en' ? 'Switch colour theme' : 'Renk temasını değiştir');
+    if (themeBtn) themeBtn.setAttribute('aria-label', lang === 'tr' ? 'Renk temasını değiştir' : 'Switch colour theme');
   }
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
@@ -53,8 +59,23 @@
     } catch (e) {
       queryLang = null;
     }
-    var lang = queryLang === 'en' || queryLang === 'tr' ? queryLang : recall('lang');
-    root.lang = lang === 'en' ? 'en' : 'tr';
+    var SUPPORTED_25 = ['en','tr','fr','de','es','ar','pt','it','nl','ru','zh','ja','ko','hi','id','pl','uk','sv','no','da','fi','el','cs','ro','he'];
+    function detectVisitorLang() {
+      try {
+        var navs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+        for (var k = 0; k < navs.length; k++) {
+          var c = String(navs[k] || '').toLowerCase().slice(0, 2);
+          if (SUPPORTED_25.indexOf(c) !== -1) return c;
+        }
+      } catch (e) {}
+      return 'en';
+    }
+    var savedLang = recall('lang');
+    var lang = (queryLang && SUPPORTED_25.indexOf(queryLang.toLowerCase()) !== -1) ? queryLang.toLowerCase()
+      : (savedLang && SUPPORTED_25.indexOf(savedLang.toLowerCase()) !== -1) ? savedLang.toLowerCase()
+      : detectVisitorLang();
+    root.lang = lang;
+    root.dir = (lang === 'ar' || lang === 'he') ? 'rtl' : 'ltr';
     var theme = recall('theme');
     applyTheme(theme === 'light' ? 'light' : 'dark');
   }
@@ -635,4 +656,22 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.QuboGlobalI18n) {
+      window.QuboGlobalI18n.mountDropdown(function (nextLang) {
+        store('lang', nextLang);
+        if (isStudio()) {
+          root.lang = nextLang;
+          root.dir = (nextLang === 'ar' || nextLang === 'he') ? 'rtl' : 'ltr';
+          var targetBtn = document.querySelector('[data-lang="' + (nextLang === 'tr' ? 'tr' : 'en') + '"], [data-setlang="' + (nextLang === 'tr' ? 'tr' : 'en') + '"]');
+          if (targetBtn) targetBtn.click();
+          window.QuboGlobalI18n.applyGlobalPhrases(nextLang);
+        } else {
+          applyLang(nextLang);
+        }
+      });
+      window.QuboGlobalI18n.applyGlobalPhrases(root.lang || 'en');
+    }
+  });
 })();

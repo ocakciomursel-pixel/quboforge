@@ -2,13 +2,24 @@
 
 All notable changes to QuboForge are listed here. The format follows Keep a Changelog; versions follow Semantic Versioning.
 
-## [5.0.0] - 2026-12-04
+## [5.1.0] - 2026-12-06 - Industrial Edition
 
-### Added
+- Unified the full PQC lattice compiler, TR/EN lab, OpenQASM exports and NIST-scale projections with the industrial workspace; replaced the 2D toy with a link to the research-only `#pqc` panel. Added the Python lattice compiler and its tests.
+- Integrated live `POST /api/pqc-audit`: public DNS validation and pinning, fixed TCP/443, hybrid TLS probes, certificate/HNDL evidence and four migration recipes, behind existing API/CORS/security headers and a dedicated PQC rate bucket.
+- Extended hardware validation with the unchanged utility-scale/ZNE evidence under `utilityScaleAndZne`, six measured comparison rows across three QPUs and a separate 12q real-hardware ZNE display; embedded both evidence files in the offline bundle.
+- Distinguished total unfilled area from the largest clean reusable remnant on the final marble slab, with independent geometry checks and blade clearance across defect-isolation boundaries.
+- Retained all 205 existing test cases; expanded affected contract assertions for the added compiler/tab/evidence property and replaced the obsolete toy assertion with full PQC startup checks. Imported 13 PQC tests and added seven integration tests.
 
-- A signed bounded lattice-SVP QUBO/Ising compiler and exact LLL reference in JavaScript and Python, with dSB, bSB, SA, Tabu and OpenQASM 3.0 QAOA comparisons.
-- Exact bounded ground truth and small-model single-bit barriers, plus ML-KEM and ML-DSA dimension and energy-scale projections.
-- A bilingual studio tab and `POST /api/pqc-audit`, with DNS-to-IP pinning, observed TLS key shares, certificate and HNDL analysis, a readiness score and four migration recipes.
+- Added browser-only slab photo overlays and mouse/touch defect drawing with clamped cm coordinates, synchronized inputs and live guillotine replanning, including editable recovery from impossible layouts.
+- Added per-vehicle WhatsApp dispatch links with ordered stops, ETAs/windows, elapsed km/min totals and all Google Maps navigation segments; stale and invalid plans cannot be shared.
+- Added versioned factory profiles via localStorage with session fallback and validated JSON import/export, preserving marble orders and fleet settings without photos, API keys or cached roads. Custom fleet departure times now survive result rendering.
+- Added Turkish marble nesting with real blade/trim geometry, vein rotation locks, defect exclusion, multi-slab SVG, mm-based R12 DXF and printable foreman sheets.
+- Added zero-dependency real XLSX ZIP/DEFLATE/XML imports alongside CSV/TSV drag/drop and templates in marble, cutting and routing.
+- Added same-day fleet delivery windows, waiting/service time and traffic-dependent fuel economics; one to five vehicles with kg capacity. Invalid schedules or fleet overflow disable dispatch exports.
+- Changed opening fleet objective to total TL cost with a reproducible, explicitly labelled coordinate-based Istanbul/midday estimate tested to strictly reduce km, minutes and TL. Explicit subsequent solves retain existing live road refresh.
+- Separated business and research workspaces, removed the duplicate studio top header, added commercial landing links and a small educational 2D PQC lattice geometry view.
+- Integrated recorded IBM Heron r2 evidence from the canonical JSON into the offline bundle and a read-only refresh endpoint; job `dcacc306hquc73a7a3ag`, 20,480 shots. Updated Microgrant documentation with raw versus hybrid results.
+- Added independent geometry, DXF, XLSX corruption/DEFLATE, delivery-window, default ROI, HTTP and synthetic DOM startup tests.
 
 ## [0.4.0] - 2026-12-03 - real-road routing by default and a simpler fleet studio
 

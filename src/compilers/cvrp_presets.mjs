@@ -3,7 +3,7 @@
 //
 // Coordinates are approximate centroids of the named industrial zones and
 // districts (WGS84, decimal degrees), good enough for routing at city scale; a
-// stop can always be re-geocoded through POST /api/geocode. Demands are pallets.
+// stop can always be re-geocoded through POST /api/geocode. Demands are illustrative kilogram loads, not measured customer orders.
 //
 // roadTable: an embedded road distance (km) and duration (min) matrix for the
 // depot + stops, measured once with OSRM or Google and written into this file by
@@ -19,7 +19,7 @@ export const CVRP_PRESETS = {
     region: 'marmara',
     vehicles: 4,
     capacity: 60,
-    unit: 'palet',
+    unit: 'kg',
     depot: { label: 'Tuzla OSB Merkez Depo', lat: 40.8846, lng: 29.3726 },
     stops: [
       { label: 'Gebze OSB', lat: 40.818, lng: 29.462, demand: 18 },
@@ -49,7 +49,7 @@ export const CVRP_PRESETS = {
     region: 'ic-anadolu',
     vehicles: 3,
     capacity: 50,
-    unit: 'palet',
+    unit: 'kg',
     depot: { label: 'OSTİM OSB Depo', lat: 39.97, lng: 32.745 },
     stops: [
       { label: 'İvedik OSB', lat: 39.993, lng: 32.76, demand: 16 },
@@ -75,7 +75,7 @@ export const CVRP_PRESETS = {
     region: 'ege',
     vehicles: 3,
     capacity: 55,
-    unit: 'palet',
+    unit: 'kg',
     depot: { label: 'Kemalpaşa OSB Depo', lat: 38.452, lng: 27.356 },
     stops: [
       { label: 'Aliağa', lat: 38.8, lng: 26.97, demand: 18 },

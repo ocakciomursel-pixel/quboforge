@@ -1,53 +1,36 @@
-# QuboForge
+# QuboForge v5.1 Industrial Edition
 
-Quantum-inspired combinatorial optimisation engine by o2io. Version 5.0.0.
+Quantum-inspired combinatorial optimisation engine by o2io. Version 5.1.0.
 
 QuboForge solves QUBO / Ising problems with **discrete and ballistic simulated bifurcation (dSB / bSB)**, compares them against classical baselines on identical instances, and bridges the same problem to gate-model quantum computing: it emits **OpenQASM 3.0 QAOA circuits**, simulates them exactly, runs them under **depolarizing noise with gate folding and Richardson zero-noise extrapolation** (with a Mitiq bridge), and rehearses or submits them for **IBM Quantum Heron r2** processors. **Five industrial compilers** turn real planning problems into QUBOs and decode the answers back into plans that an independent validator checks.
 
 - Zero mandatory dependencies. The JavaScript core is a set of ES modules that run unchanged in Node.js (18 or newer) and in the browser; `web/quboforge.bundle.js` packs the same code into one classic script so the web lab also opens with a double click (`file://`). A pure-Python package mirrors the API; NumPy, Mitiq, Cirq, Qiskit and dimod are optional and imported lazily.
 - Deterministic. Every stochastic routine takes a seed; benchmark objective values are reproducible.
-- Honest numbers. Benchmark tables are written by a script from measured values. Nothing in this repository is typed in by hand.
+- Honest numbers. Benchmark tables are written by a script from measured values. Hardware evidence is separately sourced from its recorded IBM job JSON; the UI reads those values directly.
 - Licence: Apache-2.0.
 
-## Post-quantum lab in 5.0.0
+## v5.1 Industrial Edition
 
-The bilingual studio at `/studio/#pqc` runs Goldstein–Mayer, Ajtai q-ary kernel, homogeneous primal LWE lattices and custom square integer bases. For the Ajtai preset, `B = [[qI, C], [0, I]]` generates the kernel of `[I, -C]` modulo q. The LWE preset builds `B = [[I, 0], [A, qI]]` from a seeded public matrix A. All presets use q = 31. The SDKs accept d = 4–10, M = 1–31 and coefficients within the exact numeric budget.
+The unified 2026-12-06 release adds the full **PQC & Lattice Lab** at `/studio/#pqc`: Goldstein–Mayer, Ajtai and primal q-ary LWE bases, bounded SVP QUBO compilation, dSB/bSB/SA/Tabu/QAOA versus exact LLL, OpenQASM 3.0 export, and ML-KEM/ML-DSA model-size projections. The sixth registered compiler is `qf.latticeSvp`; the five existing industrial compilers remain available. The lattice compiler is also included in Python.
 
-```js
-import { latticeSvp } from './src/index.mjs';
-const { basis } = latticeSvp.latticePreset('lwe-primal', 4, 7);
-const { model, ising } = latticeSvp.compileLatticeSvp(basis, { M: 1 });
-const report = latticeSvp.benchmarkLatticeSvp(basis, { M: 1, seed: 7, p: 1 });
-console.log(model.n, ising.n, report.lll.norm, report.results, report.qasm);
-```
+**Live TLS audit:** run `npm start`, then use the domain form or `POST /api/pqc-audit` with `{"domain":"example.com"}`. The server pins validated public DNS addresses to TCP/443, preserves SNI, checks TLS/certificate evidence and hybrid ML-KEM negotiation, and returns the readiness score, HNDL assessment and Nginx/Caddy/Node/Cloudflare recipes. Scans share the global API/CORS/security controls and have a separate `RATE_LIMIT_PQC` bucket (12/min by default). Actual group probing depends on the Node/OpenSSL runtime. Offline files keep the lattice lab and recorded hardware data; live scans require the server.
 
-```python
-from quboforge.compilers import lattice_svp
-basis = lattice_svp.lattice_preset("lwe-primal", 4, 7)["basis"]
-compiled = lattice_svp.compile_lattice_svp(basis, m=1)
-report = lattice_svp.benchmark_lattice_svp(basis, m=1, seed=7, p=1)
-print(compiled["model"].n, report["lll"]["norm"], report["results"])
-```
+**Recorded three-QPU evidence:** `/api/hardware-validation` preserves every existing Kingston key and adds `utilityScaleAndZne`. The IBM Heron r2 tab and offline bundle include Fez/Marrakesh 40q/60q results, traceable job IDs, and the separate Fez 12q hardware ZNE `1x → 3x → 5x` experiment. The `+0.4117` gain is a linear extrapolated cut-score increase over 1x, not a percentage or a 40q/60q mitigation result. Reloading evidence does not submit QPU jobs.
 
-The columns of B span the lattice. Each coordinate has distinct positive and negative bounded binary expansions. Each opposite-sign bit pair incurs a penalty P. A quadratic term `P(sum(data_bits) - 1 - slack)^2` enforces one or more active bits. Here P is one plus the smallest squared norm of a basis column, so an in-box unit vector has better energy than every infeasible assignment. The compiler returns a QUBO and an equivalent Ising Hamiltonian. LLL uses exact integer arithmetic with δ = 3/4 and reports the shortest reduced column. The comparison includes feasibility, wall-clock times, the Euclidean norm and the Hermite factor `‖Bz‖₂ / |det B|^(1/d)`.
+**Marble KPIs:** total unfilled/waste percentage remains comparable to prior releases; the reusable-stock card separately reports the largest clean remaining rectangle on the final slab in m² and cm. Kerf, trim and defect clearance are excluded. Net slab savings still show TL and the saved purchased area.
 
-The benchmark provides the exact box optimum for up to 100,000 coefficient assignments. It measures the minimax single-bit energy barrier from that optimum to its negative when the model fits the 14-qubit statevector limit. QAOA runs with 512 simulated shots below that limit. Larger instances export a parametric OpenQASM 3.0 circuit.
+See [unified release verification](docs/UNIFIED_RELEASE_2026-12-06.md) for test results and source integrity evidence.
 
-At fixed M, the encoding uses `2d ceil(log₂(M+1))` data qubits and `ceil(log₂(data_qubits))` slack qubits. The state space grows as `2^qubits`. NIST parameter-scale rows use d = 256k for ML-KEM and d = 256ℓ or 256k for the two ML-DSA-65 vector spaces. On qI, `E(Me₁) = q²M²` and the exact barrier between the unit vectors ±e₁ is one. The separate M = 2^d column illustrates exponential energy scale under an exponentially growing coefficient bound. The table models logical resources for this encoding. Full cryptosystem security and physical qubit requirements require their own models.
+The studio now separates **İşletme / Fabrika Modu** (default) from **Ar-Ge & Kuantum Lab**, with one top bar. The commercial workspace contains Marble Slab Nesting, sheet/metal/furniture/glass cutting, traffic-aware fleet routing and factory shift planning.
 
-### Live TLS readiness API
+- **Marble** (`qf.marble.solveMarble`): four Turkish stone presets; cm geometry, 4–6 mm blade kerf, default 20 mm edge trim, global/per-piece vein rotation locks, strict rectangular defect exclusion and multi-slab guillotine nesting. SVG inspection, valid mm-based R12 DXF and printable foreman sheets. Savings compare identical orders against input-order first-fit cutting, including the same blade, trim and defects. This 2D planner does not model block-to-slab sawing or continuous bookmatching.
+- **Fleet**: frozen Istanbul opening recipe defaults to **En Düşük Toplam Maliyet (TL)** / midday and strictly improves km, driving minutes and TL against the actual classical nearest-neighbour order. The first load uses the documented coordinate-based estimate (Haversine ×1.28, 40 km/h free-flow plus midday traffic), explicitly labelled as an estimate; subsequent requested solves can fetch real road tables. One to five vehicles, kg capacity, same-day delivery windows, service/waiting time, directed traffic profiles, traffic-dependent fuel estimates, dispatch CSV, driver HTML and Google Maps links. Infeasible plans are labelled and exports disabled. New inputs are not promised positive savings.
+- **Factory imports**: real CSV, TSV and XLSX file selection or drag/drop, plus sample templates in all three cutting/routing tools. The zero-dependency ZIP/DEFLATE/XML reader supports shared/inline strings, sparse cells, Excel times and cached formula values; no CDN or formula execution.
+- **Hardware evidence**: actual `ibm_kingston` 156-qubit IBM Heron r2 job **`dcacc306hquc73a7a3ag`**, **20,480 shots** (five circuits × 4,096). At p=2: **16q +32.98% vs random / 148 raw optimum hits**, **20q weighted +33.62% / 6 raw optimum hits in 2²⁰ states**. Best hybrid-refined result: **100.0% optimum**. Eight Bell pairs: **97.72% mean / 98.88% peak fidelity**, **0.99923 Shannon entropy per bit**. These are recorded measurements, not continuous telemetry; hybrid refinement is distinct from raw QPU performance. See [hardware evidence and limitations](grant/IBM_HERON_R2_VALIDATION.md).
 
-Run `npm start` to enable the live scanner. The endpoint takes one hostname and uses real TLS with SNI on TCP port 443. Every DNS answer is checked for public routability and TCP uses the selected numeric address. No HTTP payload or redirects are used. The result includes the TLS version, negotiated key share, certificate details and validation status, HNDL risk, score breakdown, and migration recipes for Nginx, Caddy, Node.js and Cloudflare.
+Run `npm start` and open `/studio/`. `npm test` builds and tests the same browser code. Full Turkish instructions, units, financial assumptions and importer limits: [industrial user guide](docs/INDUSTRIAL_V5_1.md). New marble, spreadsheet and delivery-window features currently target the JavaScript/browser runtime; the existing Python runtime remains at its previous feature level.
 
-```bash
-curl -sS http://127.0.0.1:8820/api/pqc-audit \
-  -H 'Content-Type: application/json' \
-  --data '{"domain":"example.com"}'
-```
-
-The 0–100 endpoint rubric assigns 25 points for observed TLS 1.3, up to 50 for standard hybrid ML-KEM (50 by default, 35 only when forced), 15 for certificate trust, and 10 for trusted ML-DSA authentication with ML-DSA signatures throughout the inspected chain. HNDL follows the reported session. The `offer` field indicates when a hybrid-only probe supplied the report after the default offer failed. Use a Node.js/OpenSSL build supporting X25519MLKEM768 for hybrid measurements. Older runtimes report unavailable probe capability. The audit has a default 12 requests/minute per client (`RATE_LIMIT_PQC`), eight concurrent requests and an eight-second deadline. The result describes the tested address and client offers.
-
-## What was new in 0.4.0
+## What is new in 0.4.0
 
 Real-road fleet routing by default: when the studio is served over http(s), every fleet plan is automatically re-solved on the OSRM (or, with a Google Maps key, Google live-traffic) road matrix and drawn along the real streets, motorways and bridges; routes no longer cut straight across buildings or the Bosphorus. The studio opens on the fleet tab with a 3-step strip, a road / traffic source bar with a Google key button, four plain-language result cards, per-vehicle trip cards with one-click Google Maps navigation, a light / dark street map switch, click-to-add stops and direction arrows. Solver internals moved to an "Advanced" section. See `CHANGELOG.md`.
 
@@ -75,7 +58,11 @@ POST /api/route-matrix  { "points": [{ "lat": 40.88, "lng": 29.37 }, ...], "apiK
 GET  /api/map-tile/{z}/{x}/{y}.png
 ```
 
-Environment: `GOOGLE_MAPS_API_KEY`, `OSRM_URL`, `NOMINATIM_URL`, `NOMINATIM_EMAIL`, `MAP_TILE_URL`, `QUBOFORGE_WORKERS` (default 2), `QUBOFORGE_TASK_TIMEOUT_MS` (default 60000), `RATE_LIMIT_COMPUTE` / `RATE_LIMIT_MAPS` / `RATE_LIMIT_TILES` / `RATE_LIMIT_OTHER` (per minute and IP), `TRUST_PROXY=1` behind a reverse proxy. `npm run fetch:roads` embeds measured OSRM road tables into the Turkish recipes (network needed).
+Environment: `GOOGLE_MAPS_API_KEY`, `OSRM_URL`, `NOMINATIM_URL`, `NOMINATIM_EMAIL`, `MAP_TILE_URL`, `QUBOFORGE_WORKERS` (default 2), `QUBOFORGE_TASK_TIMEOUT_MS` (default 60000), `RATE_LIMIT_COMPUTE` / `RATE_LIMIT_MAPS` / `RATE_LIMIT_TILES` / `RATE_LIMIT_OTHER` (additional per-category limits), `TRUST_PROXY=1` behind a trusted reverse proxy that overwrites `X-Forwarded-For`. `npm run fetch:roads` embeds measured OSRM road tables into the Turkish recipes (network needed).
+
+API security: `API_RATE_LIMIT_PER_MIN` defaults to **60 requests per IP across all `/api/*` routes** in a sliding 60-second window. `0` bypasses all rate limits for load tests. A blocked request returns HTTP 429, `Retry-After` (seconds) and `{ "error": "rate_limit_exceeded", "retryAfterSec": 60 }` (the delay reflects the remaining window; category limits also include `bucket`). JSON bodies are limited to **65,536 bytes**, including chunked uploads; larger bodies return HTTP 413. All responses include content-type sniffing, framing, referrer and permissions protections.
+
+CORS permits `https://quboforge.com`, `http://localhost` and `http://127.0.0.1` on any port, and the request's same origin. Add exact origins with `ALLOWED_ORIGINS=https://factory.example,https://erp.example` (comma or whitespace separated; no wildcards). Trusted origins receive preflight support; untrusted cross-origin POSTs receive HTTP 403. Requests without an Origin header remain available to CLI/API clients. The complete Apache-2.0 studio remains free and requires no login; enterprise deployment, ERP/CNC integration, cloud and SLA services are optional contact-based offerings.
 
 ## What was new in 0.2.0
 
@@ -117,8 +104,9 @@ Environment: `GOOGLE_MAPS_API_KEY`, `OSRM_URL`, `NOMINATIM_URL`, `NOMINATIM_EMAI
 | `scripts/build-bundle.mjs` | Zero-dependency bundler that writes `web/quboforge.bundle.js` |
 | `test/`, `python/tests/` | `node --test` and `unittest` suites |
 | `benchmarks/` | Reproducible benchmark runner and its generated outputs |
-| `web/`, `server.mjs` | quantum.o2io.com.tr site, the interactive studio (`web/studio/`, TR / EN, six tabs) and a zero-dependency HTTP server |
+| `web/`, `server.mjs` | quboforge.com site, the interactive studio (`web/studio/`, TR / EN, six tabs) and a zero-dependency HTTP server |
 | `kontrol/` | Playwright check script (http + file, desktop + mobile, TR + EN), screenshots and report |
+| `grant/` | Unitary Foundation application, multi-grant and HPC playbook, video script |
 
 ## Mathematical formulation
 
@@ -217,7 +205,7 @@ IBM Quantum Heron r2:
 
 ```
 python -m quboforge.ibm_runtime --dry-run --nodes 6 --p 1 --shots 4000
-IBM_QUANTUM_TOKEN=<your key> python -m quboforge.ibm_runtime --backend ibm_fez --nodes 10
+IBM_QUANTUM_TOKEN=<your key> python -m quboforge.ibm_runtime --backend ibm_kingston --nodes 10
 ```
 
 The dry run uses assumed, typical Heron-class error rates (`HERON_ASSUMED_ERRORS`); they are not calibration data of any device, and layout / routing on the heavy-hex coupling map is only modelled in the hardware path (Qiskit transpiler). `IBM_QUANTUM_CHANNEL` and `IBM_QUANTUM_INSTANCE` can override the service channel and instance. Check the IBM Quantum Platform for the processors currently available to your account.
@@ -245,33 +233,31 @@ Scenarios: Max-Cut on seeded `G(n, 0.5)` graphs (`N = 60`, `N = 120`); QAOA (`p 
 Not measured in this checkout yet. Run `npm run bench` (or `node benchmarks/run-benchmarks.mjs`): the script fills this section, `benchmarks/BENCHMARK_REPORT.md` and `web/bench-data.js` with values measured on your machine.
 <!-- BENCH:END -->
 
-## Web platform (quantum.o2io.com.tr)
+## Web platform (quboforge.com)
 
 `node server.mjs` serves everything from `web/` with no dependencies:
 
 | Route | File | Content |
 | --- | --- | --- |
 | `/` | `web/index.html` | Home: live dSB phase-space canvas, install box, six benchmark cards (`web/bench-data.js`), ecosystem matrix, consulting |
-| `/studio/` | `web/studio/index.html` | The six-tab studio below; also opens from `file://` |
+| `/studio/` | `web/studio/index.html` | The eight-module business/research studio below; also opens from `file://` |
 | `/docs/` | `web/docs/index.html` | SDK, CLI, OpenQASM / ZNE and REST API with curl, fetch and Python samples |
 | `/research/` | `web/research/index.html` | Equations (MathML), benchmark methodology, CITATION.cff / BibTeX, roadmap |
 | `/kesim-optimizasyonu-qubo/` and three more | `web/<slug>/index.html` | Solution pages with `SoftwareApplication`, `SoftwareSourceCode`, `FAQPage` JSON-LD |
 | `/sitemap.xml`, `/robots.txt`, 404 | `web/` | Search-engine files and the not-found page |
 
-Every page is TR / EN (`?lang=en` or the TR | EN switch; the choice is shared with the studio through `localStorage`) and dark / light. Shared assets live in `web/assets/` (`site.css`, `site.js`, `studio-bar.css`, icons). The Content-Security-Policy allows scripts from the same origin only, so pages contain no inline scripts. For production run `PORT=8820 HOST=127.0.0.1 node server.mjs` behind a TLS reverse proxy for `quantum.o2io.com.tr`.
+The existing public pages and legacy studio tools are TR / EN; the new factory modules and evidence copy are Turkish-first. Public pages support (`?lang=en` or the TR | EN switch; the choice is shared with the studio through `localStorage`) and dark / light. Shared assets live in `web/assets/` (`site.css`, `site.js`, `studio-bar.css`, icons). The Content-Security-Policy allows scripts from the same origin only, so pages contain no inline scripts. For production run `PORT=8820 HOST=127.0.0.1 node server.mjs` behind a TLS reverse proxy for `quboforge.com`.
 
 ## Web lab (studio)
 
 `npm start` and open `/studio/`, or double-click `web/studio/index.html`:
 
-1. **Bifurcation Live Lab**: spin trajectories, energy descent, QAOA spectrum, OpenQASM 3.0 export.
-2. **Cutting Studio**: classical FFD against QuboForge, guillotine or free cut mode, best run of each placement family, material-saving calculator.
-3. **Fleet Routing**: nearest neighbour against assignment QUBO + dSB + 2-opt.
-4. **Industry Packs**: shift roster grids, isometric 3D container loads, a 24-hour PV / tariff / battery chart.
-5. **Noise and ZNE**: noisy expectation at folding scales 1, 3, 5, Richardson curve, linear fit and the ideal value.
-6. **Grant and Benchmarks**: the generated benchmark tables, the architecture and the grant budget.
+- **Business mode**: Marble Slab Nesting; sheet/metal/furniture/glass cutting; traffic and fleet routing; factory shifts (plus loading and energy views).
+- **Research mode**: QUBO/Max-Cut Studio; ZNE and the educational PQC lattice geometry view; recorded IBM Heron r2 hardware validation; academic benchmarks and the Unitary Foundation panel.
 
-The server exposes `POST /api/solve`, `/api/qaoa`, `/api/cutting-stock`, `/api/cvrp`, `/api/roster`, `/api/load-3d`, `/api/energy` and `/api/zne` and binds to `127.0.0.1` by default.
+See [the factory guide](docs/INDUSTRIAL_V5_1.md) for imports, units, printed outputs, time windows and financial assumptions. Mode selection hides the other workspace's tabs and panels; shared site links are in a footer disclosure, leaving a single top bar.
+
+The server exposes `POST /api/solve`, `/api/qaoa`, `/api/cutting-stock`, `/api/cvrp`, `/api/roster`, `/api/load-3d`, `/api/energy` and `/api/zne`, plus read-only `GET /api/hardware-validation`, and binds to `127.0.0.1` by default.
 
 ## Scope and limits
 

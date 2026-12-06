@@ -72,6 +72,7 @@ export function planToDxf(plan, options = {}) {
   const labels = options.labels !== false;
   const titleHeight = Math.max(12, Math.round(H * 0.03));
   const totalW = sheets.length ? sheets.length * W + (sheets.length - 1) * gap : W;
+  const layers = sheets.some(s => s.defect) ? [...DXF_LAYERS, 'DEFECT_NO_CUT'] : DXF_LAYERS;
 
   const out = [];
   pairs(out, [999, dxfText(`quboforge cutting plan${options.title ? `: ${options.title}` : ''} | units: mm | sheets: ${sheets.length}`)]);
@@ -88,8 +89,8 @@ export function planToDxf(plan, options = {}) {
   pairs(out, [0, 'TABLE', 2, 'LTYPE', 70, 1]);
   pairs(out, [0, 'LTYPE', 2, 'CONTINUOUS', 70, 0, 3, 'Solid line', 72, 65, 73, 0, 40, n(0)]);
   pairs(out, [0, 'ENDTAB']);
-  pairs(out, [0, 'TABLE', 2, 'LAYER', 70, DXF_LAYERS.length]);
-  for (const layer of DXF_LAYERS) pairs(out, [0, 'LAYER', 2, layer, 70, 0, 62, LAYER_COLOURS[layer], 6, 'CONTINUOUS']);
+  pairs(out, [0, 'TABLE', 2, 'LAYER', 70, layers.length]);
+  for (const layer of layers) pairs(out, [0, 'LAYER', 2, layer, 70, 0, 62, LAYER_COLOURS[layer] || 1, 6, 'CONTINUOUS']);
   pairs(out, [0, 'ENDTAB']);
   pairs(out, [0, 'ENDSEC']);
   // ENTITIES
@@ -98,6 +99,7 @@ export function planToDxf(plan, options = {}) {
   sheets.forEach((s, si) => {
     const ox = si * (W + gap);
     rectangle(out, 'SHEET_BORDER', ox, 0, W, H);
+    if (s.defect) rectangle(out, 'DEFECT_NO_CUT', ox + s.defect.x, H - s.defect.y - s.defect.h, s.defect.w, s.defect.h);
     if (labels) {
       const waste = Number.isFinite(Number(s.wastePct)) ? ` | fire/waste ${Number(s.wastePct).toFixed(1)}%` : '';
       text(out, 'LABELS', ox, -1.6 * titleHeight, titleHeight, `PLAKA/SHEET ${si + 1} | ${W} x ${H} mm${waste}`, false);

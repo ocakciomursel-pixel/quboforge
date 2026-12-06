@@ -21,11 +21,13 @@ export * as traffic from './compilers/traffic.mjs';
 export * as shiftRostering from './compilers/shift_rostering.mjs';
 export * as binPacking3d from './compilers/bin_packing_3d.mjs';
 export * as energyArbitrage from './compilers/energy_arbitrage.mjs';
-export * as latticeSvp from './compilers/lattice_svp.mjs';
 export * as dxf from './exporters/dxf.mjs';
 export * as dataImport from './exporters/csv.mjs';
+export * as spreadsheet from './exporters/spreadsheet.mjs';
+export * as marble from './compilers/marble.mjs';
+export * as latticeSvp from './compilers/lattice_svp.mjs';
 
-export const VERSION = '5.0.0';
+export const VERSION = '5.1.0';
 
 export const SOLVERS = ['dsb', 'bsb', 'sa', 'tabu', 'greedy', 'bruteforce', 'qaoa'];
 

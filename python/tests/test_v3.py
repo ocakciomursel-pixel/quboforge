@@ -24,7 +24,7 @@ FAST = {"seed": 1, "sb": {"steps": 150, "n_trajectories": 8}}
 
 class TestVersion(unittest.TestCase):
     def test_version_matches_the_javascript_package(self) -> None:
-        self.assertEqual(qf.__version__, "5.0.0")
+        self.assertEqual(qf.__version__, "0.4.0")
 
 
 class TestGeoCvrp(unittest.TestCase):

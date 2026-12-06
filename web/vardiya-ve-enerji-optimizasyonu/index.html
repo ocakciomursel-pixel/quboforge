@@ -1,30 +1,31 @@
 <!doctype html>
-<html lang="tr" data-theme="dark" data-title-en="Shift rostering and PV + battery energy optimisation for factories | QuboForge | o2io">
+<html lang="tr" data-theme="dark" data-title-en="Shift rostering and PV + battery energy optimisation for factories | QuboForge">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Vardiya ve Enerji Optimizasyonu: Fabrika Vardiya Çizelgeleme ve GES/Batarya Arbitrajı | QuboForge | o2io</title>
+  <title>Vardiya ve Enerji Optimizasyonu: Fabrika Vardiya Çizelgeleme ve GES/Batarya Arbitrajı | QuboForge</title>
   <meta name="description" content="Fabrika 3 vardiya çizelgeleme (dinlenme süresi, izin, adil iş yükü) ve GES + batarya + kaydırılabilir üretim partileri ile sanayi enerji arbitrajı. QUBO + simüle edilmiş çatallanma, kesin maliyet ve bağımsız doğrulama.">
-  <link rel="canonical" href="https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/">
-  <link rel="alternate" hreflang="tr" href="https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/">
-  <link rel="alternate" hreflang="en" href="https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/">
+  <link rel="canonical" href="https://quboforge.com/vardiya-ve-enerji-optimizasyonu/">
+  <link rel="alternate" hreflang="tr" href="https://quboforge.com/vardiya-ve-enerji-optimizasyonu/">
+  <link rel="alternate" hreflang="en" href="https://quboforge.com/vardiya-ve-enerji-optimizasyonu/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://quboforge.com/vardiya-ve-enerji-optimizasyonu/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="o2io quantum">
+  <meta property="og:site_name" content="QuboForge">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="Vardiya ve enerji optimizasyonu | o2io">
+  <meta property="og:title" content="Vardiya ve enerji optimizasyonu">
   <meta property="og:description" content="3 vardiya çizelgeleme ve GES/batarya enerji arbitrajı; 0 açık vardiya, 0 kural ihlali, kesin maliyet.">
-  <meta property="og:url" content="https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/">
-  <meta property="og:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta property="og:url" content="https://quboforge.com/vardiya-ve-enerji-optimizasyonu/">
+  <meta property="og:image" content="https://quboforge.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta name="twitter:image" content="https://quboforge.com/assets/og-card.png">
   <meta name="theme-color" content="#0a0e0c">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
   <script defer src="../bench-data.js"></script>
+  <script src="../assets/i18n-global.js"></script>
   <script src="../assets/site.js"></script>
   <script type="application/ld+json">
   {
@@ -33,11 +34,11 @@
       {
         "@type": "SoftwareApplication",
         "name": "QuboForge Vardiya ve Enerji",
-        "softwareVersion": "5.0.0",
+        "softwareVersion": "5.1.0",
         "applicationCategory": "BusinessApplication",
         "applicationSubCategory": "Workforce scheduling and energy management",
         "operatingSystem": "Web, Windows, macOS, Linux",
-        "url": "https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/",
+        "url": "https://quboforge.com/vardiya-ve-enerji-optimizasyonu/",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
         "featureList": ["Three-shift rostering with minimum rest hours", "Days off, shift preferences and fair workload", "PV, battery and time-of-use tariff energy arbitrage", "Shiftable production batch scheduling", "Exact-cost local search and independent validation"],
@@ -46,7 +47,7 @@
       {
         "@type": "SoftwareSourceCode",
         "name": "quboforge/compilers/shift-rostering and energy-arbitrage",
-        "version": "5.0.0",
+        "version": "5.1.0",
         "programmingLanguage": ["JavaScript", "Python"],
         "runtimePlatform": ["Node.js 18+", "Python 3.9+", "Web browser"],
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -64,8 +65,8 @@
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "quantum.o2io.com.tr", "item": "https://quantum.o2io.com.tr/" },
-          { "@type": "ListItem", "position": 2, "name": "Vardiya ve enerji optimizasyonu", "item": "https://quantum.o2io.com.tr/vardiya-ve-enerji-optimizasyonu/" }
+          { "@type": "ListItem", "position": 1, "name": "quboforge.com", "item": "https://quboforge.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Vardiya ve enerji optimizasyonu", "item": "https://quboforge.com/vardiya-ve-enerji-optimizasyonu/" }
         ]
       }
     ]
@@ -77,9 +78,9 @@
 
   <header class="site-head">
     <div class="wrap head-row">
-      <a class="logo" href="../" aria-label="o2io QuboForge v5.0.0">
+      <a class="logo" href="../" aria-label="QuboForge v5.1.0">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg>
-        <span class="logo-text"><b>o2io</b> &middot; QuboForge <small>v5.0.0</small></span>
+        <span class="logo-text"><b>QuboForge</b> <small>v5.1.0</small></span>
       </a>
       <nav class="nav" aria-label="Ana menü">
         <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
@@ -118,7 +119,7 @@
             <a href="../lojistik-rota-ve-konteyner-optimizasyonu/"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a>
             <a href="./" aria-current="page"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a>
             <a href="../openqasm-qaoa-ve-zne/">OpenQASM &middot; QAOA &middot; ZNE</a>
-            <a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a>
+            <a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp +90 501 703 70 04</a>
           </div>
         </details>
       </div>
@@ -128,7 +129,7 @@
   <main id="content">
     <section class="page-hero">
       <div class="wrap">
-        <nav class="crumbs" aria-label="breadcrumb"><a href="../">quantum.o2io.com.tr</a><span>/</span><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><span>/</span><span lang="tr">Vardiya ve Enerji</span><span lang="en">Shifts and Energy</span></nav>
+        <nav class="crumbs" aria-label="breadcrumb"><a href="../">quboforge.com</a><span>/</span><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><span>/</span><span lang="tr">Vardiya ve Enerji</span><span lang="en">Shifts and Energy</span></nav>
         <span class="kicker"><span lang="tr">İş gücü &middot; enerji</span><span lang="en">Workforce &middot; energy</span></span>
         <h1 class="h-xl"><span lang="tr">Fabrika vardiya çizelgeleme ve GES/batarya enerji arbitrajı</span><span lang="en">Factory shift rostering and PV/battery energy arbitrage</span></h1>
         <p class="lead"><span lang="tr">Aynı hafta içinde kimin hangi vardiyada çalışacağını ve enerji yoğun üretim partilerinin hangi saatte başlayacağını birlikte planlayın. Vardiya planı dinlenme ve izin kurallarını, enerji planı batarya şarj durumunu ve üretim zaman pencerelerini asla ihlal etmez.</span><span lang="en">Plan who works which shift and when energy-intensive production batches start, within the same week. The roster never breaks rest or leave rules; the energy plan never breaks battery state of charge or production time windows.</span></p>
@@ -246,7 +247,7 @@
             </ul>
           </div>
           <div class="cta-side">
-            <a class="contact-line" href="https://wa.me/905017037004" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" /></svg><span><small>WhatsApp</small><b>0501 703 70 04</b></span></a>
+            <a class="contact-line" href="https://wa.me/905017037004" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" /></svg><span><small>WhatsApp</small><b>+90 501 703 70 04</b></span></a>
             <a class="contact-line" href="../studio/#industry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg><span><small><span lang="tr">Hemen deneyin</span><span lang="en">Try it now</span></small><b><span lang="tr">Sanayi Paketleri</span><span lang="en">Industry Packs</span></b></span></a>
           </div>
         </div>
@@ -282,14 +283,14 @@
         <div>
           <h4><span lang="tr">İletişim</span><span lang="en">Contact</span></h4>
           <ul>
-            <li><a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a></li>
-            <li><a href="https://asistan.o2io.com.tr/" rel="noopener">asistan.o2io.com.tr</a></li>
-            <li><a href="https://o2io.com.tr/" rel="noopener">o2io.com.tr</a></li>
+            <li><a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp +90 501 703 70 04</a></li>
+            <li><a href="mailto:iletisim@o2io.com.tr">iletisim@o2io.com.tr</a></li>
+            <li><a href="https://github.com/ocakciomursel-pixel/quboforge" rel="noopener" target="_blank">GitHub (Apache-2.0)</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>&copy; <span data-year>2026</span> o2io &middot; QuboForge v5.0.0 &middot; Apache-2.0</span>
+        <span>&copy; <span data-year>2026</span> QuboForge v5.1.0 &middot; Apache-2.0 &middot; <a href="https://o2io.com" rel="noopener" target="_blank" style="color:inherit;opacity:.75;text-decoration:underline;">o2io.com</a></span>
         <span><span lang="tr">dSB ve bSB klasik, kuantum-ilhamlı sezgisellerdir; kuantum üstünlüğü iddiası yoktur.</span><span lang="en">dSB and bSB are classical, quantum-inspired heuristics; no quantum-advantage claim is made.</span></span>
       </div>
     </div>

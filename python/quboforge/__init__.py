@@ -73,7 +73,7 @@ from .sb import (
     stable_c0,
 )
 
-__version__ = "5.0.0"
+__version__ = "0.4.0"
 
 SOLVERS = ("dsb", "bsb", "sa", "tabu", "greedy", "bruteforce", "qaoa")
 

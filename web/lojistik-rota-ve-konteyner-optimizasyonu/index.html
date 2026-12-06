@@ -1,29 +1,30 @@
 <!doctype html>
-<html lang="tr" data-theme="dark" data-title-en="Fleet routing (CVRP) and 3D container loading optimisation | QuboForge | o2io">
+<html lang="tr" data-theme="dark" data-title-en="Fleet routing (CVRP) and 3D container loading optimisation | QuboForge">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Lojistik Rota ve Konteyner Optimizasyonu: CVRP Filo Rotalama ve 3B Yükleme | QuboForge | o2io</title>
+  <title>Lojistik Rota ve Konteyner Optimizasyonu: CVRP Filo Rotalama ve 3B Yükleme | QuboForge</title>
   <meta name="description" content="Kapasite kısıtlı araç rotalama (CVRP) ve 3B tır/konteyner yükleme optimizasyonu. Atama QUBO'su + simüle edilmiş çatallanma + 2-opt ile daha kısa rotalar; kesişimsiz, destekli ve ağırlık sınırlı yükleme planları.">
-  <link rel="canonical" href="https://quantum.o2io.com.tr/lojistik-rota-ve-konteyner-optimizasyonu/">
-  <link rel="alternate" hreflang="tr" href="https://quantum.o2io.com.tr/lojistik-rota-ve-konteyner-optimizasyonu/">
-  <link rel="alternate" hreflang="en" href="https://quantum.o2io.com.tr/lojistik-rota-ve-konteyner-optimizasyonu/?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://quantum.o2io.com.tr/lojistik-rota-ve-konteyner-optimizasyonu/">
+  <link rel="canonical" href="https://quboforge.com/lojistik-rota-ve-konteyner-optimizasyonu/">
+  <link rel="alternate" hreflang="tr" href="https://quboforge.com/lojistik-rota-ve-konteyner-optimizasyonu/">
+  <link rel="alternate" hreflang="en" href="https://quboforge.com/lojistik-rota-ve-konteyner-optimizasyonu/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://quboforge.com/lojistik-rota-ve-konteyner-optimizasyonu/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="o2io quantum">
+  <meta property="og:site_name" content="QuboForge">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="Lojistik rota ve konteyner optimizasyonu | o2io">
+  <meta property="og:title" content="Lojistik rota ve konteyner optimizasyonu">
   <meta property="og:description" content="CVRP filo rotalama ve 3B tır/konteyner yükleme; doğrulanmış, kesişimsiz planlar.">
-  <meta property="og:url" content="https://quantum.o2io.com.tr/lojistik-rota-ve-konteyner-optimizasyonu/">
-  <meta property="og:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta property="og:url" content="https://quboforge.com/lojistik-rota-ve-konteyner-optimizasyonu/">
+  <meta property="og:image" content="https://quboforge.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://quantum.o2io.com.tr/assets/og-card.png">
+  <meta name="twitter:image" content="https://quboforge.com/assets/og-card.png">
   <meta name="theme-color" content="#0a0e0c">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/i18n-global.js"></script>
   <script src="../assets/site.js"></script>
   <script type="application/ld+json">
   {
@@ -32,11 +33,11 @@
       {
         "@type": "SoftwareApplication",
         "name": "QuboForge Rota ve Yükleme",
-        "softwareVersion": "5.0.0",
+        "softwareVersion": "5.1.0",
         "applicationCategory": "BusinessApplication",
         "applicationSubCategory": "Vehicle routing and container loading",
         "operatingSystem": "Web, Windows, macOS, Linux",
-        "url": "https://quantum.o2io.com.tr/lojistik-rota-ve-konteyner-optimizasyonu/",
+        "url": "https://quboforge.com/lojistik-rota-ve-konteyner-optimizasyonu/",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
         "featureList": ["Capacitated vehicle routing (CVRP) with an assignment QUBO", "2-opt route improvement", "3D extreme-point container loading", "Orientation rules, base support and weight limits", "Zero-intersection validator"],
@@ -45,7 +46,7 @@
       {
         "@type": "SoftwareSourceCode",
         "name": "quboforge/compilers/cvrp and bin-packing-3d",
-        "version": "5.0.0",
+        "version": "5.1.0",
         "programmingLanguage": ["JavaScript", "Python"],
         "runtimePlatform": ["Node.js 18+", "Python 3.9+", "Web browser"],
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -57,14 +58,14 @@
           { "@type": "Question", "name": "CVRP nedir?", "acceptedAnswer": { "@type": "Answer", "text": "Kapasite kısıtlı araç rotalama problemi (CVRP), bir depodan çıkan sınırlı kapasiteli araçlarla tüm teslimat noktalarına toplam mesafeyi en aza indirerek uğramayı amaçlar. Her müşteri tek bir araca atanır ve hiçbir araç kapasitesini aşmaz." } },
           { "@type": "Question", "name": "QuboForge rotayı nasıl hesaplar?", "acceptedAnswer": { "@type": "Answer", "text": "Müşteri-araç ataması bir QUBO olarak yazılır: her müşteri tam bir araca, araç yükleri kapasiteye yakın ve aynı araçtaki müşteriler birbirine yakın olacak şekilde. Çözüm kapasite onarımı ve 2-opt ile rotaya dönüştürülür ve en yakın komşu planıyla karşılaştırılır." } },
           { "@type": "Question", "name": "3B yüklemede hangi kısıtlar kontrol edilir?", "acceptedAnswer": { "@type": "Answer", "text": "Koli sayıları, konteyner sınırları, yön kuralları (none, upright, all), sıfır kesişim hacmi, taban desteği oranı ve ağırlık sınırı bağımsız bir doğrulayıcıyla kontrol edilir. Akslara düşen yük ve boşaltma sırası bu sürümde modellenmez." } },
-          { "@type": "Question", "name": "Gerçek adres ve yol mesafeleriyle çalışır mı?", "acceptedAnswer": { "@type": "Answer", "text": "Tanıtım sürümü düzlemsel koordinat kullanır. Kurumsal entegrasyonda harita servisinizden alınan yol mesafesi matrisi kullanılır; bunun için WhatsApp 0501 703 70 04 üzerinden iletişime geçebilirsiniz." } }
+          { "@type": "Question", "name": "Gerçek adres ve yol mesafeleriyle çalışır mı?", "acceptedAnswer": { "@type": "Answer", "text": "Tanıtım sürümü düzlemsel koordinat kullanır. Kurumsal entegrasyonda harita servisinizden alınan yol mesafesi matrisi kullanılır; bunun için WhatsApp +90 501 703 70 04 üzerinden iletişime geçebilirsiniz." } }
         ]
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "quantum.o2io.com.tr", "item": "https://quantum.o2io.com.tr/" },
-          { "@type": "ListItem", "position": 2, "name": "Lojistik rota ve konteyner optimizasyonu", "item": "https://quantum.o2io.com.tr/lojistik-rota-ve-konteyner-optimizasyonu/" }
+          { "@type": "ListItem", "position": 1, "name": "quboforge.com", "item": "https://quboforge.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Lojistik rota ve konteyner optimizasyonu", "item": "https://quboforge.com/lojistik-rota-ve-konteyner-optimizasyonu/" }
         ]
       }
     ]
@@ -76,9 +77,9 @@
 
   <header class="site-head">
     <div class="wrap head-row">
-      <a class="logo" href="../" aria-label="o2io QuboForge v5.0.0">
+      <a class="logo" href="../" aria-label="QuboForge v5.1.0">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg>
-        <span class="logo-text"><b>o2io</b> &middot; QuboForge <small>v5.0.0</small></span>
+        <span class="logo-text"><b>QuboForge</b> <small>v5.1.0</small></span>
       </a>
       <nav class="nav" aria-label="Ana menü">
         <a href="../"><span lang="tr">Ana Sayfa</span><span lang="en">Home</span></a>
@@ -117,7 +118,7 @@
             <a href="./" aria-current="page"><span lang="tr">Rota ve konteyner</span><span lang="en">Routing and loading</span></a>
             <a href="../vardiya-ve-enerji-optimizasyonu/"><span lang="tr">Vardiya ve enerji</span><span lang="en">Shifts and energy</span></a>
             <a href="../openqasm-qaoa-ve-zne/">OpenQASM &middot; QAOA &middot; ZNE</a>
-            <a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a>
+            <a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp +90 501 703 70 04</a>
           </div>
         </details>
       </div>
@@ -127,7 +128,7 @@
   <main id="content">
     <section class="page-hero">
       <div class="wrap">
-        <nav class="crumbs" aria-label="breadcrumb"><a href="../">quantum.o2io.com.tr</a><span>/</span><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><span>/</span><span lang="tr">Lojistik</span><span lang="en">Logistics</span></nav>
+        <nav class="crumbs" aria-label="breadcrumb"><a href="../">quboforge.com</a><span>/</span><span lang="tr">Sanayi Çözümleri</span><span lang="en">Industry Solutions</span><span>/</span><span lang="tr">Lojistik</span><span lang="en">Logistics</span></nav>
         <span class="kicker">CVRP &middot; <span lang="tr">3B yükleme</span><span lang="en">3D loading</span></span>
         <h1 class="h-xl"><span lang="tr">Filo rotası ve tır/konteyner yükleme optimizasyonu</span><span lang="en">Fleet routing and truck/container loading optimisation</span></h1>
         <p class="lead"><span lang="tr">Dağıtım araçlarınızın hangi müşteriye hangi sırayla gideceğini ve kolilerin konteynere nasıl yerleşeceğini aynı motor planlar. Her rota kapasiteyi, her yükleme kesişimsizliği, taban desteğini ve ağırlık sınırını doğrulayan bağımsız bir kontrolden geçer.</span><span lang="en">The same engine plans which customer each vehicle serves and in what order, and how the boxes fit into the container. Every route passes an independent check of capacity, every load a check of zero intersection, base support and weight limit.</span></p>
@@ -225,7 +226,7 @@
           </details>
           <details>
             <summary><span><span lang="tr">Gerçek adres ve yol mesafeleriyle çalışır mı?</span><span lang="en">Does it work with real addresses and road distances?</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
-            <div><span lang="tr">Tanıtım sürümü düzlemsel koordinat kullanır. Kurumsal entegrasyonda harita servisinizden alınan yol mesafesi matrisi kullanılır; bunun için WhatsApp 0501 703 70 04 üzerinden iletişime geçebilirsiniz.</span><span lang="en">The demo uses planar coordinates. In an enterprise integration the road-distance matrix from your map service is used; contact us on WhatsApp 0501 703 70 04 for that.</span> <a href="../docs/#api-cvrp"><span lang="tr">API örneği</span><span lang="en">API example</span></a></div>
+            <div><span lang="tr">Tanıtım sürümü düzlemsel koordinat kullanır. Kurumsal entegrasyonda harita servisinizden alınan yol mesafesi matrisi kullanılır; bunun için WhatsApp +90 501 703 70 04 üzerinden iletişime geçebilirsiniz.</span><span lang="en">The demo uses planar coordinates. In an enterprise integration the road-distance matrix from your map service is used; contact us on WhatsApp +90 501 703 70 04 for that.</span> <a href="../docs/#api-cvrp"><span lang="tr">API örneği</span><span lang="en">API example</span></a></div>
           </details>
         </div>
       </div>
@@ -243,7 +244,7 @@
             </ul>
           </div>
           <div class="cta-side">
-            <a class="contact-line" href="https://wa.me/905017037004" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" /></svg><span><small>WhatsApp</small><b>0501 703 70 04</b></span></a>
+            <a class="contact-line" href="https://wa.me/905017037004" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" /></svg><span><small>WhatsApp</small><b>+90 501 703 70 04</b></span></a>
             <a class="contact-line" href="../studio/#cvrp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg><span><small><span lang="tr">Hemen deneyin</span><span lang="en">Try it now</span></small><b><span lang="tr">Filo ve Kurye Rotalama</span><span lang="en">Fleet and Courier Routing</span></b></span></a>
           </div>
         </div>
@@ -279,14 +280,14 @@
         <div>
           <h4><span lang="tr">İletişim</span><span lang="en">Contact</span></h4>
           <ul>
-            <li><a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp 0501 703 70 04</a></li>
-            <li><a href="https://asistan.o2io.com.tr/" rel="noopener">asistan.o2io.com.tr</a></li>
-            <li><a href="https://o2io.com.tr/" rel="noopener">o2io.com.tr</a></li>
+            <li><a href="https://wa.me/905017037004" rel="noopener" target="_blank">WhatsApp +90 501 703 70 04</a></li>
+            <li><a href="mailto:iletisim@o2io.com.tr">iletisim@o2io.com.tr</a></li>
+            <li><a href="https://github.com/ocakciomursel-pixel/quboforge" rel="noopener" target="_blank">GitHub (Apache-2.0)</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>&copy; <span data-year>2026</span> o2io &middot; QuboForge v5.0.0 &middot; Apache-2.0</span>
+        <span>&copy; <span data-year>2026</span> QuboForge v5.1.0 &middot; Apache-2.0 &middot; <a href="https://o2io.com" rel="noopener" target="_blank" style="color:inherit;opacity:.75;text-decoration:underline;">o2io.com</a></span>
         <span><span lang="tr">dSB ve bSB klasik, kuantum-ilhamlı sezgisellerdir; kuantum üstünlüğü iddiası yoktur.</span><span lang="en">dSB and bSB are classical, quantum-inspired heuristics; no quantum-advantage claim is made.</span></span>
       </div>
     </div>

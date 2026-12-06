@@ -29,13 +29,14 @@
 //          POST /api/roster            { demand, employees, shifts?, minRestHours?, options? }
 //          POST /api/load-3d           { container, boxes, minSupport?, options? }
 //          POST /api/energy            { pv, baseLoad, tariff?, exportPrice, battery, jobs, options? }
+//          POST /api/pqc-audit         { domain } (public DNS, pinned TCP/443 only)
 //          POST /api/zne               { graph: { n, edges } | qubo, p?, p1?, p2?, readout?, scales? }
-//          POST /api/pqc-audit         { domain } (public DNS, TCP/443 only)
 //
 // The eight compute routes run in a node:worker_threads pool (server/pool.mjs,
 // QUBOFORGE_WORKERS, default 2; 0 = inline) with a per-request timeout
 // (QUBOFORGE_TASK_TIMEOUT_MS, default 60000). Every API route is rate limited per
-// client IP with a fixed one-minute window (429 + Retry-After):
+// client IP with a sliding one-minute window (429 + Retry-After):
+//   API_RATE_LIMIT_PER_MIN (default 60 across all /api/*; 0 disables all limits)
 //   compute  RATE_LIMIT_COMPUTE (default 60)   maps  RATE_LIMIT_MAPS (default 30)
 //   tiles    RATE_LIMIT_TILES (default 1500)   other RATE_LIMIT_OTHER (default 300)
 // Behind a reverse proxy set TRUST_PROXY=1 to rate limit by X-Forwarded-For.
@@ -53,7 +54,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const WEB_DIR = path.join(ROOT, 'web');
 const SRC_DIR = path.join(ROOT, 'src');
 const RESULTS_FILE = path.join(ROOT, 'benchmarks', 'results.json');
-const MAX_BODY = 1024 * 1024;
+const MAX_BODY = 64 * 1024;
 const NOT_FOUND_PAGE = path.join(WEB_DIR, '404.html');
 
 /** Canonical site origin and every public page (used by sitemap tests and the web check). */
@@ -98,7 +99,9 @@ const MIME = {
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(self)',
   'Content-Security-Policy':
     "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
 };
@@ -111,18 +114,37 @@ function send(res, status, body, type = 'application/json; charset=utf-8', extra
 const sendJson = (res, status, data, extra = {}) => send(res, status, JSON.stringify(data), 'application/json; charset=utf-8', extra);
 
 async function readBody(req) {
-  const chunks = [];
-  let size = 0;
-  for await (const chunk of req) {
-    size += chunk.length;
-    if (size > MAX_BODY) {
-      const err = new Error('request body too large');
-      err.status = 413;
-      throw err;
-    }
-    chunks.push(chunk);
-  }
-  const text = Buffer.concat(chunks).toString('utf8');
+  // Drain oversized input without retaining it or destroying the socket before
+  // the 413 response can be delivered (also covers chunked transfer encoding).
+  const text = await new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    const cleanup = () => {
+      req.off('data', onData);
+      req.off('end', onEnd);
+      req.off('error', onError);
+      req.off('aborted', onAborted);
+    };
+    const onError = (err) => { cleanup(); reject(err); };
+    const onAborted = () => onError(Object.assign(new Error('request aborted'), { status: 400 }));
+    const tooLarge = () => {
+      cleanup();
+      chunks.length = 0;
+      req.resume();
+      reject(Object.assign(new Error('Payload Too Large'), { status: 413 }));
+    };
+    const onData = (chunk) => {
+      size += chunk.length;
+      if (size > MAX_BODY) return tooLarge();
+      chunks.push(chunk);
+    };
+    const onEnd = () => { cleanup(); resolve(Buffer.concat(chunks).toString('utf8')); };
+    if (Number(req.headers['content-length']) > MAX_BODY) return tooLarge();
+    req.on('data', onData);
+    req.once('end', onEnd);
+    req.once('error', onError);
+    req.once('aborted', onAborted);
+  });
   if (!text.trim()) return {};
   let body;
   try {
@@ -142,11 +164,12 @@ async function readBody(req) {
 
 // ------------------------------------------------------------------ rate limit
 
-/** Fixed-window request counter per (client, bucket). */
+/** Sliding window of accepted request timestamps per (client, bucket). */
 export class RateLimiter {
-  constructor(limits = {}, windowMs = 60000) {
+  constructor(limits = {}, windowMs = 60000, now = Date.now) {
     this.limits = limits;
     this.windowMs = windowMs;
+    this.now = now;
     this.hits = new Map();
     this.timer = setInterval(() => this.prune(), Math.max(1000, windowMs));
     this.timer.unref();
@@ -155,21 +178,18 @@ export class RateLimiter {
   check(client, bucket) {
     const limit = this.limits[bucket];
     if (!(limit > 0)) return { ok: true, limit: 0, remaining: Infinity, retryAfter: 0 };
-    const now = Date.now();
+    const now = this.now();
     const key = `${bucket}|${client}`;
-    let entry = this.hits.get(key);
-    if (!entry || now >= entry.reset) {
-      entry = { count: 0, reset: now + this.windowMs };
-      this.hits.set(key, entry);
-    }
-    entry.count++;
-    const remaining = Math.max(0, limit - entry.count);
-    return { ok: entry.count <= limit, limit, remaining, retryAfter: Math.max(1, Math.ceil((entry.reset - now) / 1000)) };
+    const hits = (this.hits.get(key) || []).filter((time) => time > now - this.windowMs);
+    const ok = hits.length < limit;
+    if (ok) hits.push(now);
+    this.hits.set(key, hits);
+    return { ok, limit, remaining: Math.max(0, limit - hits.length), retryAfter: Math.max(1, Math.ceil((hits[0] + this.windowMs - now) / 1000)) };
   }
 
   prune() {
-    const now = Date.now();
-    for (const [key, entry] of this.hits) if (now >= entry.reset) this.hits.delete(key);
+    const cutoff = this.now() - this.windowMs;
+    for (const [key, hits] of this.hits) if (hits[hits.length - 1] <= cutoff) this.hits.delete(key);
   }
 
   close() {
@@ -177,10 +197,24 @@ export class RateLimiter {
   }
 }
 
-const envInt = (name, fallback) => {
-  const v = Number(process.env[name]);
+const envInt = (name, fallback, env = process.env) => {
+  if (env[name] == null || String(env[name]).trim() === '') return fallback;
+  const v = Number(env[name]);
   return Number.isFinite(v) && v >= 0 ? Math.floor(v) : fallback;
 };
+
+function isAllowedOrigin(origin, req, allowedOrigins) {
+  try {
+    const parsed = new URL(origin);
+    // Browser Origin values have no path, credentials, query or fragment.
+    if (origin !== parsed.origin) return false;
+    const sameOrigin = `${req.socket.encrypted ? 'https' : 'http'}://${req.headers.host}`;
+    return origin === sameOrigin || origin === SITE_ORIGIN || allowedOrigins.has(origin) ||
+      (parsed.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(parsed.hostname));
+  } catch {
+    return false;
+  }
+}
 
 function clientOf(req, trustProxy) {
   if (trustProxy) {
@@ -191,10 +225,10 @@ function clientOf(req, trustProxy) {
 }
 
 function bucketOf(method, pathname) {
+  if (pathname === '/api/pqc-audit') return 'pqc';
   if (COMPUTE_ROUTES[`${method} ${pathname}`]) return 'compute';
   if (pathname.startsWith('/api/map-tile/')) return 'tiles';
   if (pathname === '/api/geocode' || pathname === '/api/route-matrix') return 'maps';
-  if (pathname === '/api/pqc-audit') return 'pqc';
   return 'other';
 }
 
@@ -264,11 +298,39 @@ function makeHandler(ctx) {
     if (pathname.includes('\0')) return sendJson(res, 400, { error: 'bad request' });
 
     if (pathname.startsWith('/api/')) {
+      res.setHeader('Vary', 'Origin');
+      const origin = req.headers.origin;
+      const allowed = origin && isAllowedOrigin(origin, req, ctx.allowedOrigins);
+      if (allowed) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Access-Control-Expose-Headers', 'Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining');
+      }
+      if (origin && !allowed && (req.method === 'POST' || req.method === 'OPTIONS')) {
+        return sendJson(res, 403, { error: 'origin_not_allowed' });
+      }
       const bucket = bucketOf(req.method, pathname);
-      const gate = ctx.limiter.check(clientOf(req, ctx.trustProxy), bucket);
+      const client = clientOf(req, ctx.trustProxy);
+      const apiGate = ctx.apiLimiter.check(client, 'api');
+      let gate = apiGate;
+      if (apiGate.ok && ctx.apiRateLimit !== 0) {
+        const categoryGate = ctx.limiter.check(client, bucket);
+        gate = categoryGate.ok ? {
+          ...apiGate,
+          limit: Math.min(apiGate.limit, categoryGate.limit || Infinity),
+          remaining: Math.min(apiGate.remaining, categoryGate.remaining),
+        } : categoryGate;
+      }
       const rateHeaders = gate.limit ? { 'X-RateLimit-Limit': String(gate.limit), 'X-RateLimit-Remaining': String(gate.remaining) } : {};
       if (!gate.ok) {
-        return sendJson(res, 429, { error: 'too many requests', bucket, retryAfter: gate.retryAfter }, { ...rateHeaders, 'Retry-After': String(gate.retryAfter) });
+        return sendJson(res, 429, { error: 'rate_limit_exceeded', retryAfterSec: gate.retryAfter, ...(!apiGate.ok ? {} : { bucket }) }, { ...rateHeaders, 'Retry-After': String(gate.retryAfter) });
+      }
+      if (req.method === 'OPTIONS') {
+        return send(res, 204, '', 'application/json; charset=utf-8', {
+          ...rateHeaders,
+          'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type',
+          'Access-Control-Max-Age': '600',
+        });
       }
       if (req.method === 'GET' && pathname === '/api/health') {
         return sendJson(
@@ -286,6 +348,15 @@ function makeHandler(ctx) {
           return sendJson(res, 200, { available: false, hint: 'run: node benchmarks/run-benchmarks.mjs' }, rateHeaders);
         }
       }
+      if (req.method === 'GET' && pathname === '/api/hardware-validation') {
+        try {
+          const text = await readFile(path.join(ROOT, 'benchmarks/ibm-heron-r2-2026-12-06/quboforge_ibm_heron_r2_results.json'), 'utf8');
+          const utilityText = await readFile(path.join(ROOT, 'benchmarks/ibm-heron-r2-2026-12-06/quboforge_utility_scale_zne_results.json'), 'utf8');
+          return sendJson(res, 200, { ...JSON.parse(text), utilityScaleAndZne: JSON.parse(utilityText) }, rateHeaders);
+        } catch {
+          return sendJson(res, 503, { error: 'Hardware evidence file unavailable' }, rateHeaders);
+        }
+      }
       if (req.method === 'GET' && pathname === '/api/map-config') return sendJson(res, 200, ctx.maps.config(), rateHeaders);
       const tile = TILE_RE.exec(pathname);
       if (tile && (req.method === 'GET' || req.method === 'HEAD')) {
@@ -300,9 +371,9 @@ function makeHandler(ctx) {
       if (pathname.startsWith('/api/map-tile/')) return sendJson(res, 400, { error: 'expected /api/map-tile/{z}/{x}/{y}.png' }, rateHeaders);
       const key = `${req.method} ${pathname}`;
       const handlers = {
+        'POST /api/pqc-audit': ctx.audit,
         'POST /api/geocode': (body) => ctx.maps.geocode(body),
         'POST /api/route-matrix': (body) => ctx.maps.routeMatrix(body),
-        'POST /api/pqc-audit': ctx.audit,
       };
       const task = COMPUTE_ROUTES[key];
       if (!task && !handlers[key]) return sendJson(res, 404, { error: 'unknown API route' }, rateHeaders);
@@ -328,10 +399,15 @@ function makeHandler(ctx) {
  *   options.workers     solver threads (default QUBOFORGE_WORKERS or 2; 0 = inline)
  *   options.timeoutMs   per compute request (default QUBOFORGE_TASK_TIMEOUT_MS or 60000)
  *   options.rateLimit   { compute, maps, tiles, pqc, other } requests per minute and client
- *   options.fetch, options.env, options.nominatimGapMs   map-service injection (tests)
+ *   options.env         API_RATE_LIMIT_PER_MIN (default 60; 0 bypasses all limits),
+ *                       ALLOWED_ORIGINS (comma/whitespace-separated exact origins), map settings
  *   options.pqc          TLS auditor dependency overrides (local tests)
+ *   options.fetch, options.env, options.nominatimGapMs   map-service injection (tests)
  */
 export function createServer(options = {}) {
+  const env = options.env ?? process.env;
+  const apiRateLimit = envInt('API_RATE_LIMIT_PER_MIN', 60, env);
+  const apiLimiter = new RateLimiter({ api: apiRateLimit });
   const pool = new SolverPool({
     size: options.workers ?? envInt('QUBOFORGE_WORKERS', 2),
     timeoutMs: options.timeoutMs ?? envInt('QUBOFORGE_TASK_TIMEOUT_MS', 60000),
@@ -341,13 +417,14 @@ export function createServer(options = {}) {
     compute: envInt('RATE_LIMIT_COMPUTE', 60),
     maps: envInt('RATE_LIMIT_MAPS', 30),
     tiles: envInt('RATE_LIMIT_TILES', 1500),
-    pqc: envInt('RATE_LIMIT_PQC', 12),
+    pqc: envInt('RATE_LIMIT_PQC', 12, env),
     other: envInt('RATE_LIMIT_OTHER', 300),
     ...(options.rateLimit || {}),
   });
   const maps = createMapServices({ fetch: options.fetch, env: options.env, nominatimGapMs: options.nominatimGapMs, timeoutMs: options.mapTimeoutMs });
+  const allowedOrigins = new Set(String(env.ALLOWED_ORIGINS || '').split(/[,\s]+/).filter(Boolean));
   const audit = createPqcAuditor(options.pqc);
-  const ctx = { pool, limiter, maps, audit, trustProxy: options.trustProxy ?? process.env.TRUST_PROXY === '1' };
+  const ctx = { pool, limiter, apiLimiter, apiRateLimit, allowedOrigins, maps, audit, trustProxy: options.trustProxy ?? process.env.TRUST_PROXY === '1' };
   const handle = makeHandler(ctx);
   const server = http.createServer((req, res) => {
     handle(req, res).catch((err) => {
@@ -357,6 +434,7 @@ export function createServer(options = {}) {
     });
   });
   server.on('close', () => {
+    apiLimiter.close();
     limiter.close();
     pool.close();
   });
