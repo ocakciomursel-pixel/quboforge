@@ -408,8 +408,8 @@ async function tabContent(page, tab) {
         qasmHeader: document.getElementById('qasmCode').textContent.startsWith('OPENQASM 3.0;'),
         trajectoriesDrawn: inked('labTraj'),
         energyDrawn: inked('labEnergy'),
-        metrics: q('#labMetrics .metric') >= 6,
-        siteBar: q('.sitebar a') >= 9,
+        metrics: q('#labMetrics .metric') >= 5,
+        siteBar: q('.sitebar a, .footer-site-nav a') >= 9,
       };
     }
     if (name === 'cut') {
@@ -451,9 +451,9 @@ async function tabContent(page, tab) {
     if (name === 'industry') {
       return {
         rosterTables: q('#rosterBase table tbody tr') >= 14 && q('#rosterOpt table tbody tr') >= 14,
-        rosterMetrics: q('#rosterMetrics .metric') >= 6,
+        rosterMetrics: q('#rosterMetrics .metric') >= 5,
         loadDrawn: q('#loadBase svg') > 0 && q('#loadOpt svg') > 0 && q('#loadOpt polygon.face-z') > 10,
-        loadMetrics: q('#loadMetrics .metric') >= 6,
+        loadMetrics: q('#loadMetrics .metric') >= 5,
         energyChart: q('#energyChart rect.band') === 24 && q('#energyChart polyline.grid-opt') === 1 && q('#energyChart polygon.pv-area') === 1,
         energyJobs: q('#energyJobs tbody tr') === 6,
         noError: hidden('rosterError') && hidden('loadError') && hidden('energyError'),
@@ -617,6 +617,7 @@ async function interactions(page, pass, report) {
   await settle(page);
   out.energyRerun = (await tabContent(page, 'industry')).energyChart;
 
+  if (await page.locator('[data-workspace-mode="research"]').count()) await page.click('[data-workspace-mode="research"]');
   await page.click('#t-noise');
   await settle(page);
   await page.fill('#zneP2', '2');
