@@ -236,7 +236,7 @@ async function siteContent(page, route, lang) {
         otherLanguageHidden: leaked === 0,
         titleTranslated: l === 'en' ? document.title === document.documentElement.dataset.titleEn : !/^Page not found/.test(document.title),
         jsonLd,
-        canonical: (document.querySelector('link[rel="canonical"]') || {}).href === `https://quantum.o2io.com.tr${r}`,
+        canonical: (document.querySelector('link[rel="canonical"]') || {}).href === `https://quboforge.com${r}`,
         whatsapp: Boolean(document.querySelector('a[href="https://wa.me/905017037004"]')),
         h1: document.querySelectorAll('h1').length === 1,
       };
@@ -255,7 +255,7 @@ async function siteContent(page, route, lang) {
         const firstRow = document.querySelector('#ekosistem tbody tr');
         out.ecosystemCards = !narrow || (firstRow && getComputedStyle(firstRow).display === 'block');
         out.ecosystemNoClip = [...document.querySelectorAll('#ekosistem code, #ekosistem b')].every((el) => el.getBoundingClientRect().right <= window.innerWidth + 0.5);
-        out.ogCard = (document.querySelector('meta[property="og:image"]') || {}).content === 'https://quantum.o2io.com.tr/assets/og-card.png';
+        out.ogCard = (document.querySelector('meta[property="og:image"]') || {}).content === 'https://quboforge.com/assets/og-card.png';
       }
       if (r === '/docs/') out.endpoints = document.querySelectorAll('.endpoint').length === 10;
       if (r === '/research/') out.equations = document.querySelectorAll('.eq math').length >= 8;
@@ -493,6 +493,7 @@ async function settle(page) {
 async function interactions(page, pass, report) {
   const tag = pass.name;
   const out = {};
+  if (await page.locator('[data-workspace-mode="research"]').count()) await page.click('[data-workspace-mode="research"]');
   await page.click('#t-lab');
   await page.click('[data-mode="bsb"]');
   await page.click('#labRun');
@@ -509,6 +510,7 @@ async function interactions(page, pass, report) {
   out.qasmDownload = /^quboforge-qaoa-n\d+-seed\d+\.qasm$/.test(download.suggestedFilename());
   if (pass.protocol === 'http') await download.saveAs(path.join(HERE, 'sample-qaoa-circuit.qasm'));
 
+  if (await page.locator('[data-workspace-mode="business"]').count()) await page.click('[data-workspace-mode="business"]');
   await page.click('#t-cut');
   await page.click('[data-preset="furniture_mdf"]');
   await settle(page);
@@ -661,6 +663,8 @@ async function runStudio(browser, url, report) {
       const expectedTab = ONLY_PQC ? 't-pqc' : 't-cvrp';
       if (result.defaultTab !== expectedTab) report.failures.push(`${pass.name}: opens on ${result.defaultTab} instead of ${expectedTab}`);
       for (const tab of ONLY_PQC ? ['pqc'] : TABS) {
+        const mode = ['lab', 'noise', 'hardware', 'pqc', 'grant'].includes(tab) ? 'research' : 'business';
+        if (await page.locator(`[data-workspace-mode="${mode}"]`).count()) await page.click(`[data-workspace-mode="${mode}"]`);
         await page.click(`#t-${tab}`);
         await page.waitForSelector(`#p-${tab}:not([hidden])`);
         await settle(page);
