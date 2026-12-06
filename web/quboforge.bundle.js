@@ -12174,10 +12174,8 @@ function init() {
   const globalPresetSel = $('cvrpGlobalPreset');
   if (globalPresetSel) {
     globalPresetSel.addEventListener('change', () => {
-      applyCvrpPreset(globalPresetSel.value);
-      for (const b of document.querySelectorAll('[data-cvrp-preset]')) {
-        b.setAttribute('aria-pressed', String(b.dataset.cvrpPreset === globalPresetSel.value));
-      }
+      loadCvrpPreset(globalPresetSel.value);
+      runCvrp();
     });
   }
   const theme = recall('theme');
