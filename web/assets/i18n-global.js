@@ -57,7 +57,14 @@
   }
 
   function mountDropdown(onChange) {
-    var holders = document.querySelectorAll('.lang');
+    var holders = [];
+    var seen = new Set();
+    var cands = document.querySelectorAll('.lang, .seg[aria-label*="Language"], .seg[aria-label*="Dil"], [data-setlang="tr"], [data-lang="tr"]');
+    for (var ci = 0; ci < cands.length; ci++) {
+      var el = cands[ci];
+      var holder = (el.hasAttribute('data-setlang') || el.hasAttribute('data-lang')) ? el.parentElement : el;
+      if (holder && !seen.has(holder)) { seen.add(holder); holders.push(holder); }
+    }
     for (var i = 0; i < holders.length; i++) {
       var box = holders[i];
       if (box.querySelector('#langSelect')) continue;

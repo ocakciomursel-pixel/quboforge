@@ -52,6 +52,15 @@
     root.setAttribute('data-theme', theme);
   }
 
+  try {
+    var qStudio = new URLSearchParams(location.search).get('lang');
+    if (qStudio && SUPPORTED_25_GLOBAL.indexOf(qStudio.toLowerCase()) !== -1) {
+      store('lang', qStudio.toLowerCase());
+      root.lang = qStudio.toLowerCase();
+      root.dir = (qStudio.toLowerCase() === 'ar' || qStudio.toLowerCase() === 'he') ? 'rtl' : 'ltr';
+    }
+  } catch (e) {}
+
   if (!isStudio()) {
     var queryLang = null;
     try {
