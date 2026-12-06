@@ -310,7 +310,7 @@ function makeHandler(ctx) {
       }
       const bucket = bucketOf(req.method, pathname);
       const client = clientOf(req, ctx.trustProxy);
-      const apiGate = ctx.apiLimiter.check(client, 'api');
+      const apiGate = bucket === 'tiles' ? { ok: true, limit: Infinity, remaining: Infinity } : ctx.apiLimiter.check(client, 'api');
       let gate = apiGate;
       if (apiGate.ok && ctx.apiRateLimit !== 0) {
         const categoryGate = ctx.limiter.check(client, bucket);

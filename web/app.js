@@ -2629,9 +2629,22 @@ const wf = event.target.dataset.windowField;
 
 function init() {
   const qLang = (() => { try { return new URLSearchParams(location.search).get('lang'); } catch { return null; } })();
-  const rawLang = (qLang || recall('lang') || (window.QuboGlobalI18n ? window.QuboGlobalI18n.detectBrowserLang() : 'en') || 'en').toLowerCase().slice(0, 2);
-  state.lang = rawLang === 'tr' ? 'tr' : 'en';
-  if (qLang) store('lang', rawLang);
+  const storedLang = recall('lang');
+  const chosen = qLang || storedLang;
+  if (chosen) {
+    const c = String(chosen).toLowerCase().slice(0, 2);
+    state.lang = c === 'tr' ? 'tr' : 'en';
+    if (qLang) store('lang', c);
+  }
+  const globalPresetSel = $('cvrpGlobalPreset');
+  if (globalPresetSel) {
+    globalPresetSel.addEventListener('change', () => {
+      applyCvrpPreset(globalPresetSel.value);
+      for (const b of document.querySelectorAll('[data-cvrp-preset]')) {
+        b.setAttribute('aria-pressed', String(b.dataset.cvrpPreset === globalPresetSel.value));
+      }
+    });
+  }
   const theme = recall('theme');
   if (theme === 'dark' || theme === 'light') state.theme = theme;
   root.dataset.theme = state.theme;

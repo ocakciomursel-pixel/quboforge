@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="web/assets/brand/horizontal-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="web/assets/brand/horizontal-light.svg">
+    <img alt="QuboForge" src="web/assets/brand/horizontal-dark.svg" width="380">
+  </picture>
+</p>
+
 # QuboForge v5.1 Industrial Edition
 
 Quantum-inspired combinatorial optimisation engine by o2io. Version 5.1.0.

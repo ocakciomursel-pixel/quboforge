@@ -30,6 +30,7 @@ html[data-theme="dark"] {
 
 html[data-theme="light"] {
   color-scheme: light;
+  color-scheme: light;
   --bg: #f3f1ea;
   --panel: #fbfaf5;
   --panel-2: #efede4;

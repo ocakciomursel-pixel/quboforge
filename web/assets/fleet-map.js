@@ -207,14 +207,35 @@
       };
       img.onerror = function () {
         state.pending--;
+        setTimeout(function () { if (state.cache[key] === hit && !hit.ready) delete state.cache[key]; }, 3000);
       };
       img.decoding = 'async';
       img.src = state.tileUrl.replace('{z}', z).replace('{x}', x).replace('{y}', y);
       return hit;
     }
 
+    function drawParentFallback(ctx, tz, tx, ty, dx, dy, dSize) {
+      for (var step = 1; step <= 3; step++) {
+        var pz = tz - step;
+        if (pz < 0) break;
+        var scale = Math.pow(2, step);
+        var px = Math.floor(tx / scale);
+        var py = Math.floor(ty / scale);
+        var phit = state.cache[pz + '/' + px + '/' + py];
+        if (phit && phit.ready && phit.img.naturalWidth > 1) {
+          var subW = phit.img.naturalWidth / scale;
+          var subH = phit.img.naturalHeight / scale;
+          var sx = (tx - px * scale) * subW;
+          var sy = (ty - py * scale) * subH;
+          ctx.drawImage(phit.img, sx, sy, subW, subH, Math.floor(dx), Math.floor(dy), Math.ceil(dSize) + 1, Math.ceil(dSize) + 1);
+          return true;
+        }
+      }
+      return false;
+    }
+
     function drawTiles(ctx, s) {
-      var tz = Math.max(0, Math.min(18, Math.round(Math.log(state.k / 256) / Math.LN2)));
+      var tz = Math.max(2, Math.min(18, Math.floor(Math.log(Math.max(512, state.k) / 256) / Math.LN2)));
       var n = Math.pow(2, tz);
       var a = toWorld(0, 0);
       var b = toWorld(s.w, s.h);
@@ -222,7 +243,14 @@
       var x1 = Math.min(n - 1, Math.floor(b[0] * n));
       var y0 = Math.max(0, Math.floor(a[1] * n));
       var y1 = Math.min(n - 1, Math.floor(b[1] * n));
-      if ((x1 - x0 + 1) * (y1 - y0 + 1) > 80) return;
+      while ((x1 - x0 + 1) * (y1 - y0 + 1) > 64 && tz > 1) {
+        tz -= 1;
+        n = Math.pow(2, tz);
+        x0 = Math.max(0, Math.floor(a[0] * n));
+        x1 = Math.min(n - 1, Math.floor(b[0] * n));
+        y0 = Math.max(0, Math.floor(a[1] * n));
+        y1 = Math.min(n - 1, Math.floor(b[1] * n));
+      }
       var dark = state.basemap === 'dark';
       ctx.save();
       if (dark && 'filter' in ctx) ctx.filter = DARK_TILE_FILTER;
@@ -230,10 +258,13 @@
       var size1 = state.k / n;
       for (var ty = y0; ty <= y1; ty++) {
         for (var tx = x0; tx <= x1; tx++) {
-          var t = tileImage(tz, tx, ty);
-          if (!t.ready) continue;
           var p = toScreen(tx / n, ty / n);
-          ctx.drawImage(t.img, Math.floor(p[0]), Math.floor(p[1]), Math.ceil(size1) + 1, Math.ceil(size1) + 1);
+          var t = tileImage(tz, tx, ty);
+          if (t.ready) {
+            ctx.drawImage(t.img, Math.floor(p[0]), Math.floor(p[1]), Math.ceil(size1) + 1, Math.ceil(size1) + 1);
+          } else {
+            drawParentFallback(ctx, tz, tx, ty, p[0], p[1], size1);
+          }
         }
       }
       ctx.restore();

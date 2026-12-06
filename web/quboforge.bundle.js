@@ -3442,6 +3442,160 @@ const CVRP_PRESETS = {
     ],
     roadTable: null,
   },
+  munich_de: {
+    key: 'munich_de',
+    kind: 'geo',
+    region: 'de-bavaria',
+    vehicles: 3,
+    capacity: 55,
+    unit: 'kg',
+    depot: { label: 'Garching Industrial Hub (DE)', lat: 48.2489, lng: 11.6512 },
+    stops: [
+      { label: 'Freimann Logistics Park', lat: 48.2025, lng: 11.6152, demand: 14 },
+      { label: 'Dachau Gewerbegebiet', lat: 48.2603, lng: 11.434, demand: 12 },
+      { label: 'Unterschleissheim Tech', lat: 48.2804, lng: 11.5761, demand: 10 },
+      { label: 'Kirchheim Heimstetten', lat: 48.1743, lng: 11.7556, demand: 16 },
+      { label: 'Aschheim Dornach', lat: 48.1578, lng: 11.7145, demand: 11 },
+      { label: 'Riem Trade Fair Hub', lat: 48.1355, lng: 11.6989, demand: 15 },
+      { label: 'Unterhaching Industrial', lat: 48.0658, lng: 11.617, demand: 9 },
+      { label: 'Germering South', lat: 48.1319, lng: 11.3647, demand: 13 },
+      { label: 'Karlsfeld Plants', lat: 48.2215, lng: 11.4712, demand: 12 },
+      { label: 'Freising Airport Cargo', lat: 48.3537, lng: 11.775, demand: 17 },
+    ],
+    roadTable: null,
+  },
+  london_uk: {
+    key: 'london_uk',
+    kind: 'geo',
+    region: 'uk-london',
+    vehicles: 3,
+    capacity: 60,
+    unit: 'kg',
+    depot: { label: 'Heathrow Cargo Hub (UK)', lat: 51.47, lng: -0.4543 },
+    stops: [
+      { label: 'Park Royal Industrial', lat: 51.5298, lng: -0.2735, demand: 16 },
+      { label: 'Slough Trading Estate', lat: 51.5208, lng: -0.625, demand: 18 },
+      { label: 'Wembley Logistics', lat: 51.556, lng: -0.2795, demand: 11 },
+      { label: 'Feltham Distribution', lat: 51.4496, lng: -0.4089, demand: 10 },
+      { label: 'Uxbridge Business Park', lat: 51.5465, lng: -0.478, demand: 12 },
+      { label: 'Brentford Depot', lat: 51.486, lng: -0.309, demand: 9 },
+      { label: 'Croydon South Hub', lat: 51.3762, lng: -0.0982, demand: 14 },
+      { label: 'Dartford Crossing', lat: 51.4462, lng: 0.2145, demand: 15 },
+      { label: 'Barking Riverside', lat: 51.5362, lng: 0.081, demand: 13 },
+      { label: 'Watford North Park', lat: 51.6565, lng: -0.3903, demand: 11 },
+    ],
+    roadTable: null,
+  },
+  newyork_us: {
+    key: 'newyork_us',
+    kind: 'geo',
+    region: 'us-ny-nj',
+    vehicles: 3,
+    capacity: 65,
+    unit: 'kg',
+    depot: { label: 'Port Newark Terminal (US)', lat: 40.6895, lng: -74.1502 },
+    stops: [
+      { label: 'Elizabeth Logistics', lat: 40.6639, lng: -74.2107, demand: 15 },
+      { label: 'Jersey City Freight', lat: 40.7178, lng: -74.0431, demand: 13 },
+      { label: 'Secaucus Meadowlands', lat: 40.7895, lng: -74.0565, demand: 17 },
+      { label: 'Kearny Industrial', lat: 40.7684, lng: -74.1454, demand: 12 },
+      { label: 'Brooklyn Navy Yard', lat: 40.7024, lng: -73.9712, demand: 14 },
+      { label: 'Red Hook Terminal', lat: 40.6734, lng: -74.0083, demand: 11 },
+      { label: 'Long Island City Hub', lat: 40.7447, lng: -73.9485, demand: 16 },
+      { label: 'JFK Cargo Plaza', lat: 40.6413, lng: -73.7781, demand: 18 },
+      { label: 'Hunts Point Bronx', lat: 40.8121, lng: -73.8801, demand: 15 },
+      { label: 'Edison Distribution', lat: 40.5187, lng: -74.4121, demand: 14 },
+    ],
+    roadTable: null,
+  },
+  paris_fr: {
+    key: 'paris_fr',
+    kind: 'geo',
+    region: 'fr-idf',
+    vehicles: 3,
+    capacity: 55,
+    unit: 'kg',
+    depot: { label: 'Roissy CDG Cargo (FR)', lat: 49.0097, lng: 2.5479 },
+    stops: [
+      { label: 'Gonesse Logistics', lat: 48.9866, lng: 2.4487, demand: 13 },
+      { label: 'Aulnay-sous-Bois', lat: 48.9386, lng: 2.4906, demand: 15 },
+      { label: 'Gennevilliers Port', lat: 48.9333, lng: 2.295, demand: 17 },
+      { label: 'Saint-Denis Hub', lat: 48.9362, lng: 2.3574, demand: 11 },
+      { label: 'Pantin Distribution', lat: 48.8944, lng: 2.4097, demand: 9 },
+      { label: 'Rungis International', lat: 48.7556, lng: 2.3547, demand: 18 },
+      { label: 'Orly Cargo Zone', lat: 48.7262, lng: 2.3652, demand: 14 },
+      { label: 'Marne-la-Vallee', lat: 48.8592, lng: 2.5989, demand: 12 },
+      { label: 'Nanterre West', lat: 48.8924, lng: 2.2069, demand: 10 },
+      { label: 'Meaux East Depot', lat: 48.9603, lng: 2.8788, demand: 11 },
+    ],
+    roadTable: null,
+  },
+  rotterdam_nl: {
+    key: 'rotterdam_nl',
+    kind: 'geo',
+    region: 'nl-rotterdam',
+    vehicles: 3,
+    capacity: 60,
+    unit: 'kg',
+    depot: { label: 'Rotterdam Waalhaven (NL)', lat: 51.8835, lng: 4.4447 },
+    stops: [
+      { label: 'Botlek Terminal', lat: 51.8781, lng: 4.2943, demand: 18 },
+      { label: 'Europoort West', lat: 51.9467, lng: 4.1394, demand: 16 },
+      { label: 'Schiedam Industrial', lat: 51.9192, lng: 4.3889, demand: 11 },
+      { label: 'Delft Tech Park', lat: 52.0116, lng: 4.3571, demand: 10 },
+      { label: 'Barendrecht Trade', lat: 51.8569, lng: 4.5347, demand: 14 },
+      { label: 'Ridderkerk Logistics', lat: 51.8725, lng: 4.6022, demand: 13 },
+      { label: 'Dordrecht Port', lat: 51.8133, lng: 4.6901, demand: 15 },
+      { label: 'Capelle Business', lat: 51.9292, lng: 4.5778, demand: 9 },
+      { label: 'Bleiswijk Agro Hub', lat: 52.0108, lng: 4.5322, demand: 12 },
+      { label: 'Moerdijk Port', lat: 51.6889, lng: 4.6231, demand: 17 },
+    ],
+    roadTable: null,
+  },
+  tokyo_jp: {
+    key: 'tokyo_jp',
+    kind: 'geo',
+    region: 'jp-tokyo',
+    vehicles: 3,
+    capacity: 60,
+    unit: 'kg',
+    depot: { label: 'Odaiba Container Hub (JP)', lat: 35.6197, lng: 139.7765 },
+    stops: [
+      { label: 'Shinagawa Freight', lat: 35.6284, lng: 139.7495, demand: 15 },
+      { label: 'Haneda Cargo Terminal', lat: 35.5494, lng: 139.7798, demand: 18 },
+      { label: 'Kawasaki Industrial', lat: 35.5308, lng: 139.7568, demand: 16 },
+      { label: 'Yokohama Daikoku Pier', lat: 35.4622, lng: 139.6756, demand: 17 },
+      { label: 'Koto-ku Distribution', lat: 35.6728, lng: 139.8174, demand: 11 },
+      { label: 'Urayasu Logistics', lat: 35.6539, lng: 139.9022, demand: 13 },
+      { label: 'Funabashi Bay Park', lat: 35.6845, lng: 139.985, demand: 14 },
+      { label: 'Ichikawa Depot', lat: 35.7219, lng: 139.9308, demand: 10 },
+      { label: 'Adachi North Hub', lat: 35.775, lng: 139.8044, demand: 12 },
+      { label: 'Itabashi Logistics', lat: 35.7512, lng: 139.7092, demand: 9 },
+    ],
+    roadTable: null,
+  },
+  dubai_ae: {
+    key: 'dubai_ae',
+    kind: 'geo',
+    region: 'ae-dubai',
+    vehicles: 3,
+    capacity: 60,
+    unit: 'kg',
+    depot: { label: 'Jebel Ali Free Zone (UAE)', lat: 24.9857, lng: 55.0273 },
+    stops: [
+      { label: 'Dubai Logistics City', lat: 24.8964, lng: 55.1614, demand: 18 },
+      { label: 'Dubai Investments Park', lat: 24.9853, lng: 55.1656, demand: 15 },
+      { label: 'Al Quoz Industrial', lat: 25.1462, lng: 55.2356, demand: 14 },
+      { label: 'Jumeirah Village Hub', lat: 25.0598, lng: 55.2063, demand: 10 },
+      { label: 'Business Bay Depot', lat: 25.1851, lng: 55.2724, demand: 12 },
+      { label: 'Ras Al Khor Industrial', lat: 25.1806, lng: 55.3472, demand: 16 },
+      { label: 'DXB Airport Cargo', lat: 25.2532, lng: 55.3657, demand: 17 },
+      { label: 'Al Qusais Industrial', lat: 25.2804, lng: 55.3886, demand: 13 },
+      { label: 'Dubai Silicon Oasis', lat: 25.1212, lng: 55.3773, demand: 11 },
+      { label: 'Sharjah Industrial', lat: 25.3133, lng: 55.4177, demand: 15 },
+    ],
+    roadTable: null,
+  },
   grid24: {
     key: 'grid24',
     kind: 'grid',
@@ -3452,7 +3606,7 @@ const CVRP_PRESETS = {
 };
 
 /** Order of the recipes in the studio (the first one opens by default). */
-const CVRP_PRESET_ORDER = ['istanbul_osb', 'ankara_ostim', 'izmir_ege', 'grid24'];
+const CVRP_PRESET_ORDER = ['istanbul_osb', 'ankara_ostim', 'izmir_ege', 'munich_de', 'london_uk', 'newyork_us', 'paris_fr', 'rotterdam_nl', 'tokyo_jp', 'dubai_ae', 'grid24'];
 
 /**
  * Small offline gazetteer of Turkish industrial zones (approximate centroids).
@@ -8817,6 +8971,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', 
 const nf = (n, d = 1) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d }).format(n);
 const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>';
 const kpi = (label, value, sub = '') => `<div class="metric"><span>${esc(label)}</span><b class="num">${esc(value)}</b><small>${esc(sub)}</small></div>`;
+const bi = (tr, en) => `<span lang="tr">${tr}</span><span lang="en">${en}</span>`;
 const input = (id, label, value, min, max, step = 1) => `<label class="field"><span>${label}</span><input id="${id}" type="number" value="${value}" min="${min}" max="${max}" step="${step}" required></label>`;
 function download(name, content, type) {
   const a = document.createElement('a'), url = URL.createObjectURL(new Blob([content], { type }));
@@ -8857,26 +9012,26 @@ function marbleSheetHtml(r) {
 function initMarble() {
   let parts = parsePartsText(MARBLE_SAMPLE).parts.map(p => ({ ...p, veinLock: p.rotate }));
   let result = null, photo = '', photoRead = 0, gesture = null, solveFrame = null;
-  $('p-marble').innerHTML = `<div class="head"><p class="eyebrow">o2io · ÜRETİM PLANLAMA</p><h1>Mermer Plaka &amp; Blok Kesim Optimizasyonu</h1><p>Hazır kesilmiş plakalarda sipariş yerleşimi. Damar yönünü koruyun, çatlak alanı dışarıda bırakın ve ustaya ölçülü kesim föyü verin.</p></div>
+  $('p-marble').innerHTML = `<div class="head"><p class="eyebrow">${bi('QuboForge · ÜRETİM PLANLAMA', 'QuboForge · PRODUCTION PLANNING')}</p><h1>${bi('Mermer Plaka &amp; Blok Kesim Optimizasyonu', 'Marble Slab &amp; Stone Cutting Optimisation')}</h1><p>${bi('Hazır kesilmiş plakalarda sipariş yerleşimi. Damar yönünü koruyun, çatlak alanı dışarıda bırakın ve ustaya ölçülü kesim föyü verin.', 'Nest cut orders on stone slabs. Preserve vein direction, exclude defect zones, and export dimensioned shop sheets &amp; CNC DXF.')}</p></div>
   <div class="split marble-workspace"><form class="controls" id="marbleForm">
-    <label class="field"><span>Türk mermeri hazır ölçüsü</span><select id="marblePreset">${Object.entries(MARBLE_PRESETS).map(([key, p]) => `<option value="${key}">${p.label}</option>`).join('')}</select></label>
-    <div class="grid2">${input('marbleW', 'Plaka eni (cm)', 280, 1, 2000, .1)}${input('marbleH', 'Plaka boyu (cm)', 160, 1, 2000, .1)}${input('marbleKerf', 'Elmas bıçak payı (mm)', 5, 4, 6, .1)}${input('marbleTrim', 'Kenar tıraşı (mm)', 20, 0, 500, .1)}</div>
-    ${input('marblePrice', 'Plaka birim fiyatı (TL/m²)', 2400, 0, 10000000, .01)}
-    <label class="check-row"><input type="checkbox" id="marbleLock"><span>Tüm parçalarda damar yönü kilidi</span></label>
-    <label class="check-row"><input type="checkbox" id="marbleDefect"><span>Çatlak / kusur bölgesini dışla</span></label>
+    <label class="field"><span>${bi('Mermer hazır ölçüsü', 'Standard slab preset')}</span><select id="marblePreset">${Object.entries(MARBLE_PRESETS).map(([key, p]) => `<option value="${key}">${p.label}</option>`).join('')}</select></label>
+    <div class="grid2">${input('marbleW', bi('Plaka eni (cm)', 'Slab width (cm)'), 280, 1, 2000, .1)}${input('marbleH', bi('Plaka boyu (cm)', 'Slab height (cm)'), 160, 1, 2000, .1)}${input('marbleKerf', bi('Elmas bıçak payı (mm)', 'Diamond blade kerf (mm)'), 5, 4, 6, .1)}${input('marbleTrim', bi('Kenar tıraşı (mm)', 'Edge trim (mm)'), 20, 0, 500, .1)}</div>
+    ${input('marblePrice', bi('Plaka birim fiyatı (TL/m²)', 'Slab unit price (per m²)'), 2400, 0, 10000000, .01)}
+    <label class="check-row"><input type="checkbox" id="marbleLock"><span>${bi('Tüm parçalarda damar yönü kilidi', 'Lock vein direction on all parts')}</span></label>
+    <label class="check-row"><input type="checkbox" id="marbleDefect"><span>${bi('Çatlak / kusur bölgesini dışla', 'Exclude crack / defect zone')}</span></label>
     <div id="marbleDefectFields" hidden><p class="hint">Her plakada aynı kusur dikdörtgeni; sol üstten cm.</p><div class="grid2">${input('defectX', 'Kusur X (cm)', 120, 0, 2000, .1)}${input('defectY', 'Kusur Y (cm)', 60, 0, 2000, .1)}${input('defectW', 'Kusur eni (cm)', 20, .1, 2000, .1)}${input('defectH', 'Kusur boyu (cm)', 30, .1, 2000, .1)}</div></div>
-    <button class="btn primary" type="submit" id="marbleRun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg>Kesim Planını Hesapla</button>
+    <button class="btn primary" type="submit" id="marbleRun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg>${bi('Kesim Planını Hesapla', 'Compute Cutting Plan')}</button>
     <p class="hint">2B giyotin yerleşimi. Damar kilidi döndürmeyi engeller; fotoğraftan damar eşleştirme veya bloktan plaka dilimleme yapmaz.</p>
   </form><div class="stage">
     <div class="metrics" id="marbleMetrics" aria-live="polite"></div>
-    <section class="marble-orders"><div class="drivers-head"><h2>Sipariş parça listesi</h2><button type="button" id="marbleAdd" class="btn small">Parça ekle</button></div><div class="table-wrap"><table class="data"><thead><tr><th>Parça</th><th>En cm</th><th>Boy cm</th><th>Adet</th><th>Damar kilidi</th><th>İşlem</th></tr></thead><tbody id="marbleParts"></tbody></table></div>
-    <details class="drawer" id="marbleImport"><summary>Excel / CSV / TSV parça listesi yükle</summary><div class="drawer-body drop-zone" id="marbleDrop"><label class="field">Dosyayı buraya bırakın veya seçin (.xlsx, .csv, .tsv)<input type="file" id="marbleFile" accept=".xlsx,.csv,.tsv,.txt"></label><p class="hint">Sıra: Parça; En (cm); Boy (cm); Adet; Damar kilidi (1/0). XLSX dosyasının ilk sayfası okunur.</p><textarea id="marbleCsv" rows="4" aria-label="Mermer sipariş verisi"></textarea><div class="btn-row"><button type="button" class="btn small" id="marbleApply">Listeyi uygula</button><button type="button" class="btn small" id="marbleSample">${icon}Örnek şablon indir</button></div></div></details></section>
+    <section class="marble-orders"><div class="drivers-head"><h2>${bi('Sipariş parça listesi', 'Order part list')}</h2><button type="button" id="marbleAdd" class="btn small">${bi('Parça ekle', 'Add part')}</button></div><div class="table-wrap"><table class="data"><thead><tr><th>${bi('Parça', 'Part')}</th><th>${bi('En cm', 'Width cm')}</th><th>${bi('Boy cm', 'Height cm')}</th><th>${bi('Adet', 'Qty')}</th><th>${bi('Damar kilidi', 'Vein lock')}</th><th>${bi('İşlem', 'Action')}</th></tr></thead><tbody id="marbleParts"></tbody></table></div>
+    <details class="drawer" id="marbleImport"><summary>${bi('Excel / CSV / TSV parça listesi yükle', 'Import Excel / CSV / TSV part list')}</summary><div class="drawer-body drop-zone" id="marbleDrop"><label class="field">Dosyayı buraya bırakın veya seçin (.xlsx, .csv, .tsv)<input type="file" id="marbleFile" accept=".xlsx,.csv,.tsv,.txt"></label><p class="hint">Sıra: Parça; En (cm); Boy (cm); Adet; Damar kilidi (1/0). XLSX dosyasının ilk sayfası okunur.</p><textarea id="marbleCsv" rows="4" aria-label="Mermer sipariş verisi"></textarea><div class="btn-row"><button type="button" class="btn small" id="marbleApply">${bi('Listeyi uygula', 'Apply list')}</button><button type="button" class="btn small" id="marbleSample">${icon}${bi('Örnek şablon indir', 'Download sample template')}</button></div></div></details></section>
     <p class="note" id="marbleError" role="alert" hidden></p>
-    <section class="marble-output"><div class="drivers-head"><label class="field">Yerleşim plakası<select id="marbleSlab" aria-label="Yerleşim plakası"></select></label><div class="btn-row"><button type="button" class="btn small" id="marbleDxf">${icon}CNC DXF (.dxf)</button><button type="button" class="btn small" id="marbleSheet">${icon}Usta Başı Kesim Föyü (.html)</button></div></div>
-    <div class="slab-photo-controls"><label class="field"><span>Mermer Plaka Fotoğrafı Yükle (isteğe bağlı)</span><input type="file" id="marblePhoto" accept="image/*"></label><button type="button" class="btn small" id="marblePhotoClear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Fotoğrafı Kaldır</button></div>
+    <section class="marble-output"><div class="drivers-head"><label class="field">Yerleşim plakası<select id="marbleSlab" aria-label="Yerleşim plakası"></select></label><div class="btn-row"><button type="button" class="btn small" id="marbleDxf">${icon}CNC DXF (.dxf)</button><button type="button" class="btn small" id="marbleSheet">${icon}${bi('Usta Başı Kesim Föyü (.html)', 'Shop Cutting Sheet (.html)')}</button></div></div>
+    <div class="slab-photo-controls"><label class="field"><span>${bi('Mermer Plaka Fotoğrafı Yükle (isteğe bağlı)', 'Upload Slab Photo (optional)')}</span><input type="file" id="marblePhoto" accept="image/*"></label><button type="button" class="btn small" id="marblePhotoClear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>${bi('Fotoğrafı Kaldır', 'Remove Photo')}</button></div>
     <p class="hint" id="marblePhotoStatus" role="status">Fotoğraf yalnızca bu tarayıcıda kalır; sunucuya gönderilmez. Görsel plaka ölçüsüne esnetilir.</p>
     <p class="hint" id="marbleDrawHint">Çatlak / Kusur Bölgesi çizmek veya değiştirmek için plaka üzerinde sürükleyin. Ölçüler ve kesim planı anında güncellenir. Her plakada aynı kusur varsayılır.</p>
-    <div id="marbleLayout" aria-describedby="marbleDrawHint"></div><p id="marblePieceInfo" class="note" aria-live="polite">Ölçü ve konum için bir parçaya dokunun.</p><p class="hint" id="marbleBaseline"></p><p class="hint">DXF: mm, bitmiş kontur; bıçak telafisini CAM'de uygulayın. TL farkı plaka alım bedelidir; işçilik/enerji dahil değildir. Fiyatlar örnektir, teklifinizle güncelleyin.</p></section>
+    <div id="marbleLayout" aria-describedby="marbleDrawHint"></div><p id="marblePieceInfo" class="note" aria-live="polite">${bi('Ölçü ve konum için bir parçaya dokunun.', 'Click any piece for dimensions and coordinates.')}</p><p class="hint" id="marbleBaseline"></p><p class="hint">DXF: mm, bitmiş kontur; bıçak telafisini CAM'de uygulayın. TL farkı plaka alım bedelidir; işçilik/enerji dahil değildir. Fiyatlar örnektir, teklifinizle güncelleyin.</p></section>
   </div></div>`;
   $('marbleCsv').value = MARBLE_SAMPLE;
   const report = message => { $('marbleError').hidden = !message; $('marbleError').textContent = message; };
@@ -8999,12 +9154,21 @@ function initMarble() {
   };
 }
 function renderHardware(data = globalThis.QUBOFORGE_HERON) {
+  const isEn = typeof document !== 'undefined' && document.documentElement.lang !== 'tr';
   const a = data.problem_A_16q_3regular.qpu_p2, b = data.problem_B_20q_weighted_heavyhex.qpu_p2, bell = data.bell_qrng_16q;
   const shots = data.circuit_stats.length * data.shots_per_circuit;
-  $('hardwareMetrics').innerHTML = kpi('IBM Heron r2', `${data.backend_qubits} qubit`, data.backend) + kpi('Toplam ölçüm', nf(shots, 0), `${data.circuit_stats.length} devre × ${nf(data.shots_per_circuit, 0)} shot`) + kpi('16q · p=2 ham ortalama kazancı', `+${nf(a.gain_over_random_pct, 2)}%`, `${a.exact_optimum_raw_hits} ham tam optimum isabeti`) + kpi('20q ağırlıklı · p=2 ham kazanç', `+${nf(b.gain_over_random_pct, 2)}%`, `${b.exact_optimum_raw_hits} ham optimum isabeti / 2²⁰ durum`) + kpi('Hibrit en iyi / optimum', `${nf(b.hybrid_refined_ratio * 100, 1)}%`, 'Klasik yerel iyileştirme sonrası') + kpi('8 paralel Bell çifti', `%${nf(bell.mean_bell_fidelity * 100, 2)}`, `En yüksek %${nf(bell.max_bell_fidelity * 100, 2)}`) + kpi('Shannon entropisi / bit', nf(bell.mean_shannon_entropy_per_bit, 5));
+  $('hardwareMetrics').innerHTML = kpi('IBM Heron r2', `${data.backend_qubits} qubits`, data.backend)
+    + kpi(isEn ? 'Total shots' : 'Toplam ölçüm', nf(shots, 0), isEn ? `${data.circuit_stats.length} circuits × ${nf(data.shots_per_circuit, 0)} shots` : `${data.circuit_stats.length} devre × ${nf(data.shots_per_circuit, 0)} shot`)
+    + kpi(isEn ? '16q · p=2 raw mean lift' : '16q · p=2 ham ortalama kazancı', `+${nf(a.gain_over_random_pct, 2)}%`, isEn ? `${a.exact_optimum_raw_hits} raw exact optimum hits` : `${a.exact_optimum_raw_hits} ham tam optimum isabeti`)
+    + kpi(isEn ? '20q weighted · p=2 raw lift' : '20q ağırlıklı · p=2 ham kazanç', `+${nf(b.gain_over_random_pct, 2)}%`, isEn ? `${b.exact_optimum_raw_hits} raw optimum hits / 2²⁰ states` : `${b.exact_optimum_raw_hits} ham optimum isabeti / 2²⁰ durum`)
+    + kpi(isEn ? 'Hybrid best / optimum' : 'Hibrit en iyi / optimum', `${nf(b.hybrid_refined_ratio * 100, 1)}%`, isEn ? 'After classical local polish' : 'Klasik yerel iyileştirme sonrası')
+    + kpi(isEn ? '8 parallel Bell pairs' : '8 paralel Bell çifti', isEn ? `${nf(bell.mean_bell_fidelity * 100, 2)}%` : `%${nf(bell.mean_bell_fidelity * 100, 2)}`, isEn ? `Peak ${nf(bell.max_bell_fidelity * 100, 2)}%` : `En yüksek %${nf(bell.max_bell_fidelity * 100, 2)}`)
+    + kpi(isEn ? 'Shannon entropy / bit' : 'Shannon entropisi / bit', nf(bell.mean_shannon_entropy_per_bit, 5));
   globalThis.QUBOFORGE_HERON = data;
   $('hardwareJob').textContent = data.job_id;
-  $('hardwareTimestamp').textContent = new Date(data.timestamp_utc).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }) + ' (Türkiye)';
+  $('hardwareTimestamp').textContent = isEn
+    ? new Date(data.timestamp_utc).toISOString().replace('T', ' ').slice(0, 19) + ' UTC'
+    : new Date(data.timestamp_utc).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }) + ' (Türkiye)';
   $('hardwareDownload').onclick = () => download('quboforge_ibm_heron_r2_results.json', JSON.stringify(data, null, 2), 'application/json');
   $('hardwareUtility').innerHTML = hardwareEvidenceHtml(data);
 }
@@ -12000,9 +12164,22 @@ const wf = event.target.dataset.windowField;
 
 function init() {
   const qLang = (() => { try { return new URLSearchParams(location.search).get('lang'); } catch { return null; } })();
-  const rawLang = (qLang || recall('lang') || (window.QuboGlobalI18n ? window.QuboGlobalI18n.detectBrowserLang() : 'en') || 'en').toLowerCase().slice(0, 2);
-  state.lang = rawLang === 'tr' ? 'tr' : 'en';
-  if (qLang) store('lang', rawLang);
+  const storedLang = recall('lang');
+  const chosen = qLang || storedLang;
+  if (chosen) {
+    const c = String(chosen).toLowerCase().slice(0, 2);
+    state.lang = c === 'tr' ? 'tr' : 'en';
+    if (qLang) store('lang', c);
+  }
+  const globalPresetSel = $('cvrpGlobalPreset');
+  if (globalPresetSel) {
+    globalPresetSel.addEventListener('change', () => {
+      applyCvrpPreset(globalPresetSel.value);
+      for (const b of document.querySelectorAll('[data-cvrp-preset]')) {
+        b.setAttribute('aria-pressed', String(b.dataset.cvrpPreset === globalPresetSel.value));
+      }
+    });
+  }
   const theme = recall('theme');
   if (theme === 'dark' || theme === 'light') state.theme = theme;
   root.dataset.theme = state.theme;

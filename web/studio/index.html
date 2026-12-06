@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://quboforge.com/assets/og-card.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c100e'/%3E%3Cpath d='M6 16h7c4 0 5-8 13-8M13 16c4 0 5 8 13 8' fill='none' stroke='%2352e3a4' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../assets/studio-bar.css">
   <!-- Classic deferred scripts only: they load from http:// and from a double-clicked file:// alike. -->
@@ -32,10 +32,8 @@
 
   <header class="top">
     <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" />
-        <circle cx="4" cy="16" r="1.6" /><circle cx="28" cy="7" r="1.6" /><circle cx="28" cy="25" r="1.6" />
-      </svg>
+      <img class="qf-logo-mark qf-logo-dark" src="../assets/brand/square-dark.svg" alt="QuboForge" width="32" height="32">
+      <img class="qf-logo-mark qf-logo-light" src="../assets/brand/square-light.svg" alt="QuboForge" width="32" height="32">
       <div class="brand-text">
         <a class="brand-name" href="../">QuboForge <small>v5.1 Industrial Edition</small></a>
         <span class="brand-by"><span lang="tr">endüstriyel optimizasyon &amp; kuantum stüdyosu</span><span lang="en">industrial optimisation &amp; quantum studio</span></span>
@@ -325,6 +323,22 @@
               <button type="button" class="seg-btn" data-cvrp-preset="izmir_ege" aria-pressed="false" data-i18n="presetIzmir">İzmir Kemalpaşa ve Aliağa</button>
               <button type="button" class="seg-btn" data-cvrp-preset="grid24" aria-pressed="false" data-i18n="presetGrid">Akademik grid (24 nokta)</button>
             </div>
+            <label class="field" style="margin-top:8px;">
+              <span><span lang="tr">Global Şehir &amp; Ülke Reçeteleri (8 Ülke · 10 Şehir)</span><span lang="en">Global City &amp; Country Presets (8 Countries · 10 Cities)</span></span>
+              <select id="cvrpGlobalPreset" class="lang-select" style="width:100%;max-width:none;">
+                <option value="istanbul_osb">TR · Istanbul &amp; Kocaeli OSB</option>
+                <option value="ankara_ostim">TR · Ankara OSTIM &amp; Ivedik</option>
+                <option value="izmir_ege">TR · Izmir Kemalpasa &amp; Aliaga</option>
+                <option value="munich_de">DE · Munich / Bavaria Industrial</option>
+                <option value="london_uk">UK · London / Heathrow Logistics</option>
+                <option value="newyork_us">US · New York / Port Newark</option>
+                <option value="paris_fr">FR · Paris / Roissy-CDG Hub</option>
+                <option value="rotterdam_nl">NL · Rotterdam Port Logistics</option>
+                <option value="tokyo_jp">JP · Tokyo Bay Industrial</option>
+                <option value="dubai_ae">AE · Dubai / Jebel Ali Hub</option>
+                <option value="grid24">Academic Grid (24 nodes)</option>
+              </select>
+            </label>
           </fieldset>
           <fieldset class="field">
             <legend data-i18n="objTitle">Optimizasyon Hedefi</legend>
@@ -375,8 +389,8 @@
             </label>
             <label class="field"><span data-i18n="vehicleCap">Araç kapasitesi</span><input type="number" id="cvrpCap" min="1" max="100000" step="1" value="60" inputmode="numeric"></label>
           </div>
-          <div class="grid2"><label class="field"><span>Depodan çıkış saati</span><input type="time" id="fleetDeparture" value="13:00" required></label><label class="field"><span>Şoför / araç zaman bedeli (TL/dk)</span><input type="number" id="fleetDriverCost" min="0" step="0.1" value="9"></label></div>
-          <p class="hint">Trafik profili sefer boyunca sabit planlama tahminidir. Yoğunluk bacak süresini ve tahmini yakıtı artırır; canlı trafik yalnızca Google bağlantısıyla alınır.</p>
+          <div class="grid2"><label class="field"><span><span lang="tr">Depodan çıkış saati</span><span lang="en">Depot departure time</span></span><input type="time" id="fleetDeparture" value="13:00" required></label><label class="field"><span><span lang="tr">Şoför / araç zaman bedeli (TL/dk)</span><span lang="en">Driver / vehicle time cost (per min)</span></span><input type="number" id="fleetDriverCost" min="0" step="0.1" value="9"></label></div>
+          <p class="hint"><span lang="tr">Trafik profili sefer boyunca sabit planlama tahminidir. Yoğunluk bacak süresini ve tahmini yakıtı artırır; canlı trafik yalnızca Google bağlantısıyla alınır.</span><span lang="en">The traffic profile is a planning estimate across the shift. Congestion increases leg duration and estimated fuel; live traffic requires a Google Maps API key.</span></p>
           <div class="grid2" id="cvrpGridFields" hidden>
             <label class="field">
               <span class="field-row"><span data-i18n="customers">Teslimat noktası</span><output id="cvrpNOut" class="num">24</output></span>
@@ -401,7 +415,7 @@
                 <span data-i18n="bulkImport">Toplu adres veya CSV içe aktar</span>
               </summary>
               <div class="drawer-body">
-                <label class="field drop-zone" id="cvrpDrop"><span>Excel / CSV / TSV dosyasını bırakın veya seçin</span><input type="file" id="cvrpCsvFile" accept=".xlsx,.csv,.tsv,.txt"></label><p class="hint">İlk XLSX sayfası: Ad; Enlem; Boylam; Talep kg; Başlangıç SS:DD; Bitiş SS:DD; Servis dk. Saatler aynı gün içindir.</p>
+                <label class="field drop-zone" id="cvrpDrop"><span><span lang="tr">Excel / CSV / TSV dosyasını bırakın veya seçin</span><span lang="en">Drop or choose an Excel / CSV / TSV file</span></span><input type="file" id="cvrpCsvFile" accept=".xlsx,.csv,.tsv,.txt"></label><p class="hint"><span lang="tr">İlk XLSX sayfası: Ad; Enlem; Boylam; Talep kg; Başlangıç SS:DD; Bitiş SS:DD; Servis dk. Saatler aynı gün içindir.</span><span lang="en">First XLSX sheet: Name; Latitude; Longitude; Demand kg; Start HH:MM; End HH:MM; Service min. Times are same-day.</span></p>
                 <textarea id="cvrpCsv" rows="5" spellcheck="false" data-i18n-aria="bulkImport" aria-label="CSV"></textarea>
                 <p class="hint" data-i18n="bulkHint">Her satır: Ad, Enlem, Boylam, Talep veya Ad, Adres, Talep. Excel hücrelerini doğrudan yapıştırabilirsiniz.</p>
                 <div class="btn-row">
@@ -877,7 +891,7 @@
     </section>
   </main>
 
-  <details class="studio-site-links"><summary>o2io · Site bağlantıları</summary>  <nav class="footer-site-nav" aria-label="quboforge.com">
+  <details class="studio-site-links"><summary><span lang="tr">QuboForge · Site bağlantıları</span><span lang="en">QuboForge · Site links</span></summary>  <nav class="footer-site-nav" aria-label="quboforge.com">
     <a class="sitebar-brand" href="../">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h8c5 0 6-9 16-9M12 16c5 0 6 9 16 9" /></svg>
       <span>o2io · QuboForge v5.1.0</span>

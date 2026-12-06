@@ -9,6 +9,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', 
 const nf = (n, d = 1) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d }).format(n);
 const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>';
 const kpi = (label, value, sub = '') => `<div class="metric"><span>${esc(label)}</span><b class="num">${esc(value)}</b><small>${esc(sub)}</small></div>`;
+const bi = (tr, en) => `<span lang="tr">${tr}</span><span lang="en">${en}</span>`;
 const input = (id, label, value, min, max, step = 1) => `<label class="field"><span>${label}</span><input id="${id}" type="number" value="${value}" min="${min}" max="${max}" step="${step}" required></label>`;
 function download(name, content, type) {
   const a = document.createElement('a'), url = URL.createObjectURL(new Blob([content], { type }));
@@ -49,26 +50,26 @@ export function marbleSheetHtml(r) {
 export function initMarble() {
   let parts = parsePartsText(MARBLE_SAMPLE).parts.map(p => ({ ...p, veinLock: p.rotate }));
   let result = null, photo = '', photoRead = 0, gesture = null, solveFrame = null;
-  $('p-marble').innerHTML = `<div class="head"><p class="eyebrow">o2io · ÜRETİM PLANLAMA</p><h1>Mermer Plaka &amp; Blok Kesim Optimizasyonu</h1><p>Hazır kesilmiş plakalarda sipariş yerleşimi. Damar yönünü koruyun, çatlak alanı dışarıda bırakın ve ustaya ölçülü kesim föyü verin.</p></div>
+  $('p-marble').innerHTML = `<div class="head"><p class="eyebrow">${bi('QuboForge · ÜRETİM PLANLAMA', 'QuboForge · PRODUCTION PLANNING')}</p><h1>${bi('Mermer Plaka &amp; Blok Kesim Optimizasyonu', 'Marble Slab &amp; Stone Cutting Optimisation')}</h1><p>${bi('Hazır kesilmiş plakalarda sipariş yerleşimi. Damar yönünü koruyun, çatlak alanı dışarıda bırakın ve ustaya ölçülü kesim föyü verin.', 'Nest cut orders on stone slabs. Preserve vein direction, exclude defect zones, and export dimensioned shop sheets &amp; CNC DXF.')}</p></div>
   <div class="split marble-workspace"><form class="controls" id="marbleForm">
-    <label class="field"><span>Türk mermeri hazır ölçüsü</span><select id="marblePreset">${Object.entries(MARBLE_PRESETS).map(([key, p]) => `<option value="${key}">${p.label}</option>`).join('')}</select></label>
-    <div class="grid2">${input('marbleW', 'Plaka eni (cm)', 280, 1, 2000, .1)}${input('marbleH', 'Plaka boyu (cm)', 160, 1, 2000, .1)}${input('marbleKerf', 'Elmas bıçak payı (mm)', 5, 4, 6, .1)}${input('marbleTrim', 'Kenar tıraşı (mm)', 20, 0, 500, .1)}</div>
-    ${input('marblePrice', 'Plaka birim fiyatı (TL/m²)', 2400, 0, 10000000, .01)}
-    <label class="check-row"><input type="checkbox" id="marbleLock"><span>Tüm parçalarda damar yönü kilidi</span></label>
-    <label class="check-row"><input type="checkbox" id="marbleDefect"><span>Çatlak / kusur bölgesini dışla</span></label>
+    <label class="field"><span>${bi('Mermer hazır ölçüsü', 'Standard slab preset')}</span><select id="marblePreset">${Object.entries(MARBLE_PRESETS).map(([key, p]) => `<option value="${key}">${p.label}</option>`).join('')}</select></label>
+    <div class="grid2">${input('marbleW', bi('Plaka eni (cm)', 'Slab width (cm)'), 280, 1, 2000, .1)}${input('marbleH', bi('Plaka boyu (cm)', 'Slab height (cm)'), 160, 1, 2000, .1)}${input('marbleKerf', bi('Elmas bıçak payı (mm)', 'Diamond blade kerf (mm)'), 5, 4, 6, .1)}${input('marbleTrim', bi('Kenar tıraşı (mm)', 'Edge trim (mm)'), 20, 0, 500, .1)}</div>
+    ${input('marblePrice', bi('Plaka birim fiyatı (TL/m²)', 'Slab unit price (per m²)'), 2400, 0, 10000000, .01)}
+    <label class="check-row"><input type="checkbox" id="marbleLock"><span>${bi('Tüm parçalarda damar yönü kilidi', 'Lock vein direction on all parts')}</span></label>
+    <label class="check-row"><input type="checkbox" id="marbleDefect"><span>${bi('Çatlak / kusur bölgesini dışla', 'Exclude crack / defect zone')}</span></label>
     <div id="marbleDefectFields" hidden><p class="hint">Her plakada aynı kusur dikdörtgeni; sol üstten cm.</p><div class="grid2">${input('defectX', 'Kusur X (cm)', 120, 0, 2000, .1)}${input('defectY', 'Kusur Y (cm)', 60, 0, 2000, .1)}${input('defectW', 'Kusur eni (cm)', 20, .1, 2000, .1)}${input('defectH', 'Kusur boyu (cm)', 30, .1, 2000, .1)}</div></div>
-    <button class="btn primary" type="submit" id="marbleRun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg>Kesim Planını Hesapla</button>
+    <button class="btn primary" type="submit" id="marbleRun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg>${bi('Kesim Planını Hesapla', 'Compute Cutting Plan')}</button>
     <p class="hint">2B giyotin yerleşimi. Damar kilidi döndürmeyi engeller; fotoğraftan damar eşleştirme veya bloktan plaka dilimleme yapmaz.</p>
   </form><div class="stage">
     <div class="metrics" id="marbleMetrics" aria-live="polite"></div>
-    <section class="marble-orders"><div class="drivers-head"><h2>Sipariş parça listesi</h2><button type="button" id="marbleAdd" class="btn small">Parça ekle</button></div><div class="table-wrap"><table class="data"><thead><tr><th>Parça</th><th>En cm</th><th>Boy cm</th><th>Adet</th><th>Damar kilidi</th><th>İşlem</th></tr></thead><tbody id="marbleParts"></tbody></table></div>
-    <details class="drawer" id="marbleImport"><summary>Excel / CSV / TSV parça listesi yükle</summary><div class="drawer-body drop-zone" id="marbleDrop"><label class="field">Dosyayı buraya bırakın veya seçin (.xlsx, .csv, .tsv)<input type="file" id="marbleFile" accept=".xlsx,.csv,.tsv,.txt"></label><p class="hint">Sıra: Parça; En (cm); Boy (cm); Adet; Damar kilidi (1/0). XLSX dosyasının ilk sayfası okunur.</p><textarea id="marbleCsv" rows="4" aria-label="Mermer sipariş verisi"></textarea><div class="btn-row"><button type="button" class="btn small" id="marbleApply">Listeyi uygula</button><button type="button" class="btn small" id="marbleSample">${icon}Örnek şablon indir</button></div></div></details></section>
+    <section class="marble-orders"><div class="drivers-head"><h2>${bi('Sipariş parça listesi', 'Order part list')}</h2><button type="button" id="marbleAdd" class="btn small">${bi('Parça ekle', 'Add part')}</button></div><div class="table-wrap"><table class="data"><thead><tr><th>${bi('Parça', 'Part')}</th><th>${bi('En cm', 'Width cm')}</th><th>${bi('Boy cm', 'Height cm')}</th><th>${bi('Adet', 'Qty')}</th><th>${bi('Damar kilidi', 'Vein lock')}</th><th>${bi('İşlem', 'Action')}</th></tr></thead><tbody id="marbleParts"></tbody></table></div>
+    <details class="drawer" id="marbleImport"><summary>${bi('Excel / CSV / TSV parça listesi yükle', 'Import Excel / CSV / TSV part list')}</summary><div class="drawer-body drop-zone" id="marbleDrop"><label class="field">Dosyayı buraya bırakın veya seçin (.xlsx, .csv, .tsv)<input type="file" id="marbleFile" accept=".xlsx,.csv,.tsv,.txt"></label><p class="hint">Sıra: Parça; En (cm); Boy (cm); Adet; Damar kilidi (1/0). XLSX dosyasının ilk sayfası okunur.</p><textarea id="marbleCsv" rows="4" aria-label="Mermer sipariş verisi"></textarea><div class="btn-row"><button type="button" class="btn small" id="marbleApply">${bi('Listeyi uygula', 'Apply list')}</button><button type="button" class="btn small" id="marbleSample">${icon}${bi('Örnek şablon indir', 'Download sample template')}</button></div></div></details></section>
     <p class="note" id="marbleError" role="alert" hidden></p>
-    <section class="marble-output"><div class="drivers-head"><label class="field">Yerleşim plakası<select id="marbleSlab" aria-label="Yerleşim plakası"></select></label><div class="btn-row"><button type="button" class="btn small" id="marbleDxf">${icon}CNC DXF (.dxf)</button><button type="button" class="btn small" id="marbleSheet">${icon}Usta Başı Kesim Föyü (.html)</button></div></div>
-    <div class="slab-photo-controls"><label class="field"><span>Mermer Plaka Fotoğrafı Yükle (isteğe bağlı)</span><input type="file" id="marblePhoto" accept="image/*"></label><button type="button" class="btn small" id="marblePhotoClear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Fotoğrafı Kaldır</button></div>
+    <section class="marble-output"><div class="drivers-head"><label class="field">Yerleşim plakası<select id="marbleSlab" aria-label="Yerleşim plakası"></select></label><div class="btn-row"><button type="button" class="btn small" id="marbleDxf">${icon}CNC DXF (.dxf)</button><button type="button" class="btn small" id="marbleSheet">${icon}${bi('Usta Başı Kesim Föyü (.html)', 'Shop Cutting Sheet (.html)')}</button></div></div>
+    <div class="slab-photo-controls"><label class="field"><span>${bi('Mermer Plaka Fotoğrafı Yükle (isteğe bağlı)', 'Upload Slab Photo (optional)')}</span><input type="file" id="marblePhoto" accept="image/*"></label><button type="button" class="btn small" id="marblePhotoClear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>${bi('Fotoğrafı Kaldır', 'Remove Photo')}</button></div>
     <p class="hint" id="marblePhotoStatus" role="status">Fotoğraf yalnızca bu tarayıcıda kalır; sunucuya gönderilmez. Görsel plaka ölçüsüne esnetilir.</p>
     <p class="hint" id="marbleDrawHint">Çatlak / Kusur Bölgesi çizmek veya değiştirmek için plaka üzerinde sürükleyin. Ölçüler ve kesim planı anında güncellenir. Her plakada aynı kusur varsayılır.</p>
-    <div id="marbleLayout" aria-describedby="marbleDrawHint"></div><p id="marblePieceInfo" class="note" aria-live="polite">Ölçü ve konum için bir parçaya dokunun.</p><p class="hint" id="marbleBaseline"></p><p class="hint">DXF: mm, bitmiş kontur; bıçak telafisini CAM'de uygulayın. TL farkı plaka alım bedelidir; işçilik/enerji dahil değildir. Fiyatlar örnektir, teklifinizle güncelleyin.</p></section>
+    <div id="marbleLayout" aria-describedby="marbleDrawHint"></div><p id="marblePieceInfo" class="note" aria-live="polite">${bi('Ölçü ve konum için bir parçaya dokunun.', 'Click any piece for dimensions and coordinates.')}</p><p class="hint" id="marbleBaseline"></p><p class="hint">DXF: mm, bitmiş kontur; bıçak telafisini CAM'de uygulayın. TL farkı plaka alım bedelidir; işçilik/enerji dahil değildir. Fiyatlar örnektir, teklifinizle güncelleyin.</p></section>
   </div></div>`;
   $('marbleCsv').value = MARBLE_SAMPLE;
   const report = message => { $('marbleError').hidden = !message; $('marbleError').textContent = message; };
@@ -191,12 +192,21 @@ export function initMarble() {
   };
 }
 export function renderHardware(data = globalThis.QUBOFORGE_HERON) {
+  const isEn = typeof document !== 'undefined' && document.documentElement.lang !== 'tr';
   const a = data.problem_A_16q_3regular.qpu_p2, b = data.problem_B_20q_weighted_heavyhex.qpu_p2, bell = data.bell_qrng_16q;
   const shots = data.circuit_stats.length * data.shots_per_circuit;
-  $('hardwareMetrics').innerHTML = kpi('IBM Heron r2', `${data.backend_qubits} qubit`, data.backend) + kpi('Toplam ölçüm', nf(shots, 0), `${data.circuit_stats.length} devre × ${nf(data.shots_per_circuit, 0)} shot`) + kpi('16q · p=2 ham ortalama kazancı', `+${nf(a.gain_over_random_pct, 2)}%`, `${a.exact_optimum_raw_hits} ham tam optimum isabeti`) + kpi('20q ağırlıklı · p=2 ham kazanç', `+${nf(b.gain_over_random_pct, 2)}%`, `${b.exact_optimum_raw_hits} ham optimum isabeti / 2²⁰ durum`) + kpi('Hibrit en iyi / optimum', `${nf(b.hybrid_refined_ratio * 100, 1)}%`, 'Klasik yerel iyileştirme sonrası') + kpi('8 paralel Bell çifti', `%${nf(bell.mean_bell_fidelity * 100, 2)}`, `En yüksek %${nf(bell.max_bell_fidelity * 100, 2)}`) + kpi('Shannon entropisi / bit', nf(bell.mean_shannon_entropy_per_bit, 5));
+  $('hardwareMetrics').innerHTML = kpi('IBM Heron r2', `${data.backend_qubits} qubits`, data.backend)
+    + kpi(isEn ? 'Total shots' : 'Toplam ölçüm', nf(shots, 0), isEn ? `${data.circuit_stats.length} circuits × ${nf(data.shots_per_circuit, 0)} shots` : `${data.circuit_stats.length} devre × ${nf(data.shots_per_circuit, 0)} shot`)
+    + kpi(isEn ? '16q · p=2 raw mean lift' : '16q · p=2 ham ortalama kazancı', `+${nf(a.gain_over_random_pct, 2)}%`, isEn ? `${a.exact_optimum_raw_hits} raw exact optimum hits` : `${a.exact_optimum_raw_hits} ham tam optimum isabeti`)
+    + kpi(isEn ? '20q weighted · p=2 raw lift' : '20q ağırlıklı · p=2 ham kazanç', `+${nf(b.gain_over_random_pct, 2)}%`, isEn ? `${b.exact_optimum_raw_hits} raw optimum hits / 2²⁰ states` : `${b.exact_optimum_raw_hits} ham optimum isabeti / 2²⁰ durum`)
+    + kpi(isEn ? 'Hybrid best / optimum' : 'Hibrit en iyi / optimum', `${nf(b.hybrid_refined_ratio * 100, 1)}%`, isEn ? 'After classical local polish' : 'Klasik yerel iyileştirme sonrası')
+    + kpi(isEn ? '8 parallel Bell pairs' : '8 paralel Bell çifti', isEn ? `${nf(bell.mean_bell_fidelity * 100, 2)}%` : `%${nf(bell.mean_bell_fidelity * 100, 2)}`, isEn ? `Peak ${nf(bell.max_bell_fidelity * 100, 2)}%` : `En yüksek %${nf(bell.max_bell_fidelity * 100, 2)}`)
+    + kpi(isEn ? 'Shannon entropy / bit' : 'Shannon entropisi / bit', nf(bell.mean_shannon_entropy_per_bit, 5));
   globalThis.QUBOFORGE_HERON = data;
   $('hardwareJob').textContent = data.job_id;
-  $('hardwareTimestamp').textContent = new Date(data.timestamp_utc).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }) + ' (Türkiye)';
+  $('hardwareTimestamp').textContent = isEn
+    ? new Date(data.timestamp_utc).toISOString().replace('T', ' ').slice(0, 19) + ' UTC'
+    : new Date(data.timestamp_utc).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }) + ' (Türkiye)';
   $('hardwareDownload').onclick = () => download('quboforge_ibm_heron_r2_results.json', JSON.stringify(data, null, 2), 'application/json');
   $('hardwareUtility').innerHTML = hardwareEvidenceHtml(data);
 }
